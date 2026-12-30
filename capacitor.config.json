@@ -1,0 +1,14 @@
+{
+  "appId": "com.interexstudios.aripwall",
+  "appName": "AripWall",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  }
+}
