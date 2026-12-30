@@ -47,7 +47,6 @@ jobs:
           src = "www/icon-512.png"
           res_dir = "android/app/src/main/res"
 
-          # Hapus adaptive icon XML bawaan Capacitor agar icon PNG kita langsung dipakai
           for xml in glob.glob(os.path.join(res_dir, "mipmap-anydpi-v26", "*.xml")):
               os.remove(xml)
 
@@ -71,8 +70,11 @@ jobs:
 
       - name: Enable native Android PDF Print (window.print)
         run: |
-          cat << 'JAVA' > android/app/src/main/java/com/interexstudio/aripwall/MainActivity.java
-          package com.interexstudio.aripwall;
+          MAIN_ACT=$(find android/app/src/main/java -name "MainActivity.java" | head -n 1)
+          echo "Ditemukan MainActivity di: $MAIN_ACT"
+          PKG_LINE=$(grep '^package ' "$MAIN_ACT" | head -n 1)
+          cat << JAVA > "$MAIN_ACT"
+          $PKG_LINE
 
           import android.content.Context;
           import android.os.Bundle;
