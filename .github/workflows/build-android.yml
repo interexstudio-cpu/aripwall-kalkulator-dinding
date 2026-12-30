@@ -152,9 +152,10 @@ jobs:
         run: |
           cd android
           if [ -n "$KEYSTORE_BASE64" ]; then
-            echo "$KEYSTORE_BASE64" | base64 -d > app/release-key.jks
+            echo "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 -d > "$(pwd)/app/release-key.jks"
+            ls -lh "$(pwd)/app/release-key.jks"
             ./gradlew bundleRelease \
-              -Pandroid.injected.signing.store.file=release-key.jks \
+              -Pandroid.injected.signing.store.file="$(pwd)/app/release-key.jks" \
               -Pandroid.injected.signing.store.password="$STORE_PASS" \
               -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
               -Pandroid.injected.signing.key.password="$KEY_PASS"
