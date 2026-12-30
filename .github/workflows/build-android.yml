@@ -68,10 +68,37 @@ jobs:
               resized.save(os.path.join(out_dir, "ic_launcher_foreground.png"))
           PY
 
-      - name: Enable native Android PDF Print (window.print)
+      - name: Inject window.print bridge into www/index.html
+        run: |
+          python3 - << 'PY'
+          path = "www/index.html"
+          with open(path, "r", encoding="utf-8") as f:
+              html = f.read()
+          patch = """<script>
+          (function(){
+            var origPrint = window.print;
+            window.print = function(){
+              if (window.AndroidPrint && typeof window.AndroidPrint.print === 'function') {
+                window.AndroidPrint.print();
+              } else if (typeof origPrint === 'function') {
+                origPrint.call(window);
+              }
+            };
+          })();
+          </script>"""
+          if "window.AndroidPrint" not in html:
+              if "</head>" in html:
+                  html = html.replace("</head>", patch + "\n</head>", 1)
+              else:
+                  html = patch + "\n" + html
+              with open(path, "w", encoding="utf-8") as f:
+                  f.write(html)
+          PY
+          npx cap sync android
+
+      - name: Enable native Android PDF Print (MainActivity.java)
         run: |
           MAIN_ACT=$(find android/app/src/main/java -name "MainActivity.java" | head -n 1)
-          echo "Ditemukan MainActivity di: $MAIN_ACT"
           PKG_LINE=$(grep '^package ' "$MAIN_ACT" | head -n 1)
           cat << JAVA > "$MAIN_ACT"
           $PKG_LINE
@@ -90,6 +117,7 @@ jobs:
               public void onCreate(Bundle savedInstanceState) {
                   super.onCreate(savedInstanceState);
                   WebView webView = getBridge().getWebView();
+                  webView.getSettings().setJavaScriptEnabled(true);
                   webView.addJavascriptInterface(new Object() {
                       @JavascriptInterface
                       public void print() {
@@ -103,13 +131,6 @@ jobs:
                           });
                       }
                   }, "AndroidPrint");
-              }
-
-              @Override
-              public void onStart() {
-                  super.onStart();
-                  WebView webView = getBridge().getWebView();
-                  webView.evaluateJavascript("window.print = function(){ if(window.AndroidPrint){ window.AndroidPrint.print(); } };", null);
               }
           }
           JAVA
