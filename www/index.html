@@ -2075,6 +2075,150 @@
     #mainPriceInlineWrap, #priceCard { display: none !important; }
   }
 /* ARIPWALL_V3_CSS_END */
+/* ARIPWALL_V4_CSS_START */
+  /* Fix visual kartu Acian (selected-blue) */
+  .visual-card.selected-blue {
+    border-color: #2563EB !important;
+    background: linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 100%) !important;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2), 0 6px 14px rgba(37, 99, 235, 0.1) !important;
+  }
+  .visual-card.selected-blue .card-title { color: #1E3A8A !important; }
+  .visual-card.selected-blue .card-sub { color: #1D4ED8 !important; }
+  .visual-card.selected-blue .card-check,
+  .visual-card.selected-blue .check-badge,
+  .visual-card.selected-blue .vc-check,
+  .visual-card.selected-blue .opt-check,
+  .visual-card.selected-blue .selected-badge {
+    opacity: 1 !important;
+    transform: scale(1) !important;
+    background: #2563EB !important;
+    border-color: #2563EB !important;
+    color: #FFFFFF !important;
+  }
+  .visual-card.selected-blue .card-check,
+  .visual-card.selected-blue .check-badge,
+  .visual-card.selected-blue .vc-check,
+  .visual-card.selected-blue .opt-check,
+  .visual-card.selected-blue .selected-badge {
+    display: flex !important;
+  }
+
+  /* Grid 3 kolom rapat untuk 3 opsi Acian agar sejajar tanpa kartu yatim */
+  .acian-type-grid-3 {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 7px !important;
+  }
+  @media (max-width: 520px) {
+    .acian-type-grid-3 .visual-card {
+      padding: 10px 4px 8px !important;
+    }
+    .acian-type-grid-3 .card-title {
+      font-size: 0.72rem !important;
+      line-height: 1.15 !important;
+    }
+    .acian-type-grid-3 .card-sub {
+      font-size: 0.61rem !important;
+      line-height: 1.15 !important;
+    }
+  }
+
+  /* Warna aksen konsisten: Plesteran = Orange, Acian = Biru */
+  #acianDetailBox {
+    border-color: #BFDBFE !important;
+    background: linear-gradient(180deg, #F8FBFF 0%, #FFFFFF 100%);
+  }
+  #acianDetailBox .finish-subbox-head {
+    color: #1E40AF !important;
+  }
+
+  /* Inline Price Shells di tiap langkah */
+  #step3PriceInlineWrap,
+  #plasterPriceInlineWrap,
+  #acianPriceInlineWrap {
+    margin-top: 13px;
+  }
+  #plasterBagSlot,
+  #acianBagSlot {
+    margin-top: 12px;
+  }
+  .inline-price-shell.slate-shell {
+    border-color: #CBD5E1;
+    background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+  }
+  .inline-price-shell.orange-shell {
+    border-color: #FDBA74;
+    background: linear-gradient(180deg, #FFF7ED 0%, #FFFFFF 100%);
+    box-shadow: 0 4px 14px rgba(249, 115, 22, 0.06);
+  }
+  .inline-price-shell.orange-shell .inline-price-icon {
+    background: #FFEDD5;
+    color: #C2410C;
+  }
+  .inline-price-shell.blue-shell {
+    border-color: #93C5FD;
+    background: linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 100%);
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.07);
+  }
+
+  /* Info chip ketika harga Semen PC sudah diatur di langkah sebelumnya */
+  .linked-price-note {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 10px 12px;
+    border-radius: 11px;
+    border: 1.5px dashed #93C5FD;
+    background: #EFF6FF;
+    font-size: 0.76rem;
+    color: #1E3A8A;
+    font-weight: 600;
+  }
+  .linked-price-note strong { color: #0F172A; }
+  .linked-jump-btn {
+    border: 1.5px solid #2563EB;
+    background: #FFFFFF;
+    color: #1D4ED8;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+  .linked-jump-btn:hover {
+    background: #2563EB;
+    color: #FFFFFF;
+  }
+
+  @keyframes pcFlash {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); border-color: #93C5FD; }
+    35%, 65% { box-shadow: 0 0 0 5px rgba(37, 99, 235, 0.28); border-color: #2563EB; }
+  }
+  .pc-flash { animation: pcFlash 1.05s ease; }
+
+  /* Compact global control summary inside #priceCard */
+  .global-ctrl-summary {
+    margin-top: 8px;
+    font-size: 0.74rem;
+    color: var(--muted);
+    background: var(--bg);
+    border: 1px dashed var(--border-strong);
+    border-radius: 9px;
+    padding: 8px 11px;
+    line-height: 1.45;
+  }
+  @media print {
+    #mainPriceInlineWrap,
+    #step3PriceInlineWrap,
+    #plasterPriceInlineWrap,
+    #acianPriceInlineWrap,
+    #priceCard { display: none !important; }
+  }
+/* ARIPWALL_V4_CSS_END */
 </style>
 </head>
 <body>
@@ -2331,6 +2475,8 @@
         <span>Pilih kategori dan ukuran dinding pada <strong>Langkah 2</strong> terlebih dahulu untuk menampilkan opsi ketebalan adukan / perekat yang sesuai.</span>
       </div>
     </div>
+    <div id="step3PriceInlineWrap"></div>
+
 
     <!-- Optional Plaster & Acian -->
     <div style="margin-top:20px; padding-top:18px; border-top:1px solid var(--border);" id="plasterSection">
@@ -2358,7 +2504,7 @@
             <span>Hitung Plesteran</span>
             <span class="mini-dot"></span>
           </div>
-          <div class="mini-switch on" id="swAcianWork" role="checkbox" aria-checked="true" tabindex="0">
+          <div class="mini-switch on-blue" id="swAcianWork" role="checkbox" aria-checked="true" tabindex="0">
             <span>Hitung Acian</span>
             <span class="mini-dot"></span>
           </div>
@@ -2389,16 +2535,18 @@
             <div class="sub-section-title" style="color:#C2410C;">Rasio Campuran Plesteran (Semen : Pasir)</div>
             <div class="opt-grid-3" id="plasterRatioGrid"></div>
           </div>
+          <div id="plasterBagSlot"></div>
+          <div id="plasterPriceInlineWrap"></div>
         </div>
 
         <div class="finish-subbox" id="acianDetailBox">
           <div class="finish-subbox-head">
             <span>Konfigurasi Acian</span>
-            <span id="acianMmBadge" style="color:var(--blue-dark);">Tebal 2 mm</span>
+            <span id="acianMmBadge" style="color:#1D4ED8;">Tebal 2 mm</span>
           </div>
           <div class="opt-block" style="margin-bottom:12px;">
             <div class="sub-section-title" style="color:#1D4ED8;">Jenis Bahan Acian</div>
-            <div class="opt-grid-3" id="acianTypeGrid"></div>
+            <div class="acian-type-grid-3" id="acianTypeGrid"></div>
           </div>
           <div class="opt-block" style="margin-bottom:0;">
             <div class="sub-section-title" style="color:#1D4ED8;">Pilih Ketebalan Acian (Icon Penampang)</div>
@@ -2412,31 +2560,29 @@
               <span class="custom-mm-hint">Rentang 0,5–10 mm (standar SNI 2 mm)</span>
             </div>
           </div>
+          <div id="acianBagSlot"></div>
+          <div id="acianPriceInlineWrap"></div>
         </div>
 
-        <div class="opt-block" id="plasterBagWrap" style="margin-top:12px;margin-bottom:0;">
-          <div class="sub-section-title" style="color:#C2410C;">Kemasan Sak Semen PC (Plester / Acian)</div>
-          <div class="opt-grid-2" id="plasterBagGrid"></div>
-        </div>
         <div class="info-banner amber" id="plasterContextNote" style="display:none;"></div>
       </div>
     </div>
   </section>
 
-  <!-- ========== PANEL HARGA & WASTE BAHAN PENDUKUNG (ADUKAN & FINISHING) ========== -->
+  <!-- ========== KONTROL CEPAT GLOBAL HARGA & WASTE (TANPA DUPLIKASI KARTU) ========== -->
   <section class="step-card anim-in" id="priceCard" style="animation-delay:0.15s;">
     <div class="step-head">
       <div class="step-head-left">
         <span class="step-badge-num orange">Rp</span>
         <div>
-          <h2 class="step-title">Harga &amp; Waste Bahan Adukan / Finishing</h2>
-          <p class="step-desc">Atur opsi harga bervariasi berbentuk icon, input harga custom, serta toggle Waste (+5%) untuk setiap bahan pendukung. Harga material utama dinding ada langsung di bawah Langkah 2.</p>
+          <h2 class="step-title">Kontrol Cepat Harga &amp; Waste (Semua Material)</h2>
+          <p class="step-desc">Atur preset global 6 icon sekaligus, mode tampilan RAB, atau toggle Waste (+5%) untuk seluruh material. Harga per item ada langsung di bawah masing-masing pilihan di atas.</p>
         </div>
       </div>
       <span class="status-chip info" id="priceStatus">Standar</span>
     </div>
 
-    <div class="price-tier-bar">
+    <div class="price-tier-bar" style="margin-bottom:0;">
       <div class="global-tier-row" id="globalTierBar"></div>
       <div class="waste-global-bar">
         <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
@@ -2450,11 +2596,7 @@
         <button type="button" class="price-reset-btn" id="resetPricesBtn">Reset Semua Harga</button>
       </div>
     </div>
-
-    <div id="priceFieldsWrap">
-      <div class="support-price-stack" id="priceGrid"></div>
-      <div class="price-note-line">Catatan: Klik salah satu dari <strong>6 icon harga</strong> per material atau ketik nominal langsung di kolom <strong>Input Harga Custom</strong> di bawahnya. Toggle <strong>Waste +5%</strong> berlaku independen pada tiap material dan tetap aktif walau mode RAB harga dimatikan.</div>
-    </div>
+    <div class="global-ctrl-summary" id="globalCtrlSummary">Urutan otomatis aktif: Material Utama di Langkah 2 &bull; Perekat/Adukan Pasangan di Langkah 3 &bull; Plesteran &amp; Acian tepat di bawah masing-masing pilihan tebal.</div>
   </section>
 
   <!-- ========== STEP 4: CTA HASILKAN OTOMATIS ========== -->
@@ -3265,39 +3407,93 @@
     };
   }
 
-  function getSupportPriceSpecs() {
+  function step3HasPC() {
     const cat = getSelectedCat();
+    return Boolean(cat && (cat.mode === "mortar" || cat.mode === "glass"));
+  }
+
+  function plasterHasPC() {
+    return Boolean(
+      state.includePlaster &&
+      state.plasterWorkOn &&
+      state.plasterType === "konvensional" &&
+      !step3HasPC()
+    );
+  }
+
+  function getPcSpec() {
+    const pcKey = state.bagKg === 40 ? "semen_pc_40" : "semen_pc_50";
+    return { key: pcKey, wasteKey: "semen_pc", name: `Semen PC (${state.bagKg} kg)`, unit: `per sak ${state.bagKg} kg` };
+  }
+
+  function getStep3PriceSpecs() {
+    const cat = getSelectedCat();
+    if (!cat) return [];
     const specs = [];
-    if (cat && (cat.mode === "thinbed" || cat.mode === "panel")) {
+    if (cat.mode === "thinbed" || cat.mode === "panel") {
       specs.push({ key: "mortar_thinbed", wasteKey: "mortar_thinbed", name: "Semen Mortar Perekat", unit: "per sak 40 kg" });
-    }
-    const needPC =
-      (cat && (cat.mode === "mortar" || cat.mode === "glass")) ||
-      (state.includePlaster && state.plasterWorkOn && state.plasterType === "konvensional") ||
-      (state.includePlaster && state.acianWorkOn && state.acianType === "pc") ||
-      !cat;
-    if (needPC) {
-      const pcKey = state.bagKg === 40 ? "semen_pc_40" : "semen_pc_50";
-      specs.push({ key: pcKey, wasteKey: "semen_pc", name: `Semen PC (${state.bagKg} kg)`, unit: `per sak ${state.bagKg} kg` });
-    }
-    if (!cat || cat.mode === "mortar" || cat.mode === "glass") {
+    } else if (cat.mode === "mortar" || cat.mode === "glass") {
+      specs.push(getPcSpec());
       specs.push({ key: "pasir_pasang", wasteKey: "pasir_pasang", name: "Pasir Pasang", unit: "per m³" });
     }
-    if (state.includePlaster && state.plasterWorkOn) {
-      if (state.plasterType === "konvensional") {
-        specs.push({ key: "pasir_plester", wasteKey: "pasir_plester", name: "Pasir Plester (Ayak Halus)", unit: "per m³" });
-      } else {
-        specs.push({ key: "mortar_plester", wasteKey: "mortar_plester", name: "Mortar Instan Plester", unit: "per sak 40 kg" });
-      }
-    }
-    if (state.includePlaster && state.acianWorkOn) {
-      if (state.acianType === "mortar") {
-        specs.push({ key: "mortar_acian", wasteKey: "mortar_acian", name: "Mortar Instan Acian", unit: "per sak 40 kg" });
-      } else if (state.acianType === "putih") {
-        specs.push({ key: "semen_putih", wasteKey: "semen_putih", name: "Semen Putih (Acian)", unit: "per sak 40 kg" });
-      }
+    return specs;
+  }
+
+  function getPlasterPriceSpecs() {
+    if (!state.includePlaster || !state.plasterWorkOn) return [];
+    const specs = [];
+    if (state.plasterType === "konvensional") {
+      if (plasterHasPC()) specs.push(getPcSpec());
+      specs.push({ key: "pasir_plester", wasteKey: "pasir_plester", name: "Pasir Plester (Ayak Halus)", unit: "per m³" });
+    } else {
+      specs.push({ key: "mortar_plester", wasteKey: "mortar_plester", name: "Mortar Instan Plester", unit: "per sak 40 kg" });
     }
     return specs;
+  }
+
+  function getAcianPriceSpecs() {
+    if (!state.includePlaster || !state.acianWorkOn) return [];
+    if (state.acianType === "mortar") {
+      return [{ key: "mortar_acian", wasteKey: "mortar_acian", name: "Mortar Instan Acian", unit: "per sak 40 kg" }];
+    }
+    if (state.acianType === "putih") {
+      return [{ key: "semen_putih", wasteKey: "semen_putih", name: "Semen Putih (Acian)", unit: "per sak 40 kg" }];
+    }
+    // acianType === "pc"
+    if (!step3HasPC() && !plasterHasPC()) {
+      return [getPcSpec()];
+    }
+    return [];
+  }
+
+  function getBagSelectorHTML(accentColor) {
+    const selCls = accentColor === "blue" ? "selected selected-blue" : "selected-orange";
+    const titleColor = accentColor === "blue" ? "#1D4ED8" : "#C2410C";
+    return `
+      <div class="opt-block" style="margin-bottom:0;">
+        <div class="sub-section-title" style="color:${titleColor};">Kemasan Sak Semen PC</div>
+        <div class="opt-grid-2">
+          ${[50, 40].map(kg => `
+            <button type="button" class="visual-card opt-card ${state.bagKg === kg ? selCls : ""}" data-bag="${kg}">
+              ${CHECK_SVG}
+              <div class="opt-svg-box" style="height:44px;">${getBagSVG(kg)}</div>
+              <div class="card-title">Sak ${kg} kg</div>
+              <div class="card-sub">${kg === 50 ? "Standar Proyek" : "Kemasan Ritel"}</div>
+            </button>`).join("")}
+        </div>
+      </div>`;
+  }
+
+  function renderLinkedPcNote(sourceLabel) {
+    const pcKey = state.bagKg === 40 ? "semen_pc_40" : "semen_pc_50";
+    const eff = getEffectivePrice(pcKey);
+    const wTag = isWasteOn("semen_pc") ? "Waste +5%" : "Waste OFF";
+    const priceInfo = state.includePrice ? `<strong>${fmtRp(eff.value)}/sak</strong> &bull; ` : "";
+    return `
+      <div class="linked-price-note">
+        <span><strong>Semen PC (${state.bagKg} kg):</strong> ${priceInfo}${wTag} &bull; mengikuti pengaturan di <strong>${escapeHtml(sourceLabel)}</strong> (otomatis digabung tanpa pembulatan ganda).</span>
+        <button type="button" class="linked-jump-btn" data-jump-pc="1">Ubah Harga PC</button>
+      </div>`;
   }
 
   // SVG Icon Penampang Ketebalan Plesteran (8–30 mm)
@@ -3863,10 +4059,6 @@
     opts.classList.toggle("open", state.includePlaster);
 
     const cat = getSelectedCat();
-    const showSeparateBag =
-      (!cat || cat.mode === "thinbed" || cat.mode === "panel") &&
-      ((state.plasterWorkOn && state.plasterType === "konvensional") ||
-       (state.acianWorkOn && state.acianType === "pc"));
 
     document.getElementById("plasterSideGrid").innerHTML = [
       { v: 1, title: "1 Sisi Dinding", desc: "Dinding batas / satu muka" },
@@ -3883,14 +4075,14 @@
     const swA = document.getElementById("swAcianWork");
     swP.classList.toggle("on", state.plasterWorkOn);
     swP.setAttribute("aria-checked", String(state.plasterWorkOn));
+    swA.classList.remove("on");
     swA.classList.toggle("on-blue", state.acianWorkOn);
-    swA.classList.toggle("on", state.acianWorkOn);
     swA.setAttribute("aria-checked", String(state.acianWorkOn));
 
     document.getElementById("plasterDetailBox").style.display = state.plasterWorkOn ? "block" : "none";
     document.getElementById("acianDetailBox").style.display = state.acianWorkOn ? "block" : "none";
 
-    // Plaster details
+    // Plesteran
     document.getElementById("plasterMmBadge").textContent = `Tebal ${fmtId(state.plasterMm, state.plasterMm % 1 === 0 ? 0 : 1)} mm`;
     document.getElementById("plasterTypeGrid").innerHTML = [
       { v: "konvensional", title: "Konvensional", desc: "Semen PC + Pasir Plester", icon: "plaster_konv" },
@@ -3924,14 +4116,14 @@
         <div class="card-sub">${r.desc}</div>
       </button>`).join("");
 
-    // Acian details
+    // Acian (3 kolom sejajar, class selected + selected-blue agar pasti aktif & menyala biru)
     document.getElementById("acianMmBadge").textContent = `Tebal ${fmtId(state.acianMm, state.acianMm % 1 === 0 ? 0 : 1)} mm`;
     document.getElementById("acianTypeGrid").innerHTML = [
       { v: "pc", title: "Semen PC", desc: `Sak ${state.bagKg} kg`, icon: "acian_pc" },
-      { v: "mortar", title: "Mortar Acian", desc: "Instan (40 kg)", icon: "acian_mortar" },
-      { v: "putih", title: "Semen Putih", desc: "Halus (40 kg)", icon: "acian_putih" }
+      { v: "mortar", title: "Mortar Acian", desc: "Instan 40 kg", icon: "acian_mortar" },
+      { v: "putih", title: "Semen Putih", desc: "Halus 40 kg", icon: "acian_putih" }
     ].map(t => `
-      <button type="button" class="visual-card opt-card ${state.acianType === t.v ? "selected-blue" : ""}" data-atype="${t.v}">
+      <button type="button" class="visual-card opt-card ${state.acianType === t.v ? "selected selected-blue" : ""}" data-atype="${t.v}">
         ${CHECK_SVG}
         <div class="finish-type-svg">${getFinishTypeSVG(t.icon)}</div>
         <div class="card-title">${t.title}</div>
@@ -3950,16 +4142,18 @@
       aInp.value = String(state.acianMm).replace(".", ",");
     }
 
-    const bagWrap = document.getElementById("plasterBagWrap");
-    bagWrap.style.display = showSeparateBag ? "block" : "none";
-    if (showSeparateBag) {
-      document.getElementById("plasterBagGrid").innerHTML = [50, 40].map(kg => `
-        <button type="button" class="visual-card opt-card ${state.bagKg === kg ? "selected-orange" : ""}" data-bag="${kg}">
-          ${CHECK_SVG}
-          <div class="opt-svg-box" style="height:44px;">${getBagSVG(kg)}</div>
-          <div class="card-title">Sak ${kg} kg</div>
-          <div class="card-sub">${kg === 50 ? "Standar Proyek" : "Kemasan Ritel"}</div>
-        </button>`).join("");
+    // Slot kemasan sak PC diletakkan tepat di atas blok harga Semen PC yang relevan
+    const pBagSlot = document.getElementById("plasterBagSlot");
+    const aBagSlot = document.getElementById("acianBagSlot");
+    const showBagInPlaster = state.plasterWorkOn && plasterHasPC();
+    const showBagInAcian = state.acianWorkOn && state.acianType === "pc" && !step3HasPC() && !plasterHasPC();
+    if (pBagSlot) {
+      pBagSlot.style.display = showBagInPlaster ? "block" : "none";
+      pBagSlot.innerHTML = showBagInPlaster ? getBagSelectorHTML("orange") : "";
+    }
+    if (aBagSlot) {
+      aBagSlot.style.display = showBagInAcian ? "block" : "none";
+      aBagSlot.innerHTML = showBagInAcian ? getBagSelectorHTML("blue") : "";
     }
 
     const note = document.getElementById("plasterContextNote");
@@ -3982,10 +4176,12 @@
   }
 
   function renderPricePanel() {
-    // 1. Render Harga & Waste Material Utama tepat di bawah Step 2
+    const rpIconSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>`;
+
+    // 1. Harga & Waste Material Utama (tepat di bawah Ukuran di Langkah 2)
     const mainMount = document.getElementById("mainPriceInlineWrap");
+    const mainSpec = getMainPriceSpec();
     if (mainMount) {
-      const mainSpec = getMainPriceSpec();
       if (!mainSpec) {
         mainMount.innerHTML = `
           <div class="inline-price-shell">
@@ -3996,22 +4192,107 @@
           <div class="inline-price-shell">
             <div class="inline-price-head">
               <div class="inline-price-title">
-                <span class="inline-price-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
-                <span>Pilih Harga &amp; Margin Waste Material Utama</span>
+                <span class="inline-price-icon">${rpIconSvg}</span>
+                <span>Harga &amp; Waste Material Utama</span>
               </div>
-              <span style="font-size:0.71rem;font-weight:700;color:var(--blue-dark);">6 Pilihan Icon + Custom</span>
+              <span style="font-size:0.71rem;font-weight:700;color:var(--blue-dark);">6 Icon + Custom</span>
             </div>
             ${renderMaterialPriceBlock(mainSpec)}
           </div>`;
       }
     }
 
-    // 2. Render Panel Bahan Pendukung tepat di bawah Step 3
+    // 2. Harga & Waste Perekat / Adukan Pasangan (tepat di bawah pilihan siar/campuran di Langkah 3)
+    const s3Mount = document.getElementById("step3PriceInlineWrap");
+    const s3Specs = getStep3PriceSpecs();
+    if (s3Mount) {
+      if (!s3Specs.length) {
+        s3Mount.innerHTML = "";
+        s3Mount.style.display = "none";
+      } else {
+        s3Mount.style.display = "block";
+        const cat = getSelectedCat();
+        const s3Title = (cat && (cat.mode === "thinbed" || cat.mode === "panel"))
+          ? "Harga & Waste Mortar Perekat"
+          : "Harga & Waste Adukan Pasangan";
+        s3Mount.innerHTML = `
+          <div class="inline-price-shell slate-shell">
+            <div class="inline-price-head">
+              <div class="inline-price-title">
+                <span class="inline-price-icon">${rpIconSvg}</span>
+                <span>${s3Title}</span>
+              </div>
+              <span style="font-size:0.71rem;font-weight:700;color:var(--ink-2);">Langsung Setelah Pilih Siar</span>
+            </div>
+            <div class="support-price-stack">${s3Specs.map(renderMaterialPriceBlock).join("")}</div>
+          </div>`;
+      }
+    }
+
+    // 3. Harga & Waste Plesteran (tepat di bawah konfigurasi tebal & campuran Plesteran)
+    const pMount = document.getElementById("plasterPriceInlineWrap");
+    const pSpecs = getPlasterPriceSpecs();
+    if (pMount) {
+      if (!pSpecs.length) {
+        pMount.innerHTML = "";
+        pMount.style.display = "none";
+      } else {
+        pMount.style.display = "block";
+        const linkedPcHtml = (state.plasterType === "konvensional" && step3HasPC())
+          ? renderLinkedPcNote("Langkah 3 (Adukan Pasangan)")
+          : "";
+        pMount.innerHTML = `
+          <div class="inline-price-shell orange-shell">
+            <div class="inline-price-head">
+              <div class="inline-price-title">
+                <span class="inline-price-icon">${rpIconSvg}</span>
+                <span>Harga &amp; Waste Material Plesteran</span>
+              </div>
+              <span style="font-size:0.71rem;font-weight:700;color:#C2410C;">Tebal ${fmtId(state.plasterMm, state.plasterMm % 1 === 0 ? 0 : 1)} mm</span>
+            </div>
+            <div class="support-price-stack">
+              ${pSpecs.map(renderMaterialPriceBlock).join("")}
+              ${linkedPcHtml}
+            </div>
+          </div>`;
+      }
+    }
+
+    // 4. Harga & Waste Acian (tepat di bawah konfigurasi jenis & tebal Acian)
+    const aMount = document.getElementById("acianPriceInlineWrap");
+    const aSpecs = getAcianPriceSpecs();
+    if (aMount) {
+      if (!state.includePlaster || !state.acianWorkOn) {
+        aMount.innerHTML = "";
+        aMount.style.display = "none";
+      } else {
+        aMount.style.display = "block";
+        if (aSpecs.length) {
+          aMount.innerHTML = `
+            <div class="inline-price-shell blue-shell">
+              <div class="inline-price-head">
+                <div class="inline-price-title">
+                  <span class="inline-price-icon">${rpIconSvg}</span>
+                  <span>Harga &amp; Waste Material Acian</span>
+                </div>
+                <span style="font-size:0.71rem;font-weight:700;color:#1D4ED8;">Tebal ${fmtId(state.acianMm, state.acianMm % 1 === 0 ? 0 : 1)} mm</span>
+              </div>
+              <div class="support-price-stack">${aSpecs.map(renderMaterialPriceBlock).join("")}</div>
+            </div>`;
+        } else {
+          // Acian memakai Semen PC yang sudah diatur di Langkah 3 atau Plesteran
+          const srcLabel = step3HasPC() ? "Langkah 3 (Adukan Pasangan)" : "Konfigurasi Plesteran";
+          aMount.innerHTML = renderLinkedPcNote(srcLabel);
+        }
+      }
+    }
+
+    // 5. Kontrol Cepat Global (ringkas, tanpa duplikasi kartu)
     const sw = document.getElementById("swIncludePrice");
     const status = document.getElementById("priceStatus");
     const gBar = document.getElementById("globalTierBar");
-    const grid = document.getElementById("priceGrid");
-    if (!sw || !grid) return;
+    const sumEl = document.getElementById("globalCtrlSummary");
+    if (!sw) return;
 
     sw.classList.toggle("on-blue", state.includePrice);
     sw.setAttribute("aria-checked", String(state.includePrice));
@@ -4026,9 +4307,12 @@
         </button>`).join("");
     }
 
-    const mainSpecForCount = getMainPriceSpec();
-    const suppSpecs = getSupportPriceSpecs();
-    const allActiveSpecs = mainSpecForCount ? [mainSpecForCount, ...suppSpecs] : suppSpecs;
+    const allActiveSpecs = [
+      ...(mainSpec ? [mainSpec] : []),
+      ...s3Specs,
+      ...pSpecs,
+      ...aSpecs
+    ];
     const customCount = allActiveSpecs.filter(s => Object.prototype.hasOwnProperty.call(state.priceCustom, s.key)).length;
     const offWasteCount = allActiveSpecs.filter(s => !isWasteOn(s.wasteKey)).length;
     const baseLabel = PRICE_TIERS_META[state.priceTier].label;
@@ -4044,7 +4328,13 @@
       status.className = "status-chip info";
     }
 
-    grid.innerHTML = suppSpecs.map(s => renderMaterialPriceBlock(s)).join("");
+    if (sumEl) {
+      if (allActiveSpecs.length === 0) {
+        sumEl.innerHTML = `Pilih material dinding pada <strong>Langkah 2</strong> untuk mulai mengatur harga &amp; waste secara berurutan di tiap bagian.`;
+      } else {
+        sumEl.innerHTML = `<strong>${allActiveSpecs.length} item harga aktif</strong> terpasang langsung di bawah masing-masing pilihan (<strong>${customCount} custom</strong> &bull; <strong>${offWasteCount} item Waste OFF</strong>). Klik preset global di atas untuk mengganti semua item non-custom sekaligus.`;
+      }
+    }
   }
 
   function updateStepPills() {
@@ -5292,7 +5582,7 @@
       const rCard = e.target.closest("[data-ratio]");
       if (rCard) { state.mixRatio = Number(rCard.dataset.ratio); SFX.card(); renderStep3(); refreshLiveResults(); return; }
       const bCard = e.target.closest("[data-bag]");
-      if (bCard) { state.bagKg = Number(bCard.dataset.bag); SFX.card(); renderStep3(); renderPricePanel(); refreshLiveResults(); return; }
+      if (bCard) { state.bagKg = Number(bCard.dataset.bag); SFX.card(); renderStep3(); renderPlasterOptions(); refreshLiveResults(); return; }
     });
 
     // Plaster toggle
@@ -5360,8 +5650,21 @@
       }
     });
 
-    // Shared handlers untuk panel harga Material Utama (Step 2) & Bahan Pendukung (Step 3)
+    // Shared handlers untuk semua panel harga kontekstual (Step 2, Step 3, Plesteran, Acian) & Kontrol Global
     function handlePriceClick(e) {
+      const jmp = e.target.closest("[data-jump-pc]");
+      if (jmp) {
+        SFX.click();
+        const target = document.querySelector('[data-pkey="semen_pc_40"], [data-pkey="semen_pc_50"]');
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "center" });
+          target.classList.remove("pc-flash");
+          void target.offsetWidth;
+          target.classList.add("pc-flash");
+          setTimeout(() => target.classList.remove("pc-flash"), 1100);
+        }
+        return;
+      }
       const wBtn = e.target.closest("[data-wtoggle]");
       if (wBtn) {
         const wKey = wBtn.dataset.wtoggle;
@@ -5406,7 +5709,6 @@
       if (gBtn) {
         const tIdx = Number(gBtn.dataset.gtier);
         state.priceTier = tIdx;
-        // Reset itemTier agar seluruh item non-custom mengikuti pilihan global baru
         state.itemTier = {};
         savePricePrefs();
         SFX.card();
@@ -5471,23 +5773,16 @@
       inp.value = fmtInt(eff.value);
     }
 
-    const mainPriceMount = document.getElementById("mainPriceInlineWrap");
-    if (mainPriceMount) {
-      mainPriceMount.addEventListener("click", handlePriceClick);
-      mainPriceMount.addEventListener("keydown", handlePriceKeydown);
-      mainPriceMount.addEventListener("input", handlePriceInput);
-      mainPriceMount.addEventListener("focusout", handlePriceBlur);
-    }
+    ["mainPriceInlineWrap", "step3PriceInlineWrap", "plasterPriceInlineWrap", "acianPriceInlineWrap", "priceCard"].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener("click", handlePriceClick);
+      el.addEventListener("keydown", handlePriceKeydown);
+      el.addEventListener("input", handlePriceInput);
+      el.addEventListener("focusout", handlePriceBlur);
+    });
 
-    const priceCard = document.getElementById("priceCard");
-    if (priceCard) {
-      priceCard.addEventListener("click", handlePriceClick);
-      priceCard.addEventListener("keydown", handlePriceKeydown);
-      priceCard.addEventListener("input", handlePriceInput);
-      priceCard.addEventListener("focusout", handlePriceBlur);
-    }
-
-    // Pastikan ganti kategori atau ukuran di Step 2 selalu menyegarkan panel harga inline
+    // Pastikan ganti kategori / ukuran di Step 2 menyegarkan urutan harga di Step 2, 3, Plester & Acian
     let _lastMatKey = "";
     const step2El = document.getElementById("step2Card");
     if (step2El) {
@@ -5497,7 +5792,7 @@
           const cur = (state.catId || "") + "|" + (state.itemId || "");
           if (cur !== _lastMatKey) {
             _lastMatKey = cur;
-            renderPricePanel();
+            renderPlasterOptions();
             refreshLiveResults();
           }
         }, 0);
