@@ -1358,6 +1358,294 @@
     }
     .pr-mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 7.3pt; }
   }
+
+  /* ---------- Upgrade: Plester/Acian Multi-Tebal & Harga Material ---------- */
+  .sub-toggle-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .mini-switch {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 11px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    cursor: pointer;
+    user-select: none;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--ink-2);
+    transition: all 0.18s ease;
+  }
+  .mini-switch.on {
+    border-color: var(--orange);
+    background: var(--orange-soft);
+    color: #9A3412;
+  }
+  .mini-switch.on-blue {
+    border-color: var(--blue);
+    background: var(--blue-soft);
+    color: var(--blue-dark);
+  }
+  .mini-dot {
+    width: 34px;
+    height: 20px;
+    border-radius: 999px;
+    background: #CBD5E1;
+    padding: 2px;
+    flex-shrink: 0;
+    transition: background 0.18s ease;
+  }
+  .mini-switch.on .mini-dot { background: var(--orange); }
+  .mini-switch.on-blue .mini-dot { background: var(--blue); }
+  .mini-dot::after {
+    content: "";
+    display: block;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 0.18s ease;
+  }
+  .mini-switch.on .mini-dot::after,
+  .mini-switch.on-blue .mini-dot::after { transform: translateX(14px); }
+
+  .finish-subbox {
+    background: var(--surface);
+    border: 1px solid #FED7AA;
+    border-radius: 12px;
+    padding: 13px;
+    margin-bottom: 12px;
+  }
+  .finish-subbox:last-of-type { margin-bottom: 0; }
+  .finish-subbox-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: #9A3412;
+    flex-wrap: wrap;
+  }
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .chip-btn {
+    border: 1.5px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink-2);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .chip-btn:hover { border-color: var(--orange); color: #C2410C; }
+  .chip-btn.on {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: #FFFFFF;
+    box-shadow: 0 2px 6px rgba(249,115,22,0.28);
+  }
+  .chip-btn.blue-chip:hover { border-color: var(--blue); color: var(--blue); }
+  .chip-btn.blue-chip.on {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #FFFFFF;
+    box-shadow: 0 2px 6px rgba(37,99,235,0.28);
+  }
+  .custom-mm-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 9px;
+    flex-wrap: wrap;
+  }
+  .custom-mm-wrap label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink-2);
+  }
+  .custom-mm-wrap .text-input {
+    width: 112px;
+    min-height: 36px;
+    padding: 6px 34px 6px 10px;
+    font-size: 0.85rem;
+  }
+  .custom-mm-hint {
+    font-size: 0.73rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  /* Panel Harga Material */
+  .price-tier-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    padding: 11px 13px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .tier-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .price-reset-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink-2);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .price-reset-btn:hover { border-color: var(--red); color: var(--red); background: var(--red-soft); }
+
+  .price-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .price-item-card {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: border-color 0.18s ease;
+  }
+  .price-item-card:focus-within { border-color: var(--blue); background: var(--surface); }
+  .price-item-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .price-item-name { font-size: 0.82rem; font-weight: 800; color: var(--ink); line-height: 1.28; }
+  .price-item-unit { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+  .price-badge {
+    font-size: 0.67rem;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    background: var(--green-soft);
+    color: #047857;
+    border: 1px solid var(--green-border);
+  }
+  .price-badge.custom {
+    background: var(--blue-soft);
+    color: var(--blue-dark);
+    border-color: var(--blue-border);
+  }
+  .price-input-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .price-rp-prefix {
+    position: absolute;
+    left: 10px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .price-input {
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 10px 8px 34px;
+    background: var(--surface);
+    border: 1.5px solid var(--border-strong);
+    border-radius: 9px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    outline: none;
+  }
+  .price-input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
+  .price-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.72rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .price-rec-link {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--blue);
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+  .hebel-mode-toggle {
+    display: inline-flex;
+    border: 1px solid var(--border-strong);
+    border-radius: 7px;
+    overflow: hidden;
+    margin-top: 2px;
+  }
+  .hebel-mode-toggle button {
+    border: 0;
+    background: var(--surface);
+    color: var(--ink-2);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    cursor: pointer;
+  }
+  .hebel-mode-toggle button.on { background: var(--blue); color: #fff; }
+  .rab-badge-sm {
+    display: inline-block;
+    font-size: 0.66rem;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--green-soft);
+    color: #047857;
+  }
+  .rab-badge-sm.custom { background: var(--blue-soft); color: var(--blue-dark); }
+  .price-note-line {
+    margin-top: 10px;
+    font-size: 0.75rem;
+    color: var(--muted);
+    background: var(--bg);
+    border: 1px dashed var(--border-strong);
+    border-radius: 9px;
+    padding: 8px 11px;
+  }
+  @media (max-width: 640px) {
+    .sub-toggle-row { grid-template-columns: 1fr; }
+    .price-grid { grid-template-columns: 1fr; }
+  }
+  @media print {
+    #priceCard { display: none !important; }
+  }
+
 </style>
 </head>
 <body>
@@ -1622,7 +1910,7 @@
           </div>
           <div>
             <div style="font-size:0.92rem;font-weight:800;color:var(--ink);">Hitung sekalian kebutuhan Plesteran &amp; Acian</div>
-            <div style="font-size:0.78rem;color:var(--muted);">Tebal standar plesteran 15 mm (semen &amp; pasir) + acian 2 mm (semen PC)</div>
+            <div style="font-size:0.78rem;color:var(--muted);">Pilihan tebal plesteran (8–30 mm / custom) &amp; acian (1–5 mm / custom), konvensional atau mortar instan</div>
           </div>
         </div>
         <div class="switch-track"><div class="switch-knob"></div></div>
@@ -1630,19 +1918,112 @@
 
       <div class="plaster-options" id="plasterOptions">
         <div class="opt-block">
-          <div class="sub-section-title" style="color:#C2410C;">Jumlah Sisi Dinding yang Diplester &amp; Diaci</div>
+          <div class="sub-section-title" style="color:#C2410C;">Jumlah Sisi Dinding yang Difinishing</div>
           <div class="opt-grid-2" id="plasterSideGrid"></div>
         </div>
-        <div class="opt-block">
-          <div class="sub-section-title" style="color:#C2410C;">Rasio Campuran Adukan Plesteran (Semen : Pasir)</div>
-          <div class="opt-grid-3" id="plasterRatioGrid"></div>
+
+        <div class="sub-toggle-row">
+          <div class="mini-switch on" id="swPlasterWork" role="checkbox" aria-checked="true" tabindex="0">
+            <span>Hitung Plesteran</span>
+            <span class="mini-dot"></span>
+          </div>
+          <div class="mini-switch on" id="swAcianWork" role="checkbox" aria-checked="true" tabindex="0">
+            <span>Hitung Acian</span>
+            <span class="mini-dot"></span>
+          </div>
         </div>
-        <div class="opt-block" id="plasterBagWrap" style="margin-bottom:0;">
-          <div class="sub-section-title" style="color:#C2410C;">Kemasan Sak Semen (Plester &amp; Acian)</div>
+
+        <div class="finish-subbox" id="plasterDetailBox">
+          <div class="finish-subbox-head">
+            <span>Konfigurasi Plesteran</span>
+            <span id="plasterMmBadge" style="color:var(--orange-dark);">Tebal 15 mm</span>
+          </div>
+          <div class="opt-block" style="margin-bottom:12px;">
+            <div class="sub-section-title" style="color:#C2410C;">Jenis Bahan Plesteran</div>
+            <div class="opt-grid-2" id="plasterTypeGrid"></div>
+          </div>
+          <div class="opt-block" style="margin-bottom:12px;">
+            <div class="sub-section-title" style="color:#C2410C;">Pilihan Ketebalan Plesteran (mm)</div>
+            <div class="chip-row" id="plasterMmChips"></div>
+            <div class="custom-mm-wrap">
+              <label for="plasterMmInput">Tebal Custom:</label>
+              <div class="input-wrap">
+                <input type="text" inputmode="decimal" id="plasterMmInput" class="text-input has-unit" placeholder="15">
+                <span class="input-unit">mm</span>
+              </div>
+              <span class="custom-mm-hint">Rentang 5–50 mm (standar SNI 15 mm)</span>
+            </div>
+          </div>
+          <div class="opt-block" id="plasterRatioWrap" style="margin-bottom:0;">
+            <div class="sub-section-title" style="color:#C2410C;">Rasio Campuran Plesteran (Semen : Pasir)</div>
+            <div class="opt-grid-3" id="plasterRatioGrid"></div>
+          </div>
+        </div>
+
+        <div class="finish-subbox" id="acianDetailBox">
+          <div class="finish-subbox-head">
+            <span>Konfigurasi Acian</span>
+            <span id="acianMmBadge" style="color:var(--orange-dark);">Tebal 2 mm</span>
+          </div>
+          <div class="opt-block" style="margin-bottom:12px;">
+            <div class="sub-section-title" style="color:#C2410C;">Jenis Bahan Acian</div>
+            <div class="opt-grid-3" id="acianTypeGrid"></div>
+          </div>
+          <div class="opt-block" style="margin-bottom:0;">
+            <div class="sub-section-title" style="color:#C2410C;">Pilihan Ketebalan Acian (mm)</div>
+            <div class="chip-row" id="acianMmChips"></div>
+            <div class="custom-mm-wrap">
+              <label for="acianMmInput">Tebal Custom:</label>
+              <div class="input-wrap">
+                <input type="text" inputmode="decimal" id="acianMmInput" class="text-input has-unit" placeholder="2">
+                <span class="input-unit">mm</span>
+              </div>
+              <span class="custom-mm-hint">Rentang 0,5–10 mm (standar SNI 2 mm)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="opt-block" id="plasterBagWrap" style="margin-top:12px;margin-bottom:0;">
+          <div class="sub-section-title" style="color:#C2410C;">Kemasan Sak Semen PC (Plester / Acian)</div>
           <div class="opt-grid-2" id="plasterBagGrid"></div>
         </div>
         <div class="info-banner amber" id="plasterContextNote" style="display:none;"></div>
       </div>
+    </div>
+  </section>
+
+  <!-- ========== PANEL HARGA MATERIAL (REKOMENDASI + CUSTOM) ========== -->
+  <section class="step-card anim-in" id="priceCard" style="animation-delay:0.15s;">
+    <div class="step-head">
+      <div class="step-head-left">
+        <span class="step-badge-num orange">Rp</span>
+        <div>
+          <h2 class="step-title">Harga Material &amp; Estimasi Biaya (RAB Material)</h2>
+          <p class="step-desc">Gunakan harga rekomendasi pasaran atau ubah langsung sesuai harga toko bangunan di lokasi proyek Anda. Tersimpan otomatis di perangkat.</p>
+        </div>
+      </div>
+      <span class="status-chip info" id="priceStatus">Standar</span>
+    </div>
+
+    <div class="price-tier-bar">
+      <div class="tier-group">
+        <span style="font-size:0.78rem;font-weight:800;color:var(--ink-2);margin-right:4px;">Preset Rekomendasi:</span>
+        <button type="button" class="chip-btn blue-chip" data-ptier="0">Ekonomis</button>
+        <button type="button" class="chip-btn blue-chip on" data-ptier="1">Standar</button>
+        <button type="button" class="chip-btn blue-chip" data-ptier="2">Premium</button>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <div class="mini-switch on-blue" id="swIncludePrice" role="checkbox" aria-checked="true" tabindex="0" style="padding:6px 10px;">
+          <span style="font-size:0.76rem;">Tampilkan RAB Harga</span>
+          <span class="mini-dot"></span>
+        </div>
+        <button type="button" class="price-reset-btn" id="resetPricesBtn">Reset ke Rekomendasi</button>
+      </div>
+    </div>
+
+    <div id="priceFieldsWrap">
+      <div class="price-grid" id="priceGrid"></div>
+      <div class="price-note-line">Catatan: Seluruh nominal di atas murni merupakan acuan estimasi pengadaan bahan/material saja dan dapat disesuaikan per item. Kolom berlabel <strong>Custom</strong> tidak berubah saat ganti preset sampai Anda reset.</div>
     </div>
   </section>
 
@@ -2195,18 +2576,205 @@
   let nextWallUid = 1;
   let nextOpenUid = 1;
 
+    const PLASTER_MM_PRESETS = [8, 10, 12, 15, 18, 20, 25, 30];
+  const ACIAN_MM_PRESETS = [1, 1.5, 2, 2.5, 3, 4, 5];
+  const PRICE_STORE_KEY = "aripWallPriceV1";
+  const PRICE_TIERS_LABEL = ["Ekonomis", "Standar", "Premium"];
+
+  // Harga rekomendasi pasaran Indonesia [Ekonomis, Standar, Premium] (murni biaya material)
+  const REC_UNIT_PRICES = {
+    hebel_m3: [580000, 660000, 760000],
+    bm_sni:    [900, 1100, 1400],
+    bm_jumbo:  [1100, 1350, 1750],
+    bm_kecil:  [550, 750, 950],
+    bm_sedang: [700, 900, 1150],
+    bm_press:  [950, 1200, 1500],
+    bm_expose: [2000, 2600, 3500],
+    bm_bolong: [850, 1100, 1400],
+    bk_l3:     [3200, 4000, 5000],
+    bk_l2:     [3500, 4400, 5500],
+    bk_padat:  [4200, 5200, 6500],
+    bk_jumbo:  [5000, 6200, 7800],
+    bk_trass:  [4000, 5000, 6200],
+    bk_hb:     [5500, 6800, 8500],
+    rs_20_10:  [10000, 13500, 18000],
+    rs_20_12:  [11500, 15000, 20000],
+    rs_25_10:  [15000, 20000, 26000],
+    rs_30_10:  [20000, 27000, 35000],
+    gb_std:    [22000, 28000, 36000],
+    gb_slim:   [19000, 24000, 32000],
+    gb_jumbo:  [32000, 42000, 55000],
+    pn_eps75:  [245000, 295000, 365000],
+    pn_eps100: [285000, 345000, 425000],
+    pn_beton:  [185000, 235000, 295000]
+  };
+  const REC_MAT_PRICES = {
+    mortar_thinbed: [78000, 95000, 122000],
+    semen_pc_40:    [50000, 58000, 68000],
+    semen_pc_50:    [62000, 72000, 85000],
+    pasir_pasang:   [260000, 320000, 395000],
+    pasir_plester:  [280000, 340000, 420000],
+    mortar_plester: [68000, 82000, 105000],
+    mortar_acian:   [82000, 98000, 128000],
+    semen_putih:    [95000, 115000, 145000]
+  };
+
+  function loadSavedPrices() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(PRICE_STORE_KEY) || "{}");
+      return {
+        tier: [0, 1, 2].includes(raw.tier) ? raw.tier : 1,
+        custom: (raw.custom && typeof raw.custom === "object") ? raw.custom : {},
+        includePrice: raw.includePrice !== false,
+        hebelPriceMode: raw.hebelPriceMode === "bh" ? "bh" : "m3"
+      };
+    } catch (_) {
+      return { tier: 1, custom: {}, includePrice: true, hebelPriceMode: "m3" };
+    }
+  }
+  const _savedP = loadSavedPrices();
+
   const state = {
     walls: [createBlankWall()],
     catId: null,
     itemId: null,
-    jointCm: null,     // in cm (e.g. 1.5 cm or 0.3 cm for 3 mm)
-    mixRatio: 4,       // 1 : mixRatio
-    bagKg: 50,         // 40 or 50 kg
+    jointCm: null,
+    mixRatio: 4,
+    bagKg: 50,
     includePlaster: false,
     plasterSides: 2,
+    plasterWorkOn: true,
+    plasterType: "konvensional", // "konvensional" | "mortar"
+    plasterMm: 15,
     plasterRatio: 4,
+    acianWorkOn: true,
+    acianType: "pc",             // "pc" | "mortar" | "putih"
+    acianMm: 2,
+    includePrice: _savedP.includePrice,
+    priceTier: _savedP.tier,
+    priceCustom: _savedP.custom,
+    hebelPriceMode: _savedP.hebelPriceMode,
     lastResult: null
   };
+
+  function savePricePrefs() {
+    try {
+      localStorage.setItem(PRICE_STORE_KEY, JSON.stringify({
+        tier: state.priceTier,
+        custom: state.priceCustom,
+        includePrice: state.includePrice,
+        hebelPriceMode: state.hebelPriceMode
+      }));
+    } catch (_) {}
+  }
+
+  function fmtRp(num) {
+    if (!Number.isFinite(num)) return "Rp 0";
+    return "Rp " + new Intl.NumberFormat("id-ID", { maximumFractionDigits: 0 }).format(Math.round(num));
+  }
+
+  function parseRpInput(raw) {
+    const cleaned = String(raw || "").replace(/[^\d]/g, "");
+    if (cleaned === "") return null;
+    const n = Number(cleaned);
+    return Number.isFinite(n) && n >= 0 ? n : null;
+  }
+
+  function getRecPrice(key) {
+    if (REC_MAT_PRICES[key]) return REC_MAT_PRICES[key][state.priceTier];
+    if (REC_UNIT_PRICES[key]) return REC_UNIT_PRICES[key][state.priceTier];
+    if (key.startsWith("hebel_bh_")) {
+      const id = key.replace("hebel_bh_", "");
+      const hCat = CATEGORIES.find(c => c.id === "hebel");
+      const it = hCat ? hCat.items.find(i => i.id === id) : null;
+      if (it) {
+        const isiM3 = 1 / ((it.P/100) * (it.L/100) * (it.T/100));
+        return Math.round(REC_UNIT_PRICES.hebel_m3[state.priceTier] / isiM3 / 50) * 50;
+      }
+    }
+    return 0;
+  }
+
+  function getEffectivePrice(key) {
+    if (Object.prototype.hasOwnProperty.call(state.priceCustom, key) && Number.isFinite(state.priceCustom[key])) {
+      return { value: state.priceCustom[key], isCustom: true, rec: getRecPrice(key) };
+    }
+    const rec = getRecPrice(key);
+    return { value: rec, isCustom: false, rec };
+  }
+
+  function getActivePriceSpecs() {
+    const cat = getSelectedCat();
+    const item = getSelectedItem();
+    const specs = [];
+    if (cat && item) {
+      if (cat.id === "hebel") {
+        const isiM3 = 1 / ((item.P/100) * (item.L/100) * (item.T/100));
+        if (state.hebelPriceMode === "m3") {
+          specs.push({
+            key: "hebel_m3",
+            name: `Hebel (${item.dimText})`,
+            unit: "per m³",
+            extra: `±${fmtRp(getEffectivePrice("hebel_m3").value / isiM3)}/bh`,
+            isHebel: true
+          });
+        } else {
+          specs.push({
+            key: "hebel_bh_" + item.id,
+            name: `Hebel (${item.dimText})`,
+            unit: "per bh",
+            extra: `±${fmtRp(getEffectivePrice("hebel_bh_" + item.id).value * isiM3)}/m³`,
+            isHebel: true
+          });
+        }
+      } else {
+        specs.push({
+          key: item.id,
+          name: `${cat.short} (${item.dimText})`,
+          unit: `per ${cat.unitName.toLowerCase()} (${cat.unitLabel})`
+        });
+      }
+
+      if (cat.mode === "thinbed" || cat.mode === "panel") {
+        specs.push({ key: "mortar_thinbed", name: "Semen Mortar Perekat", unit: "per sak 40 kg" });
+      }
+    }
+
+    const needPC =
+      (cat && (cat.mode === "mortar" || cat.mode === "glass")) ||
+      (state.includePlaster && state.plasterWorkOn && state.plasterType === "konvensional") ||
+      (state.includePlaster && state.acianWorkOn && state.acianType === "pc") ||
+      !cat;
+
+    if (needPC) {
+      const pcKey = state.bagKg === 40 ? "semen_pc_40" : "semen_pc_50";
+      specs.push({ key: pcKey, name: `Semen PC (${state.bagKg} kg)`, unit: `per sak ${state.bagKg} kg` });
+    }
+    if (!cat || cat.mode === "mortar" || cat.mode === "glass") {
+      specs.push({ key: "pasir_pasang", name: "Pasir Pasang", unit: "per m³" });
+    }
+    if (state.includePlaster && state.plasterWorkOn) {
+      if (state.plasterType === "konvensional") {
+        specs.push({ key: "pasir_plester", name: "Pasir Plester (Ayak Halus)", unit: "per m³" });
+      } else {
+        specs.push({ key: "mortar_plester", name: "Mortar Instan Plester", unit: "per sak 40 kg" });
+      }
+    }
+    if (state.includePlaster && state.acianWorkOn) {
+      if (state.acianType === "mortar") {
+        specs.push({ key: "mortar_acian", name: "Mortar Instan Acian", unit: "per sak 40 kg" });
+      } else if (state.acianType === "putih") {
+        specs.push({ key: "semen_putih", name: "Semen Putih (Acian)", unit: "per sak 40 kg" });
+      }
+    }
+    return specs;
+  }
+
+  function refreshLiveResults() {
+    if (!state.lastResult) return;
+    if (calcWallMetrics().netTotal <= 0 || !getSelectedItem()) return;
+    runCalculation(true);
+  }
 
   function createBlankWall() {
     return {
@@ -2662,7 +3230,10 @@
     opts.classList.toggle("open", state.includePlaster);
 
     const cat = getSelectedCat();
-    const showSeparateBag = !cat || cat.mode === "thinbed" || cat.mode === "panel";
+    const showSeparateBag =
+      (!cat || cat.mode === "thinbed" || cat.mode === "panel") &&
+      ((state.plasterWorkOn && state.plasterType === "konvensional") ||
+       (state.acianWorkOn && state.acianType === "pc"));
 
     document.getElementById("plasterSideGrid").innerHTML = [
       { v: 1, title: "1 Sisi Dinding", desc: "Dinding batas / satu muka" },
@@ -2675,6 +3246,37 @@
         <div class="card-sub">${s.desc}</div>
       </button>`).join("");
 
+    const swP = document.getElementById("swPlasterWork");
+    const swA = document.getElementById("swAcianWork");
+    swP.classList.toggle("on", state.plasterWorkOn);
+    swP.setAttribute("aria-checked", String(state.plasterWorkOn));
+    swA.classList.toggle("on", state.acianWorkOn);
+    swA.setAttribute("aria-checked", String(state.acianWorkOn));
+
+    document.getElementById("plasterDetailBox").style.display = state.plasterWorkOn ? "block" : "none";
+    document.getElementById("acianDetailBox").style.display = state.acianWorkOn ? "block" : "none";
+
+    // Plaster details
+    document.getElementById("plasterMmBadge").textContent = `Tebal ${fmtId(state.plasterMm, state.plasterMm % 1 === 0 ? 0 : 1)} mm`;
+    document.getElementById("plasterTypeGrid").innerHTML = [
+      { v: "konvensional", title: "Konvensional", desc: "Semen PC + Pasir Plester" },
+      { v: "mortar", title: "Mortar Instan", desc: "Siap pakai (sak 40 kg)" }
+    ].map(t => `
+      <button type="button" class="visual-card opt-card ${state.plasterType === t.v ? "selected-orange" : ""}" data-ptype="${t.v}">
+        ${CHECK_SVG}
+        <div class="card-title">${t.title}</div>
+        <div class="card-sub">${t.desc}</div>
+      </button>`).join("");
+
+    document.getElementById("plasterMmChips").innerHTML = PLASTER_MM_PRESETS.map(v =>
+      `<button type="button" class="chip-btn ${Math.abs(state.plasterMm - v) < 0.01 ? "on" : ""}" data-pmm="${v}">${v} mm${v === 15 ? " (SNI)" : ""}</button>`
+    ).join("");
+    const pInp = document.getElementById("plasterMmInput");
+    if (document.activeElement !== pInp) {
+      pInp.value = String(state.plasterMm).replace(".", ",");
+    }
+
+    document.getElementById("plasterRatioWrap").style.display = state.plasterType === "konvensional" ? "block" : "none";
     document.getElementById("plasterRatioGrid").innerHTML = PLASTER_RATIOS.map(r => `
       <button type="button" class="visual-card opt-card ${state.plasterRatio === r.value ? "selected-orange" : ""}" data-pratio="${r.value}">
         ${CHECK_SVG}
@@ -2682,6 +3284,27 @@
         <div class="card-title">${r.label}</div>
         <div class="card-sub">${r.desc}</div>
       </button>`).join("");
+
+    // Acian details
+    document.getElementById("acianMmBadge").textContent = `Tebal ${fmtId(state.acianMm, state.acianMm % 1 === 0 ? 0 : 1)} mm`;
+    document.getElementById("acianTypeGrid").innerHTML = [
+      { v: "pc", title: "Semen PC", desc: `Sak ${state.bagKg} kg` },
+      { v: "mortar", title: "Mortar Acian", desc: "Instan (40 kg)" },
+      { v: "putih", title: "Semen Putih", desc: "Halus (40 kg)" }
+    ].map(t => `
+      <button type="button" class="visual-card opt-card ${state.acianType === t.v ? "selected-orange" : ""}" data-atype="${t.v}">
+        ${CHECK_SVG}
+        <div class="card-title">${t.title}</div>
+        <div class="card-sub">${t.desc}</div>
+      </button>`).join("");
+
+    document.getElementById("acianMmChips").innerHTML = ACIAN_MM_PRESETS.map(v =>
+      `<button type="button" class="chip-btn ${Math.abs(state.acianMm - v) < 0.01 ? "on" : ""}" data-amm="${v}">${fmtId(v, v % 1 === 0 ? 0 : 1)} mm${v === 2 ? " (SNI)" : ""}</button>`
+    ).join("");
+    const aInp = document.getElementById("acianMmInput");
+    if (document.activeElement !== aInp) {
+      aInp.value = String(state.acianMm).replace(".", ",");
+    }
 
     const bagWrap = document.getElementById("plasterBagWrap");
     bagWrap.style.display = showSeparateBag ? "block" : "none";
@@ -2696,17 +3319,79 @@
     }
 
     const note = document.getElementById("plasterContextNote");
-    if (cat && (cat.id === "roster" || cat.id === "glass")) {
+    if (!state.plasterWorkOn && !state.acianWorkOn) {
+      note.style.display = "flex";
+      note.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span>Aktifkan minimal salah satu opsi (<strong>Hitung Plesteran</strong> atau <strong>Hitung Acian</strong>) untuk menambahkannya ke kalkulasi.</span>`;
+    } else if (cat && (cat.id === "roster" || cat.id === "glass")) {
       note.style.display = "flex";
       note.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-        <span>Catatan: Material <strong>${escapeHtml(cat.short)}</strong> umumnya dibiarkan ekspos tanpa plesteran/acian. Perhitungan ini tetap dihitung penuh jika Anda memerlukannya untuk permukaan pelengkap/dinding masif.</span>`;
+        <span>Catatan: Material <strong>${escapeHtml(cat.short)}</strong> umumnya dibiarkan ekspos tanpa plesteran/acian. Perhitungan ini tetap dihitung penuh bila diperlukan untuk permukaan pelengkap.</span>`;
     } else if (cat && cat.id === "hebel") {
       note.style.display = "flex";
       note.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-        <span>Untuk dinding Hebel (AAC), angka dihitung memakai plester konvensional 15 mm (semen &amp; pasir) + acian 2 mm. Di lapangan, disarankan pelapis primer/bonding agent atau mortar plester instan khusus AAC.</span>`;
+        <span>Untuk dinding Hebel (AAC), direkomendasikan <strong>Mortar Instan Plester &amp; Acian</strong> (atau primer/bonding agent bila memakai plesteran konvensional).</span>`;
     } else {
       note.style.display = "none";
     }
+    renderPricePanel();
+  }
+
+  function renderPricePanel() {
+    const sw = document.getElementById("swIncludePrice");
+    const wrap = document.getElementById("priceFieldsWrap");
+    const status = document.getElementById("priceStatus");
+    if (!sw || !wrap) return;
+
+    sw.classList.toggle("on-blue", state.includePrice);
+    sw.setAttribute("aria-checked", String(state.includePrice));
+    wrap.style.display = state.includePrice ? "block" : "none";
+
+    document.querySelectorAll("#priceCard [data-ptier]").forEach(btn => {
+      btn.classList.toggle("on", Number(btn.dataset.ptier) === state.priceTier);
+    });
+
+    const specs = getActivePriceSpecs();
+    const customCount = specs.filter(s => Object.prototype.hasOwnProperty.call(state.priceCustom, s.key)).length;
+    if (!state.includePrice) {
+      status.textContent = "Nonaktif";
+      status.className = "status-chip";
+    } else if (customCount > 0) {
+      status.textContent = `${PRICE_TIERS_LABEL[state.priceTier]} + ${customCount} Custom`;
+      status.className = "status-chip ready";
+    } else {
+      status.textContent = `Rekomendasi ${PRICE_TIERS_LABEL[state.priceTier]}`;
+      status.className = "status-chip info";
+    }
+
+    const grid = document.getElementById("priceGrid");
+    grid.innerHTML = specs.map(s => {
+      const p = getEffectivePrice(s.key);
+      const hebelToggle = s.isHebel ? `
+        <div class="hebel-mode-toggle" data-hmode-wrap="1">
+          <button type="button" class="${state.hebelPriceMode === "m3" ? "on" : ""}" data-hmode="m3">Per m³</button>
+          <button type="button" class="${state.hebelPriceMode === "bh" ? "on" : ""}" data-hmode="bh">Per bh</button>
+        </div>` : "";
+      return `
+      <div class="price-item-card" data-pkey="${s.key}">
+        <div class="price-item-head">
+          <div>
+            <div class="price-item-name">${escapeHtml(s.name)}</div>
+            <div class="price-item-unit">${escapeHtml(s.unit)}${s.extra ? ` • <span data-hextra="${s.key}">${escapeHtml(s.extra)}</span>` : ""}</div>
+            ${hebelToggle}
+          </div>
+          <span class="price-badge ${p.isCustom ? "custom" : ""}" data-pbadge="${s.key}">${p.isCustom ? "Custom" : "Rekomendasi"}</span>
+        </div>
+        <div class="price-input-row">
+          <span class="price-rp-prefix">Rp</span>
+          <input type="text" inputmode="numeric" class="price-input" data-pinput="${s.key}" value="${fmtInt(p.value)}" placeholder="${fmtInt(p.rec)}">
+        </div>
+        <div class="price-meta-row">
+          <span>Acuan: ${fmtRp(p.rec)}</span>
+          ${p.isCustom ? `<button type="button" class="price-rec-link" data-prestore="${s.key}">Pakai Rekomendasi</button>` : `<span>Siap edit</span>`}
+        </div>
+      </div>`;
+    }).join("");
   }
 
   function updateStepPills() {
@@ -2738,12 +3423,13 @@
      9. EXACT CIVIL ENGINEERING CALCULATION ENGINE
         (Zero mid-step rounding; Math.ceil ONLY on final purchase units)
      ========================================================= */
-  function runCalculation() {
+  function runCalculation(silent = false) {
     const wallM = calcWallMetrics();
     const cat = getSelectedCat();
     const item = getSelectedItem();
 
     if (wallM.netTotal <= 0) {
+      if (silent) return;
       SFX.warn();
       const card = document.getElementById("step1Card");
       card.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -2753,6 +3439,7 @@
       return;
     }
     if (!cat || !item) {
+      if (silent) return;
       SFX.warn();
       const card = document.getElementById("step2Card");
       card.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -2762,36 +3449,32 @@
       return;
     }
 
-    const WASTE = 1.05;             // +5% cadangan potongan/pecah
-    const SHRINKAGE = 1.2;          // Faktor susut adukan basah ke kering lepas
-    const CEMENT_DENSITY = 1250;    // Berat isi gembur Semen Portland (kg/m3) standar QS/SNI
-    const ACIAN_KG_PER_M2 = 3.25;   // Koefisien SNI AHSP acian ±2 mm (kg/m2/sisi)
+    const WASTE = 1.05;
+    const SHRINKAGE = 1.2;
+    const CEMENT_DENSITY = 1250;
+    const PLASTER_MORTAR_KG_MM = 1.90; // Mortar instan plester per m2 per mm tebal
+    const ACIAN_COEF_MM = { pc: 1.625, mortar: 1.35, putih: 1.50 }; // pc: 2mm = 3,25 kg/m2 (AHSP SNI)
 
-    // Convert cm -> meter (exact IEEE-754)
     const P_m = item.P / 100;
-    const L_m = item.L / 100;       // ketebalan dinding
+    const L_m = item.L / 100;
     const T_m = item.T / 100;
     const t_siar_m = state.jointCm / 100;
 
-    // 1. Units per m2
     const areaPerModule = (P_m + t_siar_m) * (T_m + t_siar_m);
     const nPerM2 = 1 / areaPerModule;
     const volUnit = P_m * L_m * T_m;
     const isiPerM3 = 1 / volUnit;
 
-    // 2. Total Units (Pure vs +5% Waste)
     const A = wallM.netTotal;
     const unitMurni = A * nPerM2;
     const unitWasteRaw = unitMurni * WASTE;
     const unitBeli = Math.ceil(unitWasteRaw);
 
-    // 3. Masonry Volume (m3)
     const volWallGrossM3 = A * L_m;
     const volUnitsPerM2 = nPerM2 * volUnit;
-    const volUnitsMurniM3 = unitMurni * volUnit;          // == unitMurni / isiPerM3
+    const volUnitsMurniM3 = unitMurni * volUnit;
     const volUnitsBeliM3 = unitBeli * volUnit;
 
-    // 4. Joint Mortar Volume per m2: (1 * 1 * L) - (n * vol_unit)
     const vSpesiWetPerM2 = Math.max(0, (1 * 1 * L_m) - volUnitsPerM2);
     const vSpesiWetTotal = A * vSpesiWetPerM2;
 
@@ -2806,7 +3489,6 @@
       unitMurni, unitWasteRaw, unitBeli,
       volWallGrossM3, volUnitsMurniM3, volUnitsBeliM3,
       vSpesiWetPerM2, vSpesiWetTotal,
-      // mortar outputs
       isThinbed: cat.mode === "thinbed",
       isPanel: cat.mode === "panel",
       mortar: null,
@@ -2817,11 +3499,11 @@
         cementBagsBeli: 0,
         sandM3Murni: 0,
         sandM3Waste: 0
-      }
+      },
+      cost: null
     };
 
     if (cat.mode === "thinbed" || cat.mode === "panel") {
-      // Perekat Instan Mortar (40 kg/sak, yield ±25,5 L basah/sak, faktor aplikasi 1,15)
       const yieldSakM3 = 0.0255;
       const appFactor = 1.15;
       const vMortarAppPerM2 = vSpesiWetPerM2 * appFactor;
@@ -2830,28 +3512,21 @@
       const sakMurni = A / m2PerSak;
       const sakWasteRaw = sakMurni * WASTE;
       const sakBeli = Math.ceil(sakWasteRaw);
-      const kgMurni = sakMurni * 40;
       res.mortar = {
         type: "instant",
         bagSizeKg: 40,
-        appFactor,
-        yieldSakM3,
-        m2PerSak,
-        m3PerSak,
-        sakMurni,
-        sakWasteRaw,
-        sakBeli,
-        kgMurni
+        appFactor, yieldSakM3,
+        m2PerSak, m3PerSak,
+        sakMurni, sakWasteRaw, sakBeli,
+        kgMurni: sakMurni * 40
       };
     } else {
-      // Konvensional (Semen + Pasir) — Faktor susut 1,2
       const r = state.mixRatio;
       const vKeringPerM2 = vSpesiWetPerM2 * SHRINKAGE;
       const vKeringTotal = vKeringPerM2 * A;
       const vSemenLooseTotal = vKeringTotal * (1 / (1 + r));
       const vPasirMurni = vKeringTotal * (r / (1 + r));
       const kgSemenMurni = vSemenLooseTotal * CEMENT_DENSITY;
-
       const kgSemenWaste = kgSemenMurni * WASTE;
       const sakMurni = kgSemenMurni / state.bagKg;
       const sakWasteRaw = kgSemenWaste / state.bagKg;
@@ -2862,16 +3537,9 @@
         type: "conventional",
         ratio: r,
         bagSizeKg: state.bagKg,
-        vKeringPerM2,
-        vKeringTotal,
-        vSemenLooseTotal,
-        kgSemenMurni,
-        kgSemenWaste,
-        sakMurni,
-        sakWasteRaw,
-        sakBeli,
-        vPasirMurni,
-        vPasirWaste
+        vKeringPerM2, vKeringTotal, vSemenLooseTotal,
+        kgSemenMurni, kgSemenWaste, sakMurni, sakWasteRaw, sakBeli,
+        vPasirMurni, vPasirWaste
       };
 
       res.totals.cementKgMurni += kgSemenMurni;
@@ -2880,79 +3548,246 @@
       res.totals.sandM3Waste += vPasirWaste;
     }
 
-    // 5. Optional Plaster (15 mm) & Acian (2 mm)
-    if (state.includePlaster) {
+    // Plesteran & Acian dengan ketebalan & tipe fleksibel
+    if (state.includePlaster && (state.plasterWorkOn || state.acianWorkOn)) {
       const sides = state.plasterSides;
       const pArea = A * sides;
-      const rp = state.plasterRatio;
-      const tPlester = 0.015; // 15 mm
-      const vWetPlester = pArea * tPlester;
-      const vKeringPlester = vWetPlester * SHRINKAGE;
-      const vSemLoosePlester = vKeringPlester * (1 / (1 + rp));
-      const pasirPlesterMurni = vKeringPlester * (rp / (1 + rp));
-      const kgSemPlesterMurni = vSemLoosePlester * CEMENT_DENSITY;
+      const doPlaster = Boolean(state.plasterWorkOn);
+      const doAcian = Boolean(state.acianWorkOn);
+      const tPlesterMm = Math.min(50, Math.max(5, Number(state.plasterMm) || 15));
+      const tPlesterM = tPlesterMm / 1000;
+      const tAcianMm = Math.min(10, Math.max(0.5, Number(state.acianMm) || 2));
 
-      const kgSemPlesterWaste = kgSemPlesterMurni * WASTE;
-      const sakPlesterMurni = kgSemPlesterMurni / state.bagKg;
-      const sakPlesterBeli = Math.ceil(kgSemPlesterWaste / state.bagKg);
-      const pasirPlesterWaste = pasirPlesterMurni * WASTE;
-
-      // Acian 2 mm -> SNI AHSP 3,25 kg/m2/sisi
-      const kgAcianMurni = pArea * ACIAN_KG_PER_M2;
-      const kgAcianWaste = kgAcianMurni * WASTE;
-      const sakAcianMurni = kgAcianMurni / state.bagKg;
-      const sakAcianBeli = Math.ceil(kgAcianWaste / state.bagKg);
-
-      res.plaster = {
-        sides, pArea, ratio: rp, tPlester,
-        vWetPlester, vKeringPlester,
-        kgSemPlesterMurni, kgSemPlesterWaste, sakPlesterMurni, sakPlesterBeli,
-        pasirPlesterMurni, pasirPlesterWaste,
-        kgAcianMurni, kgAcianWaste, sakAcianMurni, sakAcianBeli,
+      const pObj = {
+        sides, pArea,
+        doPlaster, plasterType: state.plasterType, tPlesterMm, tPlesterM, ratio: state.plasterRatio,
+        vWetPlester: 0, vKeringPlester: 0,
+        kgSemPlesterMurni: 0, kgSemPlesterWaste: 0,
+        sakPlesterMurni: 0, sakPlesterBeli: 0, plasterBagKg: state.bagKg,
+        pasirPlesterMurni: 0, pasirPlesterWaste: 0,
+        doAcian, acianType: state.acianType, tAcianMm,
+        acianCoef: ACIAN_COEF_MM[state.acianType] || 1.625,
+        acianLabel: state.acianType === "pc" ? "Semen PC" : (state.acianType === "mortar" ? "Mortar Instan Acian" : "Semen Putih"),
+        acianBagKg: state.acianType === "pc" ? state.bagKg : 40,
+        kgAcianMurni: 0, kgAcianWaste: 0, sakAcianMurni: 0, sakAcianBeli: 0,
         bagSizeKg: state.bagKg
       };
 
-      res.totals.cementKgMurni += kgSemPlesterMurni + kgAcianMurni;
-      res.totals.cementKgWaste += kgSemPlesterWaste + kgAcianWaste;
-      res.totals.sandM3Murni += pasirPlesterMurni;
-      res.totals.sandM3Waste += pasirPlesterWaste;
+      if (doPlaster) {
+        pObj.vWetPlester = pArea * tPlesterM;
+        if (state.plasterType === "konvensional") {
+          pObj.plasterBagKg = state.bagKg;
+          pObj.vKeringPlester = pObj.vWetPlester * SHRINKAGE;
+          const vSemLoose = pObj.vKeringPlester * (1 / (1 + state.plasterRatio));
+          pObj.pasirPlesterMurni = pObj.vKeringPlester * (state.plasterRatio / (1 + state.plasterRatio));
+          pObj.pasirPlesterWaste = pObj.pasirPlesterMurni * WASTE;
+          pObj.kgSemPlesterMurni = vSemLoose * CEMENT_DENSITY;
+          pObj.kgSemPlesterWaste = pObj.kgSemPlesterMurni * WASTE;
+          pObj.sakPlesterMurni = pObj.kgSemPlesterMurni / state.bagKg;
+          pObj.sakPlesterBeli = Math.ceil(pObj.kgSemPlesterWaste / state.bagKg);
+
+          res.totals.cementKgMurni += pObj.kgSemPlesterMurni;
+          res.totals.cementKgWaste += pObj.kgSemPlesterWaste;
+          res.totals.sandM3Murni += pObj.pasirPlesterMurni;
+          res.totals.sandM3Waste += pObj.pasirPlesterWaste;
+        } else {
+          pObj.plasterBagKg = 40;
+          pObj.kgSemPlesterMurni = pArea * tPlesterMm * PLASTER_MORTAR_KG_MM;
+          pObj.kgSemPlesterWaste = pObj.kgSemPlesterMurni * WASTE;
+          pObj.sakPlesterMurni = pObj.kgSemPlesterMurni / 40;
+          pObj.sakPlesterBeli = Math.ceil(pObj.kgSemPlesterWaste / 40);
+        }
+      }
+
+      if (doAcian) {
+        pObj.kgAcianMurni = pArea * tAcianMm * pObj.acianCoef;
+        pObj.kgAcianWaste = pObj.kgAcianMurni * WASTE;
+        pObj.sakAcianMurni = pObj.kgAcianMurni / pObj.acianBagKg;
+        pObj.sakAcianBeli = Math.ceil(pObj.kgAcianWaste / pObj.acianBagKg);
+
+        if (state.acianType === "pc") {
+          res.totals.cementKgMurni += pObj.kgAcianMurni;
+          res.totals.cementKgWaste += pObj.kgAcianWaste;
+        }
+      }
+
+      res.plaster = pObj;
     }
 
-    res.totals.cementBagsBeli = Math.ceil(res.totals.cementKgWaste / state.bagKg);
+    res.totals.cementBagsBeli = res.totals.cementKgWaste > 0
+      ? Math.ceil(res.totals.cementKgWaste / state.bagKg)
+      : 0;
+
+    // -------------------------------------------------
+    // Hitung RAB Biaya Material (Murni Material, Zero Dobel-Hitung)
+    // -------------------------------------------------
+    const rabRows = [];
+    let totalBeli = 0;
+    let totalMurni = 0;
+    let hasAnyCustom = false;
+    let idxNo = 1;
+
+    function addRab(name, detail, qtyBeliText, qtyMurniVal, qtyBeliVal, unitPriceObj, unitLabel) {
+      if (unitPriceObj.isCustom) hasAnyCustom = true;
+      const sub = qtyBeliVal * unitPriceObj.value;
+      const subM = qtyMurniVal * unitPriceObj.value;
+      totalBeli += sub;
+      totalMurni += subM;
+      rabRows.push({
+        no: idxNo++,
+        name, detail,
+        qtyBeliText,
+        unitLabel,
+        unitPrice: unitPriceObj.value,
+        isCustom: unitPriceObj.isCustom,
+        subtotal: sub
+      });
+    }
+
+    if (cat.id === "hebel") {
+      if (state.hebelPriceMode === "m3") {
+        const pH = getEffectivePrice("hebel_m3");
+        addRab(
+          `Hebel / AAC — ${item.dimText}`,
+          `Setara ${fmtInt(unitBeli)} bh (${fmtId(isiPerM3, 1)} bh/m³)`,
+          `${fmtId(volUnitsBeliM3, 3)} m³`,
+          volUnitsMurniM3, volUnitsBeliM3, pH, "/m³"
+        );
+      } else {
+        const pH = getEffectivePrice("hebel_bh_" + item.id);
+        addRab(
+          `Hebel / AAC — ${item.dimText}`,
+          `Setara ${fmtId(volUnitsBeliM3, 3)} m³`,
+          `${fmtInt(unitBeli)} bh`,
+          unitMurni, unitBeli, pH, "/bh"
+        );
+      }
+    } else {
+      const pU = getEffectivePrice(item.id);
+      addRab(
+        `${cat.short} — ${item.dimText}`,
+        `Murni ${fmtId(unitMurni, 2)} ${cat.unitLabel} • +5% waste`,
+        `${fmtInt(unitBeli)} ${cat.unitLabel}`,
+        unitMurni, unitBeli, pU, `/${cat.unitLabel}`
+      );
+    }
+
+    if (res.mortar.type === "instant") {
+      const pM = getEffectivePrice("mortar_thinbed");
+      addRab(
+        "Semen Mortar Perekat (40 kg/sak)",
+        `Tebal ${fmtId(res.jointCm * 10, 0)} mm • murni ${fmtId(res.mortar.sakMurni, 2)} sak`,
+        `${fmtInt(res.mortar.sakBeli)} sak`,
+        res.mortar.sakMurni, res.mortar.sakBeli, pM, "/sak"
+      );
+    } else {
+      const pPas = getEffectivePrice("pasir_pasang");
+      addRab(
+        `Pasir Pasang (1:${res.mortar.ratio})`,
+        `Murni ${fmtId(res.mortar.vPasirMurni, 3)} m³ • +5% waste`,
+        `${fmtId(res.mortar.vPasirWaste, 3)} m³`,
+        res.mortar.vPasirMurni, res.mortar.vPasirWaste, pPas, "/m³"
+      );
+    }
+
+    // Gabungkan seluruh kebutuhan Semen PC ke 1 baris pembelian agar tidak ada pembulatan ganda
+    if (res.totals.cementKgWaste > 0) {
+      const pcParts = [];
+      if (res.mortar.type === "conventional") pcParts.push(`Pasangan (${fmtId(res.mortar.kgSemenMurni, 1)} kg)`);
+      if (res.plaster && res.plaster.doPlaster && res.plaster.plasterType === "konvensional") {
+        pcParts.push(`Plester ${fmtId(res.plaster.tPlesterMm, res.plaster.tPlesterMm%1===0?0:1)}mm (${fmtId(res.plaster.kgSemPlesterMurni, 1)} kg)`);
+      }
+      if (res.plaster && res.plaster.doAcian && res.plaster.acianType === "pc") {
+        pcParts.push(`Acian ${fmtId(res.plaster.tAcianMm, res.plaster.tAcianMm%1===0?0:1)}mm (${fmtId(res.plaster.kgAcianMurni, 1)} kg)`);
+      }
+      const pPC = getEffectivePrice(state.bagKg === 40 ? "semen_pc_40" : "semen_pc_50");
+      addRab(
+        `Semen PC (Sak ${state.bagKg} kg)${pcParts.length > 1 ? " — Gabungan" : ""}`,
+        `${pcParts.join(" + ")} • Murni ${fmtId(res.totals.cementKgMurni / state.bagKg, 2)} sak`,
+        `${fmtInt(res.totals.cementBagsBeli)} sak`,
+        res.totals.cementKgMurni / state.bagKg, res.totals.cementBagsBeli, pPC, "/sak"
+      );
+    }
+
+    if (res.plaster) {
+      if (res.plaster.doPlaster) {
+        if (res.plaster.plasterType === "konvensional") {
+          const pPp = getEffectivePrice("pasir_plester");
+          addRab(
+            `Pasir Plester Ayak ${fmtId(res.plaster.tPlesterMm, res.plaster.tPlesterMm%1===0?0:1)} mm (1:${res.plaster.ratio})`,
+            `${res.plaster.sides} sisi (${fmtId(res.plaster.pArea, 2)} m²) • murni ${fmtId(res.plaster.pasirPlesterMurni, 3)} m³`,
+            `${fmtId(res.plaster.pasirPlesterWaste, 3)} m³`,
+            res.plaster.pasirPlesterMurni, res.plaster.pasirPlesterWaste, pPp, "/m³"
+          );
+        } else {
+          const pMp = getEffectivePrice("mortar_plester");
+          addRab(
+            `Mortar Instan Plester ${fmtId(res.plaster.tPlesterMm, res.plaster.tPlesterMm%1===0?0:1)} mm (40 kg)`,
+            `${res.plaster.sides} sisi (${fmtId(res.plaster.pArea, 2)} m²) • murni ${fmtId(res.plaster.sakPlesterMurni, 2)} sak`,
+            `${fmtInt(res.plaster.sakPlesterBeli)} sak`,
+            res.plaster.sakPlesterMurni, res.plaster.sakPlesterBeli, pMp, "/sak"
+          );
+        }
+      }
+      if (res.plaster.doAcian && res.plaster.acianType !== "pc") {
+        const keyA = res.plaster.acianType === "mortar" ? "mortar_acian" : "semen_putih";
+        const pAc = getEffectivePrice(keyA);
+        addRab(
+          `${res.plaster.acianLabel} ${fmtId(res.plaster.tAcianMm, res.plaster.tAcianMm%1===0?0:1)} mm (40 kg)`,
+          `${res.plaster.sides} sisi (${fmtId(res.plaster.pArea, 2)} m²) • murni ${fmtId(res.plaster.sakAcianMurni, 2)} sak`,
+          `${fmtInt(res.plaster.sakAcianBeli)} sak`,
+          res.plaster.sakAcianMurni, res.plaster.sakAcianBeli, pAc, "/sak"
+        );
+      }
+    }
+
+    res.cost = {
+      enabled: state.includePrice,
+      tierLabel: PRICE_TIERS_LABEL[state.priceTier],
+      hasAnyCustom,
+      rows: rabRows,
+      totalBeli,
+      totalMurni,
+      perM2: totalBeli / A
+    };
 
     state.lastResult = res;
-    SFX.chime();
-    renderResults(res);
+    if (!silent) SFX.chime();
+    renderResults(res, silent);
     renderPrintReport(res);
     updateStepPills();
 
     const sec = document.getElementById("resultsSection");
-    sec.classList.remove("show");
-    void sec.offsetWidth;
-    sec.classList.add("show");
-    setTimeout(() => { sec.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+    if (!silent) {
+      sec.classList.remove("show");
+      void sec.offsetWidth;
+      sec.classList.add("show");
+      setTimeout(() => { sec.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+    } else {
+      sec.classList.add("show");
+    }
   }
 
   /* =========================================================
      10. RENDER RESULTS UI & PROPORTION BAR
      ========================================================= */
-  function renderResults(r) {
+  function renderResults(r, silent = false) {
     const unitCap = r.cat.unitName;
     const unitS = r.cat.unitLabel;
     const jointLabel = (r.cat.mode === "thinbed" || r.cat.mode === "panel")
       ? `${fmtId(r.jointCm * 10, 0)} mm`
       : `${fmtId(r.jointCm, 1)} cm`;
 
-    // Proportion bar volumes
     const vUnit = r.volUnitsMurniM3;
     const vJoint = r.vSpesiWetTotal;
-    const vPlast = r.plaster ? (r.plaster.vWetPlester + r.plaster.pArea * 0.002) : 0;
+    const vPlast = r.plaster
+      ? ((r.plaster.doPlaster ? r.plaster.vWetPlester : 0) + (r.plaster.doAcian ? r.plaster.pArea * (r.plaster.tAcianMm / 1000) : 0))
+      : 0;
     const vSum = Math.max(0.0001, vUnit + vJoint + vPlast);
     const pctUnit = (vUnit / vSum) * 100;
     const pctJoint = (vJoint / vSum) * 100;
     const pctPlast = (vPlast / vSum) * 100;
 
-    // Build KPI cards
     let cardsHTML = `
       <div class="kpi-card hero-span">
         <div class="kpi-icon">
@@ -2960,7 +3795,7 @@
         </div>
         <div class="kpi-body">
           <div class="kpi-label">Rekomendasi Beli ${escapeHtml(r.cat.short)} (+5% Waste)</div>
-          <div class="kpi-main"><span class="counter" data-to="${r.unitBeli}" data-dec="0">0</span><span class="unit">${unitCap} (${unitS})</span></div>
+          <div class="kpi-main"><span class="counter" data-to="${r.unitBeli}" data-dec="0">${silent ? fmtInt(r.unitBeli) : "0"}</span><span class="unit">${unitCap} (${unitS})</span></div>
           <div class="kpi-compare">
             <span class="compare-pill exact">Murni Matematis: ${fmtId(r.unitMurni, 2)} ${unitS}</span>
             <span class="compare-pill buy">+5% Waste: ${fmtId(r.unitWasteRaw, 2)} → ${fmtInt(r.unitBeli)} ${unitS}</span>
@@ -2972,6 +3807,26 @@
         </div>
       </div>`;
 
+    if (r.cost && r.cost.enabled) {
+      const basis = r.cost.hasAnyCustom ? `Preset ${r.cost.tierLabel} + Custom` : `Rekomendasi ${r.cost.tierLabel}`;
+      cardsHTML += `
+      <div class="kpi-card hero-span" style="background:linear-gradient(135deg,#ECFDF5 0%,#FFFFFF 100%);border-color:var(--green-border);">
+        <div class="kpi-icon" style="background:#D1FAE5;color:#047857;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>
+        </div>
+        <div class="kpi-body">
+          <div class="kpi-label" style="color:#047857;">Total Estimasi Biaya Material (RAB Beli +5% Waste)</div>
+          <div class="kpi-main" style="color:#064E3B;">${fmtRp(r.cost.totalBeli)}</div>
+          <div class="kpi-compare">
+            <span class="compare-pill exact">Estimasi Murni: ${fmtRp(r.cost.totalMurni)}</span>
+            <span class="compare-pill buy">Biaya Material / m²: ${fmtRp(r.cost.perM2)}</span>
+            <span class="compare-pill">${escapeHtml(basis)}</span>
+          </div>
+          <div class="kpi-note">Perhitungan khusus pengadaan material saja. Ubah harga langsung di panel Harga Material untuk melihat perubahan otomatis.</div>
+        </div>
+      </div>`;
+    }
+
     if (r.cat.id === "hebel") {
       cardsHTML += `
       <div class="kpi-card slate">
@@ -2980,7 +3835,7 @@
         </div>
         <div class="kpi-body">
           <div class="kpi-label">Kubikasi Hebel (m³)</div>
-          <div class="kpi-main"><span class="counter" data-to="${r.volUnitsBeliM3}" data-dec="2">0</span><span class="unit">m³</span></div>
+          <div class="kpi-main"><span class="counter" data-to="${r.volUnitsBeliM3}" data-dec="2">${silent ? fmtId(r.volUnitsBeliM3, 2) : "0"}</span><span class="unit">m³</span></div>
           <div class="kpi-compare">
             <span class="compare-pill exact">Murni: ${fmtId(r.volUnitsMurniM3, 3)} m³</span>
             <span class="compare-pill buy">Dgn +5%: ${fmtId(r.volUnitsBeliM3, 3)} m³</span>
@@ -2998,7 +3853,7 @@
         </div>
         <div class="kpi-body">
           <div class="kpi-label">Semen Mortar Perekat (40 kg/sak)</div>
-          <div class="kpi-main"><span class="counter" data-to="${r.mortar.sakBeli}" data-dec="0">0</span><span class="unit">sak</span></div>
+          <div class="kpi-main"><span class="counter" data-to="${r.mortar.sakBeli}" data-dec="0">${silent ? fmtInt(r.mortar.sakBeli) : "0"}</span><span class="unit">sak</span></div>
           <div class="kpi-compare">
             <span class="compare-pill exact">Murni: ${fmtId(r.mortar.sakMurni, 2)} sak</span>
             <span class="compare-pill buy">+5% Waste: ${fmtId(r.mortar.sakWasteRaw, 2)} → ${fmtInt(r.mortar.sakBeli)} sak</span>
@@ -3014,7 +3869,7 @@
         </div>
         <div class="kpi-body">
           <div class="kpi-label">Semen Pasangan (1:${r.mortar.ratio} • Sak ${r.mortar.bagSizeKg} kg)</div>
-          <div class="kpi-main"><span class="counter" data-to="${r.mortar.sakBeli}" data-dec="0">0</span><span class="unit">sak</span></div>
+          <div class="kpi-main"><span class="counter" data-to="${r.mortar.sakBeli}" data-dec="0">${silent ? fmtInt(r.mortar.sakBeli) : "0"}</span><span class="unit">sak</span></div>
           <div class="kpi-compare">
             <span class="compare-pill exact">Murni: ${fmtId(r.mortar.kgSemenMurni, 1)} kg (${fmtId(r.mortar.sakMurni, 2)} sak)</span>
             <span class="compare-pill buy">+5%: ${fmtInt(r.mortar.sakBeli)} sak</span>
@@ -3028,7 +3883,7 @@
         </div>
         <div class="kpi-body">
           <div class="kpi-label">Pasir Pasang (1:${r.mortar.ratio})</div>
-          <div class="kpi-main"><span class="counter" data-to="${r.mortar.vPasirWaste}" data-dec="3">0</span><span class="unit">m³</span></div>
+          <div class="kpi-main"><span class="counter" data-to="${r.mortar.vPasirWaste}" data-dec="3">${silent ? fmtId(r.mortar.vPasirWaste, 3) : "0"}</span><span class="unit">m³</span></div>
           <div class="kpi-compare">
             <span class="compare-pill exact">Murni: ${fmtId(r.mortar.vPasirMurni, 3)} m³</span>
             <span class="compare-pill buy">+5% Waste: ${fmtId(r.mortar.vPasirWaste, 3)} m³</span>
@@ -3038,134 +3893,140 @@
       </div>`;
     }
 
-    if (r.plaster) {
+    if (r.plaster && r.plaster.doPlaster) {
+      const pMm = fmtId(r.plaster.tPlesterMm, r.plaster.tPlesterMm%1===0?0:1);
       cardsHTML += `
       <div class="kpi-card green">
         <div class="kpi-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M3 16h18"/></svg>
         </div>
         <div class="kpi-body">
-          <div class="kpi-label">Plesteran 15 mm (${r.plaster.sides} Sisi • 1:${r.plaster.ratio})</div>
-          <div class="kpi-main"><span class="counter" data-to="${r.plaster.sakPlesterBeli}" data-dec="0">0</span><span class="unit">sak (${r.plaster.bagSizeKg} kg)</span></div>
+          <div class="kpi-label">Plesteran ${pMm} mm (${r.plaster.sides} Sisi • ${r.plaster.plasterType === "mortar" ? "Mortar Instan" : "1:" + r.plaster.ratio})</div>
+          <div class="kpi-main"><span class="counter" data-to="${r.plaster.sakPlesterBeli}" data-dec="0">${silent ? fmtInt(r.plaster.sakPlesterBeli) : "0"}</span><span class="unit">sak (${r.plaster.plasterBagKg} kg)</span></div>
           <div class="kpi-compare">
-            <span class="compare-pill exact">Semen Murni: ${fmtId(r.plaster.kgSemPlesterMurni, 1)} kg</span>
-            <span class="compare-pill buy">Pasir (+5%): ${fmtId(r.plaster.pasirPlesterWaste, 3)} m³</span>
+            <span class="compare-pill exact">Murni: ${fmtId(r.plaster.kgSemPlesterMurni, 1)} kg</span>
+            ${r.plaster.plasterType === "konvensional" ? `<span class="compare-pill buy">Pasir (+5%): ${fmtId(r.plaster.pasirPlesterWaste, 3)} m³</span>` : `<span class="compare-pill buy">Siap Pakai (40 kg)</span>`}
           </div>
-          <div class="kpi-note">Luas plesteran: ${fmtId(r.plaster.pArea, 2)} m² (Pasir murni ${fmtId(r.plaster.pasirPlesterMurni, 3)} m³).</div>
+          <div class="kpi-note">Luas plesteran: ${fmtId(r.plaster.pArea, 2)} m²${r.plaster.plasterType === "konvensional" ? ` (Pasir murni ${fmtId(r.plaster.pasirPlesterMurni, 3)} m³)` : " (1,90 kg/m²/mm + 5% waste)"}.</div>
         </div>
-      </div>
+      </div>`;
+    }
+
+    if (r.plaster && r.plaster.doAcian) {
+      const aMm = fmtId(r.plaster.tAcianMm, r.plaster.tAcianMm%1===0?0:1);
+      cardsHTML += `
       <div class="kpi-card green">
         <div class="kpi-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69 5.66 9.03a7 7 0 1 0 9.9 0Z"/></svg>
         </div>
         <div class="kpi-body">
-          <div class="kpi-label">Acian 2 mm (${r.plaster.sides} Sisi • PC)</div>
-          <div class="kpi-main"><span class="counter" data-to="${r.plaster.sakAcianBeli}" data-dec="0">0</span><span class="unit">sak (${r.plaster.bagSizeKg} kg)</span></div>
+          <div class="kpi-label">Acian ${aMm} mm (${r.plaster.sides} Sisi • ${escapeHtml(r.plaster.acianLabel)})</div>
+          <div class="kpi-main"><span class="counter" data-to="${r.plaster.sakAcianBeli}" data-dec="0">${silent ? fmtInt(r.plaster.sakAcianBeli) : "0"}</span><span class="unit">sak (${r.plaster.acianBagKg} kg)</span></div>
           <div class="kpi-compare">
             <span class="compare-pill exact">Murni: ${fmtId(r.plaster.kgAcianMurni, 1)} kg (${fmtId(r.plaster.sakAcianMurni, 2)} sak)</span>
             <span class="compare-pill buy">+5%: ${fmtId(r.plaster.kgAcianWaste, 1)} kg</span>
           </div>
-          <div class="kpi-note">Koefisien standar SNI AHSP: 3,25 kg semen/m²/sisi.</div>
+          <div class="kpi-note">Koefisien: ${fmtId(r.plaster.acianCoef, 3)} kg/m²/mm (${fmtId(r.plaster.acianCoef * r.plaster.tAcianMm, 2)} kg/m² pada ${aMm} mm).</div>
         </div>
       </div>`;
+    }
 
-      // Combined total Portland cement & sand for one-trip procurement
-      const comboTitle = (r.mortar.type === "conventional")
-        ? "Total Gabungan Belanja (Pasangan + Plester + Acian)"
-        : "Total Gabungan Semen PC & Pasir (Plester + Acian)";
+    if (r.plaster && (r.totals.cementBagsBeli > 0 || r.totals.sandM3Waste > 0)) {
       cardsHTML += `
       <div class="kpi-card hero-span" style="background:linear-gradient(135deg,#FFF7ED 0%,#FFFFFF 100%);border-color:var(--orange-border);">
         <div class="kpi-icon" style="background:#FFEDD5;color:#C2410C;">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
         </div>
         <div class="kpi-body">
-          <div class="kpi-label" style="color:#C2410C;">${comboTitle}</div>
+          <div class="kpi-label" style="color:#C2410C;">Total Gabungan Semen PC &amp; Pasir (Anti Pembulatan Ganda)</div>
           <div class="kpi-compare" style="margin-top:8px;">
-            <span class="compare-pill buy" style="font-size:0.9rem;padding:6px 12px;">Total Semen PC (${r.bagKg} kg): <strong>${fmtInt(r.totals.cementBagsBeli)} sak</strong> (${fmtId(r.totals.cementKgWaste, 1)} kg dgn +5%)</span>
-            <span class="compare-pill buy" style="font-size:0.9rem;padding:6px 12px;">Total Pasir (+5%): <strong>${fmtId(r.totals.sandM3Waste, 3)} m³</strong></span>
+            ${r.totals.cementBagsBeli > 0 ? `<span class="compare-pill buy" style="font-size:0.9rem;padding:6px 12px;">Total Semen PC (${r.bagKg} kg): <strong>${fmtInt(r.totals.cementBagsBeli)} sak</strong> (${fmtId(r.totals.cementKgWaste, 1)} kg dgn +5%)</span>` : ""}
+            ${r.totals.sandM3Waste > 0 ? `<span class="compare-pill buy" style="font-size:0.9rem;padding:6px 12px;">Total Pasir (+5%): <strong>${fmtId(r.totals.sandM3Waste, 3)} m³</strong></span>` : ""}
             ${r.mortar.type === "instant" ? `<span class="compare-pill exact" style="font-size:0.9rem;padding:6px 12px;">+ Mortar Perekat 40 kg: <strong>${fmtInt(r.mortar.sakBeli)} sak</strong></span>` : ""}
           </div>
-          <div class="kpi-note">Total gabungan dihitung dari angka murni sebelum pembulatan per pos agar tidak terjadi pembulatan ganda (over-budget).</div>
+          <div class="kpi-note">Seluruh Semen PC digabung dari angka kg murni sebelum pembulatan akhir ke sak bulat.</div>
         </div>
       </div>`;
     }
 
-    // Transparency Formula Table rows
+    const rabTableHTML = (r.cost && r.cost.enabled) ? `
+      <div class="panel-box">
+        <h3 class="panel-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          Rincian RAB Kebutuhan &amp; Biaya Material
+        </h3>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr><th>No</th><th>Uraian Material</th><th class="num-col">Vol. Beli (+5%)</th><th class="num-col">Harga Satuan</th><th>Status</th><th class="num-col">Subtotal</th></tr>
+            </thead>
+            <tbody>
+              ${r.cost.rows.map(row => `
+                <tr>
+                  <td>${row.no}</td>
+                  <td><strong>${escapeHtml(row.name)}</strong><br><span style="font-size:0.73rem;color:var(--muted);">${escapeHtml(row.detail)}</span></td>
+                  <td class="num-col"><strong>${escapeHtml(row.qtyBeliText)}</strong></td>
+                  <td class="num-col">${fmtRp(row.unitPrice)}${escapeHtml(row.unitLabel)}</td>
+                  <td><span class="rab-badge-sm ${row.isCustom ? "custom" : ""}">${row.isCustom ? "Custom" : "Rekom."}</span></td>
+                  <td class="num-col"><strong>${fmtRp(row.subtotal)}</strong></td>
+                </tr>`).join("")}
+              <tr class="total-row">
+                <td colspan="5"><strong>TOTAL ESTIMASI BIAYA MATERIAL (${fmtId(r.wallM.netTotal, 2)} m² • ${fmtRp(r.cost.perM2)}/m²)</strong></td>
+                <td class="num-col"><strong>${fmtRp(r.cost.totalBeli)}</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>` : "";
+
     const formulaRows = [
-      [
-        "Jumlah Unit per m²",
-        `<span class="mono">1 / ((${fmtId(r.P_m,3)} + ${fmtId(r.t_siar_m,3)}) × (${fmtId(r.T_m,3)} + ${fmtId(r.t_siar_m,3)}))</span>`,
-        `${fmtId(r.nPerM2, 3)} ${unitS}/m²`
-      ],
-      [
-        "Volume 1 Unit Material",
-        `<span class="mono">${fmtId(r.P_m,3)} × ${fmtId(r.L_m,3)} × ${fmtId(r.T_m,3)} m</span>`,
-        `${fmtId(r.volUnit, 6)} m³ (${fmtId(r.isiPerM3, 2)} ${unitS}/m³)`
-      ],
-      [
-        `Total Kebutuhan ${r.cat.short}`,
-        `<span class="mono">${fmtId(r.wallM.netTotal,2)} m² × ${fmtId(r.nPerM2,3)} ${unitS}/m² (× 1,05 waste)</span>`,
-        `Murni ${fmtId(r.unitMurni, 2)} | Beli ${fmtInt(r.unitBeli)} ${unitS}`
-      ],
-      [
-        "Volume Spesi / Perekat Basah per m²",
-        `<span class="mono">(1 × 1 × ${fmtId(r.L_m,3)}) − (${fmtId(r.nPerM2,3)} × ${fmtId(r.volUnit,6)})</span>`,
-        `${fmtId(r.vSpesiWetPerM2, 5)} m³/m²`
-      ]
+      ["Jumlah Unit per m²", `<span class="mono">1 / ((${fmtId(r.P_m,3)} + ${fmtId(r.t_siar_m,3)}) × (${fmtId(r.T_m,3)} + ${fmtId(r.t_siar_m,3)}))</span>`, `${fmtId(r.nPerM2, 3)} ${unitS}/m²`],
+      ["Volume 1 Unit Material", `<span class="mono">${fmtId(r.P_m,3)} × ${fmtId(r.L_m,3)} × ${fmtId(r.T_m,3)} m</span>`, `${fmtId(r.volUnit, 6)} m³ (${fmtId(r.isiPerM3, 2)} ${unitS}/m³)`],
+      [`Total Kebutuhan ${r.cat.short}`, `<span class="mono">${fmtId(r.wallM.netTotal,2)} m² × ${fmtId(r.nPerM2,3)} ${unitS}/m² (× 1,05 waste)</span>`, `Murni ${fmtId(r.unitMurni, 2)} | Beli ${fmtInt(r.unitBeli)} ${unitS}`],
+      ["Volume Spesi / Perekat Basah per m²", `<span class="mono">(1 × 1 × ${fmtId(r.L_m,3)}) − (${fmtId(r.nPerM2,3)} × ${fmtId(r.volUnit,6)})</span>`, `${fmtId(r.vSpesiWetPerM2, 5)} m³/m²`]
     ];
 
     if (r.mortar.type === "instant") {
-      formulaRows.push([
-        "Kebutuhan Mortar Perekat (40 kg/sak)",
-        `<span class="mono">(${fmtId(r.vSpesiWetTotal,4)} × 1,15) ÷ 0,0255 m³/sak</span>`,
-        `Murni ${fmtId(r.mortar.sakMurni, 2)} sak | Beli ${fmtInt(r.mortar.sakBeli)} sak`
-      ]);
+      formulaRows.push(["Kebutuhan Mortar Perekat (40 kg/sak)", `<span class="mono">(${fmtId(r.vSpesiWetTotal,4)} × 1,15) ÷ 0,0255 m³/sak</span>`, `Murni ${fmtId(r.mortar.sakMurni, 2)} sak | Beli ${fmtInt(r.mortar.sakBeli)} sak`]);
     } else {
-      formulaRows.push([
-        "Volume Adukan Kering Lepas (× 1,2)",
-        `<span class="mono">${fmtId(r.vSpesiWetTotal,4)} m³ × 1,2</span>`,
-        `${fmtId(r.mortar.vKeringTotal, 4)} m³`
-      ]);
-      formulaRows.push([
-        `Semen Pasangan (1:${r.mortar.ratio} • ρ=1.250 kg/m³)`,
-        `<span class="mono">(${fmtId(r.mortar.vKeringTotal,4)} ÷ ${1+r.mortar.ratio}) × 1.250 kg/m³</span>`,
-        `${fmtId(r.mortar.kgSemenMurni, 1)} kg (Beli ${fmtInt(r.mortar.sakBeli)} sak)`
-      ]);
-      formulaRows.push([
-        `Pasir Pasang (1:${r.mortar.ratio})`,
-        `<span class="mono">${fmtId(r.mortar.vKeringTotal,4)} × (${r.mortar.ratio}/${1+r.mortar.ratio})</span>`,
-        `Murni ${fmtId(r.mortar.vPasirMurni, 3)} | +5% ${fmtId(r.mortar.vPasirWaste, 3)} m³`
-      ]);
+      formulaRows.push(["Volume Adukan Kering Lepas (× 1,2)", `<span class="mono">${fmtId(r.vSpesiWetTotal,4)} m³ × 1,2</span>`, `${fmtId(r.mortar.vKeringTotal, 4)} m³`]);
+      formulaRows.push([`Semen Pasangan (1:${r.mortar.ratio} • ρ=1.250 kg/m³)`, `<span class="mono">(${fmtId(r.mortar.vKeringTotal,4)} ÷ ${1+r.mortar.ratio}) × 1.250 kg/m³</span>`, `${fmtId(r.mortar.kgSemenMurni, 1)} kg (Beli ${fmtInt(r.mortar.sakBeli)} sak)`]);
+      formulaRows.push([`Pasir Pasang (1:${r.mortar.ratio})`, `<span class="mono">${fmtId(r.mortar.vKeringTotal,4)} × (${r.mortar.ratio}/${1+r.mortar.ratio})</span>`, `Murni ${fmtId(r.mortar.vPasirMurni, 3)} | +5% ${fmtId(r.mortar.vPasirWaste, 3)} m³`]);
+    }
+    if (r.plaster && r.plaster.doPlaster) {
+      const pMm = fmtId(r.plaster.tPlesterMm, r.plaster.tPlesterMm%1===0?0:1);
+      if (r.plaster.plasterType === "konvensional") {
+        formulaRows.push([`Plesteran ${pMm} mm (${r.plaster.sides} sisi • 1:${r.plaster.ratio})`, `<span class="mono">${fmtId(r.plaster.pArea,2)} × ${fmtId(r.plaster.tPlesterM,4)} × 1,2 = ${fmtId(r.plaster.vKeringPlester,4)} m³ kering</span>`, `Semen ${fmtId(r.plaster.kgSemPlesterMurni,1)} kg | Pasir ${fmtId(r.plaster.pasirPlesterMurni,3)} m³`]);
+      } else {
+        formulaRows.push([`Mortar Plester ${pMm} mm (${r.plaster.sides} sisi)`, `<span class="mono">${fmtId(r.plaster.pArea,2)} m² × ${pMm} mm × 1,90 kg/m²/mm</span>`, `Murni ${fmtId(r.plaster.kgSemPlesterMurni,1)} kg | Beli ${fmtInt(r.plaster.sakPlesterBeli)} sak`]);
+      }
+    }
+    if (r.plaster && r.plaster.doAcian) {
+      const aMm = fmtId(r.plaster.tAcianMm, r.plaster.tAcianMm%1===0?0:1);
+      formulaRows.push([`Acian ${r.plaster.acianLabel} ${aMm} mm (${r.plaster.sides} sisi)`, `<span class="mono">${fmtId(r.plaster.pArea,2)} m² × ${aMm} mm × ${fmtId(r.plaster.acianCoef,3)} kg/m²/mm</span>`, `Murni ${fmtId(r.plaster.kgAcianMurni,1)} kg | Beli ${fmtInt(r.plaster.sakAcianBeli)} sak`]);
     }
 
-    if (r.plaster) {
-      formulaRows.push([
-        `Plesteran 15 mm (${r.plaster.sides} sisi • 1:${r.plaster.ratio})`,
-        `<span class="mono">${fmtId(r.plaster.pArea,2)} × 0,015 × 1,2 = ${fmtId(r.plaster.vKeringPlester,4)} m³ kering</span>`,
-        `Semen ${fmtId(r.plaster.kgSemPlesterMurni,1)} kg | Pasir ${fmtId(r.plaster.pasirPlesterMurni,3)} m³`
-      ]);
-      formulaRows.push([
-        `Acian 2 mm (${r.plaster.sides} sisi)`,
-        `<span class="mono">${fmtId(r.plaster.pArea,2)} m² × 3,25 kg/m²</span>`,
-        `Murni ${fmtId(r.plaster.kgAcianMurni,1)} kg | Beli ${fmtInt(r.plaster.sakAcianBeli)} sak`
-      ]);
-    }
+    const plasterChip = r.plaster
+      ? `<span class="rh-chip">${r.plaster.doPlaster ? `Plt ${fmtId(r.plaster.tPlesterMm, r.plaster.tPlesterMm%1===0?0:1)}mm` : ""}${r.plaster.doPlaster && r.plaster.doAcian ? " + " : ""}${r.plaster.doAcian ? `Aci ${fmtId(r.plaster.tAcianMm, r.plaster.tAcianMm%1===0?0:1)}mm` : ""} (${r.plaster.sides}s)</span>`
+      : "";
 
     document.getElementById("resultsSection").innerHTML = `
       <div class="result-header-banner">
         <div>
-          <h2 class="rh-title">Hasil Kalkulasi Kebutuhan Material</h2>
+          <h2 class="rh-title">Hasil Kalkulasi Kebutuhan &amp; RAB Material</h2>
           <p class="rh-meta">${escapeHtml(r.cat.name)} &mdash; <strong>${escapeHtml(r.item.label)}</strong> (${escapeHtml(r.item.dimText)})</p>
         </div>
         <div class="rh-chips">
           <span class="rh-chip">Luas Bersih: ${fmtId(r.wallM.netTotal, 2)} m²</span>
           <span class="rh-chip">Tebal Siar: ${jointLabel}</span>
           ${r.mortar.type === "conventional" ? `<span class="rh-chip">Campuran 1:${r.mortar.ratio}</span>` : `<span class="rh-chip">Mortar Instan 40 kg</span>`}
-          ${r.plaster ? `<span class="rh-chip">Plester &amp; Acian ${r.plaster.sides} Sisi</span>` : ""}
+          ${plasterChip}
         </div>
       </div>
 
       <div class="kpi-grid">${cardsHTML}</div>
+
+      ${rabTableHTML}
 
       <div class="panel-box">
         <h3 class="panel-title">
@@ -3173,9 +4034,9 @@
           Visualisasi Proporsi Volume Material Terpasang
         </h3>
         <div class="stacked-bar">
-          <div class="bar-seg" style="width:0%;background:#2563EB;" data-w="${pctUnit.toFixed(2)}%"></div>
-          <div class="bar-seg" style="width:0%;background:#0F172A;" data-w="${pctJoint.toFixed(2)}%"></div>
-          ${vPlast > 0 ? `<div class="bar-seg" style="width:0%;background:#F97316;" data-w="${pctPlast.toFixed(2)}%"></div>` : ""}
+          <div class="bar-seg" style="width:${silent ? pctUnit.toFixed(2) : "0"}%;background:#2563EB;" data-w="${pctUnit.toFixed(2)}%"></div>
+          <div class="bar-seg" style="width:${silent ? pctJoint.toFixed(2) : "0"}%;background:#0F172A;" data-w="${pctJoint.toFixed(2)}%"></div>
+          ${vPlast > 0 ? `<div class="bar-seg" style="width:${silent ? pctPlast.toFixed(2) : "0"}%;background:#F97316;" data-w="${pctPlast.toFixed(2)}%"></div>` : ""}
         </div>
         <div class="legend-grid">
           <div class="legend-item"><span class="legend-dot" style="background:#2563EB;"></span>Unit ${escapeHtml(r.cat.short)}: ${fmtId(vUnit, 3)} m³ (${fmtId(pctUnit, 1)}%)</div>
@@ -3215,17 +4076,18 @@
       </div>
     `;
 
-    // Animate counters & stacked bars
-    document.querySelectorAll("#resultsSection .counter").forEach(el => {
-      animateValue(el, Number(el.dataset.to), Number(el.dataset.dec), 620);
-    });
-    requestAnimationFrame(() => {
-      setTimeout(() => {
-        document.querySelectorAll("#resultsSection .bar-seg").forEach(seg => {
-          seg.style.width = seg.dataset.w;
-        });
-      }, 60);
-    });
+    if (!silent) {
+      document.querySelectorAll("#resultsSection .counter").forEach(el => {
+        animateValue(el, Number(el.dataset.to), Number(el.dataset.dec), 620);
+      });
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          document.querySelectorAll("#resultsSection .bar-seg").forEach(seg => {
+            seg.style.width = seg.dataset.w;
+          });
+        }, 60);
+      });
+    }
 
     document.getElementById("printBtn").addEventListener("click", () => {
       SFX.click();
@@ -3243,7 +4105,7 @@
   }
 
   /* =========================================================
-     11. RENDER DEDICATED A4 PRINT / PDF REPORT
+     11. RENDER DEDICATED A4 PRINT / PDF REPORT (RAB MATERIAL)
      ========================================================= */
   function renderPrintReport(r) {
     const pName = document.getElementById("projName").value.trim() || "—";
@@ -3252,14 +4114,13 @@
     const dateStr = new Intl.DateTimeFormat("id-ID", {
       weekday: "long", day: "numeric", month: "long", year: "numeric"
     }).format(new Date());
-    const timeStr = new Intl.DateTimeFormat("id-ID", {
-      hour: "2-digit", minute: "2-digit"
-    }).format(new Date());
+    const timeStr = new Intl.DateTimeFormat("id-ID", { hour: "2-digit", minute: "2-digit" }).format(new Date());
 
     const unitS = r.cat.unitLabel;
     const jointLabel = (r.cat.mode === "thinbed" || r.cat.mode === "panel")
       ? `${fmtId(r.jointCm * 10, 0)} mm`
       : `${fmtId(r.jointCm, 1)} cm`;
+    const hasPrice = r.cost && r.cost.enabled;
 
     const wallRows = r.wallM.details.filter(d => d.valid).map((d, i) => {
       const opsDesc = d.openings.filter(o => o.ok).map(o =>
@@ -3277,7 +4138,31 @@
       </tr>`;
     }).join("");
 
-    let recapRows = `
+    let recapHTML = "";
+    if (hasPrice) {
+      recapHTML = `
+      <table class="pr-table">
+        <thead>
+          <tr><th class="pr-c" style="width:24px;">No</th><th>Uraian Material</th><th class="pr-r">Vol. Beli (+5%)</th><th class="pr-r">Harga Satuan</th><th class="pr-c">Status</th><th class="pr-r">Jumlah Harga</th></tr>
+        </thead>
+        <tbody>
+          ${r.cost.rows.map(row => `
+            <tr>
+              <td class="pr-c">${row.no}</td>
+              <td><strong>${escapeHtml(row.name)}</strong><br><span style="font-size:6.9pt;color:#64748B;">${escapeHtml(row.detail)}</span></td>
+              <td class="pr-r"><strong>${escapeHtml(row.qtyBeliText)}</strong></td>
+              <td class="pr-r">${fmtRp(row.unitPrice)}${escapeHtml(row.unitLabel)}</td>
+              <td class="pr-c">${row.isCustom ? "Custom" : "Rekom."}</td>
+              <td class="pr-r"><strong>${fmtRp(row.subtotal)}</strong></td>
+            </tr>`).join("")}
+          <tr class="pr-buy">
+            <td colspan="5"><strong>TOTAL ESTIMASI BIAYA MATERIAL (${fmtId(r.wallM.netTotal, 2)} m² • ${fmtRp(r.cost.perM2)}/m²)</strong></td>
+            <td class="pr-r"><strong>${fmtRp(r.cost.totalBeli)}</strong></td>
+          </tr>
+        </tbody>
+      </table>`;
+    } else {
+      let rows = `
       <tr>
         <td class="pr-c">1</td>
         <td><strong>${escapeHtml(r.cat.short)} — ${escapeHtml(r.item.label)}</strong><br><span style="font-size:7pt;color:#64748B;">Dimensi ${escapeHtml(r.item.dimText)} • ${fmtId(r.nPerM2,2)} ${unitS}/m²</span></td>
@@ -3285,73 +4170,33 @@
         <td class="pr-r">${fmtId(r.unitWasteRaw - r.unitMurni, 2)} ${unitS}</td>
         <td class="pr-r"><strong>${fmtInt(r.unitBeli)} ${r.cat.unitName}</strong></td>
       </tr>`;
-
-    let rn = 2;
-    if (r.cat.id === "hebel") {
-      recapRows += `<tr>
-        <td class="pr-c">${rn++}</td>
-        <td><strong>Kubikasi Hebel (m³)</strong><br><span style="font-size:7pt;color:#64748B;">Isi ±${fmtId(r.isiPerM3, 2)} bh/m³</span></td>
-        <td class="pr-r">${fmtId(r.volUnitsMurniM3, 3)} m³</td>
-        <td class="pr-r">${fmtId(r.volUnitsBeliM3 - r.volUnitsMurniM3, 3)} m³</td>
-        <td class="pr-r"><strong>${fmtId(r.volUnitsBeliM3, 3)} m³</strong></td>
-      </tr>`;
+      let rn = 2;
+      if (r.cat.id === "hebel") {
+        rows += `<tr><td class="pr-c">${rn++}</td><td><strong>Kubikasi Hebel (m³)</strong></td><td class="pr-r">${fmtId(r.volUnitsMurniM3, 3)} m³</td><td class="pr-r">${fmtId(r.volUnitsBeliM3 - r.volUnitsMurniM3, 3)} m³</td><td class="pr-r"><strong>${fmtId(r.volUnitsBeliM3, 3)} m³</strong></td></tr>`;
+      }
+      if (r.mortar.type === "instant") {
+        rows += `<tr><td class="pr-c">${rn++}</td><td><strong>Semen Mortar Perekat Instan (40 kg/sak)</strong></td><td class="pr-r">${fmtId(r.mortar.sakMurni, 2)} sak</td><td class="pr-r">${fmtId(r.mortar.sakWasteRaw - r.mortar.sakMurni, 2)} sak</td><td class="pr-r"><strong>${fmtInt(r.mortar.sakBeli)} sak</strong></td></tr>`;
+      } else {
+        rows += `<tr><td class="pr-c">${rn++}</td><td><strong>Semen Pasangan (1:${r.mortar.ratio})</strong></td><td class="pr-r">${fmtId(r.mortar.sakMurni, 2)} sak</td><td class="pr-r">${fmtId(r.mortar.sakWasteRaw - r.mortar.sakMurni, 2)} sak</td><td class="pr-r"><strong>${fmtInt(r.mortar.sakBeli)} sak</strong></td></tr>`;
+        rows += `<tr><td class="pr-c">${rn++}</td><td><strong>Pasir Pasang (1:${r.mortar.ratio})</strong></td><td class="pr-r">${fmtId(r.mortar.vPasirMurni, 3)} m³</td><td class="pr-r">${fmtId(r.mortar.vPasirWaste - r.mortar.vPasirMurni, 3)} m³</td><td class="pr-r"><strong>${fmtId(r.mortar.vPasirWaste, 3)} m³</strong></td></tr>`;
+      }
+      if (r.plaster && r.plaster.doPlaster) {
+        const pMm = fmtId(r.plaster.tPlesterMm, r.plaster.tPlesterMm%1===0?0:1);
+        rows += `<tr><td class="pr-c">${rn++}</td><td><strong>Plesteran ${pMm} mm (${r.plaster.sides} sisi • ${r.plaster.plasterType==="mortar"?"Mortar Instan":"1:"+r.plaster.ratio})</strong></td><td class="pr-r">${fmtId(r.plaster.sakPlesterMurni, 2)} sak</td><td class="pr-r">${fmtId(r.plaster.sakPlesterMurni*0.05, 2)} sak</td><td class="pr-r"><strong>${fmtInt(r.plaster.sakPlesterBeli)} sak (${r.plaster.plasterBagKg} kg)</strong></td></tr>`;
+        if (r.plaster.plasterType === "konvensional") {
+          rows += `<tr><td class="pr-c">${rn++}</td><td><strong>Pasir Plester Ayak ${pMm} mm</strong></td><td class="pr-r">${fmtId(r.plaster.pasirPlesterMurni, 3)} m³</td><td class="pr-r">${fmtId(r.plaster.pasirPlesterWaste - r.plaster.pasirPlesterMurni, 3)} m³</td><td class="pr-r"><strong>${fmtId(r.plaster.pasirPlesterWaste, 3)} m³</strong></td></tr>`;
+        }
+      }
+      if (r.plaster && r.plaster.doAcian) {
+        const aMm = fmtId(r.plaster.tAcianMm, r.plaster.tAcianMm%1===0?0:1);
+        rows += `<tr><td class="pr-c">${rn++}</td><td><strong>Acian ${escapeHtml(r.plaster.acianLabel)} ${aMm} mm (${r.plaster.sides} sisi)</strong></td><td class="pr-r">${fmtId(r.plaster.sakAcianMurni, 2)} sak</td><td class="pr-r">${fmtId(r.plaster.sakAcianMurni*0.05, 2)} sak</td><td class="pr-r"><strong>${fmtInt(r.plaster.sakAcianBeli)} sak (${r.plaster.acianBagKg} kg)</strong></td></tr>`;
+      }
+      recapHTML = `<table class="pr-table"><thead><tr><th class="pr-c" style="width:26px;">No</th><th>Uraian Material</th><th class="pr-r">Angka Murni</th><th class="pr-r">Waste (+5%)</th><th class="pr-r">Rekomendasi Beli</th></tr></thead><tbody>${rows}</tbody></table>`;
     }
 
-    if (r.mortar.type === "instant") {
-      recapRows += `<tr>
-        <td class="pr-c">${rn++}</td>
-        <td><strong>Semen Mortar Perekat Instan (40 kg/sak)</strong><br><span style="font-size:7pt;color:#64748B;">Tebal perekat ${jointLabel} • Daya sebar ±${fmtId(r.mortar.m2PerSak, 1)} m²/sak</span></td>
-        <td class="pr-r">${fmtId(r.mortar.sakMurni, 2)} sak</td>
-        <td class="pr-r">${fmtId(r.mortar.sakWasteRaw - r.mortar.sakMurni, 2)} sak</td>
-        <td class="pr-r"><strong>${fmtInt(r.mortar.sakBeli)} sak (40 kg)</strong></td>
-      </tr>`;
-    } else {
-      recapRows += `<tr>
-        <td class="pr-c">${rn++}</td>
-        <td><strong>Semen Pasangan (1:${r.mortar.ratio})</strong><br><span style="font-size:7pt;color:#64748B;">Kemasan ${r.mortar.bagSizeKg} kg/sak (${fmtId(r.mortar.kgSemenMurni, 1)} kg murni)</span></td>
-        <td class="pr-r">${fmtId(r.mortar.sakMurni, 2)} sak</td>
-        <td class="pr-r">${fmtId(r.mortar.sakWasteRaw - r.mortar.sakMurni, 2)} sak</td>
-        <td class="pr-r"><strong>${fmtInt(r.mortar.sakBeli)} sak (${r.mortar.bagSizeKg} kg)</strong></td>
-      </tr>
-      <tr>
-        <td class="pr-c">${rn++}</td>
-        <td><strong>Pasir Pasang (1:${r.mortar.ratio})</strong><br><span style="font-size:7pt;color:#64748B;">Pasir bersih ayak bebas lumpur</span></td>
-        <td class="pr-r">${fmtId(r.mortar.vPasirMurni, 3)} m³</td>
-        <td class="pr-r">${fmtId(r.mortar.vPasirWaste - r.mortar.vPasirMurni, 3)} m³</td>
-        <td class="pr-r"><strong>${fmtId(r.mortar.vPasirWaste, 3)} m³</strong></td>
-      </tr>`;
-    }
-
-    if (r.plaster) {
-      recapRows += `
-      <tr>
-        <td class="pr-c">${rn++}</td>
-        <td><strong>Semen Plesteran 15 mm (${r.plaster.sides} sisi • 1:${r.plaster.ratio})</strong><br><span style="font-size:7pt;color:#64748B;">Luas ${fmtId(r.plaster.pArea,2)} m² (${fmtId(r.plaster.kgSemPlesterMurni,1)} kg murni)</span></td>
-        <td class="pr-r">${fmtId(r.plaster.sakPlesterMurni, 2)} sak</td>
-        <td class="pr-r">${fmtId(r.plaster.sakPlesterMurni * 0.05, 2)} sak</td>
-        <td class="pr-r"><strong>${fmtInt(r.plaster.sakPlesterBeli)} sak (${r.plaster.bagSizeKg} kg)</strong></td>
-      </tr>
-      <tr>
-        <td class="pr-c">${rn++}</td>
-        <td><strong>Pasir Plesteran 15 mm (${r.plaster.sides} sisi • 1:${r.plaster.ratio})</strong></td>
-        <td class="pr-r">${fmtId(r.plaster.pasirPlesterMurni, 3)} m³</td>
-        <td class="pr-r">${fmtId(r.plaster.pasirPlesterWaste - r.plaster.pasirPlesterMurni, 3)} m³</td>
-        <td class="pr-r"><strong>${fmtId(r.plaster.pasirPlesterWaste, 3)} m³</strong></td>
-      </tr>
-      <tr>
-        <td class="pr-c">${rn++}</td>
-        <td><strong>Semen Acian 2 mm (${r.plaster.sides} sisi • PC)</strong><br><span style="font-size:7pt;color:#64748B;">Koefisien 3,25 kg/m²/sisi (${fmtId(r.plaster.kgAcianMurni,1)} kg murni)</span></td>
-        <td class="pr-r">${fmtId(r.plaster.sakAcianMurni, 2)} sak</td>
-        <td class="pr-r">${fmtId(r.plaster.sakAcianMurni * 0.05, 2)} sak</td>
-        <td class="pr-r"><strong>${fmtInt(r.plaster.sakAcianBeli)} sak (${r.plaster.bagSizeKg} kg)</strong></td>
-      </tr>
-      <tr class="pr-buy">
-        <td colspan="2"><strong>${r.mortar.type === "conventional" ? `TOTAL GABUNGAN SEMEN PC (${r.bagKg} kg) &amp; PASIR (+5% Waste)` : `TOTAL SEMEN PC PLESTER + ACIAN (${r.bagKg} kg) &amp; PASIR (+5% Waste)`}</strong></td>
-        <td class="pr-r">${fmtId(r.totals.cementKgMurni / r.bagKg, 2)} sak</td>
-        <td class="pr-r">${fmtId(r.totals.sandM3Waste, 3)} m³ pasir</td>
-        <td class="pr-r"><strong>${fmtInt(r.totals.cementBagsBeli)} sak PC</strong></td>
-      </tr>`;
-    }
+    const finSpec = r.plaster
+      ? `${r.plaster.doPlaster ? `Plt ${fmtId(r.plaster.tPlesterMm, r.plaster.tPlesterMm%1===0?0:1)}mm` : ""}${r.plaster.doPlaster && r.plaster.doAcian ? " + " : ""}${r.plaster.doAcian ? `Aci ${fmtId(r.plaster.tAcianMm, r.plaster.tAcianMm%1===0?0:1)}mm` : ""} (${r.plaster.sides}s)`
+      : "Tanpa Finishing";
 
     const formulaPrintRows = `
       <tr><td>Jumlah Unit per m²</td><td class="pr-mono">1 / ((${fmtId(r.P_m,3)}+${fmtId(r.t_siar_m,3)}) × (${fmtId(r.T_m,3)}+${fmtId(r.t_siar_m,3)}))</td><td class="pr-r"><strong>${fmtId(r.nPerM2, 3)} ${unitS}/m²</strong></td></tr>
@@ -3360,6 +4205,8 @@
       ${r.mortar.type === "conventional"
         ? `<tr><td>Volume Kering Lepas (×1,2)</td><td class="pr-mono">${fmtId(r.vSpesiWetTotal,4)} × 1,2 (ρ semen 1.250 kg/m³)</td><td class="pr-r">${fmtId(r.mortar.vKeringTotal, 4)} m³</td></tr>`
         : `<tr><td>Mortar Instan (40 kg/sak)</td><td class="pr-mono">(${fmtId(r.vSpesiWetTotal,4)} × 1,15) ÷ 0,0255 m³/sak</td><td class="pr-r">${fmtId(r.mortar.sakMurni, 2)} sak murni</td></tr>`}
+      ${r.plaster && r.plaster.doPlaster ? `<tr><td>Plesteran ${fmtId(r.plaster.tPlesterMm, r.plaster.tPlesterMm%1===0?0:1)} mm</td><td class="pr-mono">${r.plaster.plasterType==="konvensional" ? `${fmtId(r.plaster.pArea,2)} × ${fmtId(r.plaster.tPlesterM,4)} × 1,2` : `${fmtId(r.plaster.pArea,2)} × ${fmtId(r.plaster.tPlesterMm,1)} × 1,90 kg/m²/mm`}</td><td class="pr-r">${fmtId(r.plaster.kgSemPlesterMurni, 1)} kg murni</td></tr>` : ""}
+      ${r.plaster && r.plaster.doAcian ? `<tr><td>Acian ${escapeHtml(r.plaster.acianLabel)} ${fmtId(r.plaster.tAcianMm, r.plaster.tAcianMm%1===0?0:1)} mm</td><td class="pr-mono">${fmtId(r.plaster.pArea,2)} × ${fmtId(r.plaster.tAcianMm,1)} × ${fmtId(r.plaster.acianCoef,3)} kg/m²/mm</td><td class="pr-r">${fmtId(r.plaster.kgAcianMurni, 1)} kg murni</td></tr>` : ""}
     `;
 
     document.getElementById("printReport").innerHTML = `
@@ -3382,11 +4229,11 @@
           </svg>
           <div>
             <h1>AripWall-Kalkulator Dinding</h1>
-            <div class="sub">by Arip &amp; Interex Studios &bull; Laporan Estimasi Kebutuhan Material</div>
+            <div class="sub">by Arip &amp; Interex Studios &bull; Laporan ${hasPrice ? "RAB Biaya &amp; Kebutuhan Material" : "Estimasi Kebutuhan Material"}</div>
           </div>
         </div>
         <div class="pr-kop-right">
-          <span class="pr-doc-tag">LAPORAN BOQ / MATERIAL</span><br>
+          <span class="pr-doc-tag">${hasPrice ? "LAPORAN RAB MATERIAL" : "LAPORAN BOQ / MATERIAL"}</span><br>
           Tanggal Cetak: <strong>${dateStr}</strong><br>
           Pukul: ${timeStr}
         </div>
@@ -3421,41 +4268,32 @@
         <div class="pr-spec-grid">
           <div class="pr-spec-box"><div class="k">Jenis Material</div><div class="v">${escapeHtml(r.cat.short)}</div></div>
           <div class="pr-spec-box"><div class="k">Tipe &amp; Dimensi</div><div class="v">${escapeHtml(r.item.dimText)}</div></div>
-          <div class="pr-spec-box"><div class="k">Tebal Siar / Perekat</div><div class="v">${jointLabel}</div></div>
-          <div class="pr-spec-box"><div class="k">Campuran / Plester</div><div class="v">${r.mortar.type==="conventional" ? `1:${r.mortar.ratio}` : "Mortar Instan 40kg"}${r.plaster ? ` + Plt ${r.plaster.sides}s` : ""}</div></div>
+          <div class="pr-spec-box"><div class="k">Tebal Siar / Perekat</div><div class="v">${jointLabel} (${r.mortar.type==="conventional" ? `1:${r.mortar.ratio}` : "Instan 40kg"})</div></div>
+          <div class="pr-spec-box"><div class="k">Finishing</div><div class="v">${escapeHtml(finSpec)}</div></div>
         </div>
       </div>
 
       <div class="pr-section">
-        <h2 class="pr-sec-title orange">3. Rekapitulasi Lengkap Kebutuhan Material</h2>
-        <table class="pr-table">
-          <thead>
-            <tr><th class="pr-c" style="width:26px;">No</th><th>Uraian Material</th><th class="pr-r">Angka Murni</th><th class="pr-r">Waste (+5%)</th><th class="pr-r">Rekomendasi Beli</th></tr>
-          </thead>
-          <tbody>${recapRows}</tbody>
-        </table>
+        <h2 class="pr-sec-title orange">3. ${hasPrice ? "Rekapitulasi RAB Material (Khusus Pengadaan Bahan)" : "Rekapitulasi Lengkap Kebutuhan Material"}</h2>
+        ${recapHTML}
       </div>
 
       <div class="pr-section">
         <h2 class="pr-sec-title">4. Transparansi Rumus Perhitungan Sipil</h2>
         <table class="pr-table">
-          <thead><tr><th>Parameter</th><th>Formula (Satuan Meter)</th><th class="pr-r">Nilai</th></tr></thead>
+          <thead><tr><th>Parameter</th><th>Formula (Satuan Meter / mm)</th><th class="pr-r">Nilai</th></tr></thead>
           <tbody>${formulaPrintRows}</tbody>
         </table>
       </div>
 
       <div class="pr-section">
         <div class="pr-notes">
-          <strong>CATATAN TEKNIS SIPIL &amp; LAPANGAN:</strong>
+          <strong>CATATAN TEKNIS SIPIL &amp; PENGADAAN MATERIAL:</strong>
           <ul>
-            <li>Seluruh perhitungan memakai satuan meter penuh tanpa pembulatan di tengah rumus; pembulatan ke atas diterapkan pada rekomendasi pembelian akhir termasuk cadangan waste <strong>5%</strong> (potongan/pecah).</li>
-            <li>Konversi adukan basah ke volume kering lepas menggunakan faktor susut <strong>1,2</strong> dengan berat isi gembur Semen Portland <strong>1.250 kg/m³</strong> (acuan Quantity Surveyor / standar SNI).</li>
-            <li>${r.cat.id === "hebel"
-              ? "Untuk bata ringan (AAC), pastikan permukaan bebas debu dan gunakan trowel bergigi sesuai tebal 2–3 mm serta tambahkan angkur/kolom praktis per ±9–12 m²."
-              : (r.cat.id === "batako" || r.cat.id === "roster"
-                ? "Volume spesi pada unit berlubang/hollow dihitung untuk nat keliling tanpa pengecoran penuh ke rongga udara. Pasang kolom &amp; balok praktis sesuai standar SNI."
-                : "Basahi bata secukupnya sebelum pemasangan (bila bata merah), gunakan benang/waterpass, dan pasang kolom serta balok praktis tiap bentang maksimal ±3–4 meter.")}</li>
-            <li>Angka di lapangan dapat berbeda ±2–5% bergantung kerapian tukang, kualitas dimensi material lokal, dan kadar air pasir. Tidak termasuk kebutuhan besi/bekisting kolom praktis.</li>
+            <li>Seluruh perhitungan memakai satuan meter penuh tanpa pembulatan di tengah rumus; pembulatan ke atas diterapkan pada pembelian akhir termasuk cadangan waste <strong>5%</strong>.</li>
+            <li>Konversi adukan basah ke kering lepas memakai faktor susut <strong>1,2</strong> dan berat isi gembur Semen Portland <strong>1.250 kg/m³</strong>.</li>
+            <li>Semen PC gabungan dihitung dari total kg murni sebelum pembulatan sak sehingga tidak terjadi pembulatan ganda antar-item pekerjaan.</li>
+            <li>Dokumen ini khusus menyajikan estimasi pengadaan bahan/material bangunan (tidak termasuk besi/bekisting kolom praktis).</li>
           </ul>
         </div>
       </div>
@@ -3493,33 +4331,31 @@
       pName ? `Proyek: ${pName}` : null,
       `────────────────────`,
       `Luas Bersih: ${fmtId(r.wallM.netTotal, 2)} m² (${r.wallM.validCount} bidang)`,
-      `Material: ${r.cat.short} — ${r.item.label}`,
-      `Dimensi: ${r.item.dimText}`,
-      `Tebal Siar/Perekat: ${(r.cat.mode==="thinbed"||r.cat.mode==="panel") ? Math.round(r.jointCm*10)+" mm" : fmtId(r.jointCm,1)+" cm"}`,
-      `────────────────────`,
-      `• Kebutuhan Murni: ${fmtId(r.unitMurni, 2)} ${r.cat.unitLabel}`,
-      `• Rekomendasi Beli (+5%): *${fmtInt(r.unitBeli)} ${r.cat.unitName}*`
+      `Material: ${r.cat.short} — ${r.item.label} (${r.item.dimText})`,
+      `Tebal Siar/Perekat: ${(r.cat.mode==="thinbed"||r.cat.mode==="panel") ? Math.round(r.jointCm*10)+" mm" : fmtId(r.jointCm,1)+" cm"}`
     ];
-    if (r.cat.id === "hebel") {
-      lines.push(`• Kubikasi Hebel: *${fmtId(r.volUnitsBeliM3, 3)} m³* (murni ${fmtId(r.volUnitsMurniM3, 3)} m³)`);
-    }
-    if (r.mortar.type === "instant") {
-      lines.push(`• Mortar Perekat (40 kg): *${fmtInt(r.mortar.sakBeli)} sak* (murni ${fmtId(r.mortar.sakMurni, 2)} sak)`);
-    } else {
-      lines.push(`• Semen Pasangan 1:${r.mortar.ratio} (${r.mortar.bagSizeKg} kg): *${fmtInt(r.mortar.sakBeli)} sak*`);
-      lines.push(`• Pasir Pasang (+5%): *${fmtId(r.mortar.vPasirWaste, 3)} m³*`);
-    }
     if (r.plaster) {
+      const f = [];
+      if (r.plaster.doPlaster) f.push(`Plester ${fmtId(r.plaster.tPlesterMm, r.plaster.tPlesterMm%1===0?0:1)}mm (${r.plaster.plasterType === "mortar" ? "Mortar" : "1:"+r.plaster.ratio})`);
+      if (r.plaster.doAcian) f.push(`Acian ${fmtId(r.plaster.tAcianMm, r.plaster.tAcianMm%1===0?0:1)}mm (${r.plaster.acianLabel})`);
+      lines.push(`Finishing (${r.plaster.sides} sisi): ${f.join(" + ")}`);
+    }
+    lines.push(`────────────────────`);
+    if (r.cost && r.cost.enabled) {
+      r.cost.rows.forEach(row => {
+        lines.push(`• ${row.name}: *${row.qtyBeliText}* (${fmtRp(row.unitPrice)}${row.unitLabel}) = ${fmtRp(row.subtotal)}`);
+      });
       lines.push(`────────────────────`);
-      lines.push(`*Plesteran 15 mm & Acian 2 mm (${r.plaster.sides} sisi):*`);
-      lines.push(`• Semen Plester 1:${r.plaster.ratio}: ${fmtInt(r.plaster.sakPlesterBeli)} sak (${r.plaster.bagSizeKg} kg)`);
-      lines.push(`• Pasir Plester (+5%): ${fmtId(r.plaster.pasirPlesterWaste, 3)} m³`);
-      lines.push(`• Semen Acian: ${fmtInt(r.plaster.sakAcianBeli)} sak (${r.plaster.bagSizeKg} kg)`);
-      lines.push(`• *Total Semen PC (${r.bagKg} kg): ${fmtInt(r.totals.cementBagsBeli)} sak*`);
-      lines.push(`• *Total Pasir (+5%): ${fmtId(r.totals.sandM3Waste, 3)} m³*`);
+      lines.push(`*TOTAL BIAYA MATERIAL: ${fmtRp(r.cost.totalBeli)}*`);
+      lines.push(`Biaya Material / m²: ${fmtRp(r.cost.perM2)}`);
+    } else {
+      lines.push(`• ${r.cat.short} (+5%): *${fmtInt(r.unitBeli)} ${r.cat.unitName}* (murni ${fmtId(r.unitMurni, 2)})`);
+      if (r.cat.id === "hebel") lines.push(`• Kubikasi Hebel: *${fmtId(r.volUnitsBeliM3, 3)} m³*`);
+      if (r.mortar.type === "instant") lines.push(`• Mortar Perekat (40 kg): *${fmtInt(r.mortar.sakBeli)} sak*`);
+      if (r.totals.cementBagsBeli > 0) lines.push(`• Total Semen PC (${r.bagKg} kg): *${fmtInt(r.totals.cementBagsBeli)} sak*`);
+      if (r.totals.sandM3Waste > 0) lines.push(`• Total Pasir (+5%): *${fmtId(r.totals.sandM3Waste, 3)} m³*`);
     }
     const text = lines.filter(Boolean).join("\n");
-
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text)
         .then(() => showToast("Ringkasan berhasil disalin! Siap ditempel ke WhatsApp.", "ok"))
@@ -3561,7 +4397,13 @@
     state.bagKg = 50;
     state.includePlaster = false;
     state.plasterSides = 2;
+    state.plasterWorkOn = true;
+    state.plasterType = "konvensional";
+    state.plasterMm = 15;
     state.plasterRatio = 4;
+    state.acianWorkOn = true;
+    state.acianType = "pc";
+    state.acianMm = 2;
     state.lastResult = null;
     prevLiveNet = 0;
 
@@ -3572,12 +4414,13 @@
     renderSizes();
     renderStep3();
     renderPlasterOptions();
+    renderPricePanel();
     document.getElementById("resultsSection").classList.remove("show");
     document.getElementById("resultsSection").innerHTML = "";
     document.getElementById("printReport").innerHTML = "";
     updateStepPills();
     window.scrollTo({ top: 0, behavior: "smooth" });
-    showToast("Semua data berhasil direset bersih.", "ok");
+    showToast("Data dimensi & spesifikasi direset. Harga tersimpan tetap aman.", "ok");
   }
 
   /* =========================================================
@@ -3712,32 +4555,19 @@
       SFX.card();
       renderSizes();
       renderStep3();
+      renderPricePanel();
       updateStepPills();
+      refreshLiveResults();
     });
 
     // Step 3 contextual option clicks
     document.getElementById("step3Dynamic").addEventListener("click", e => {
       const jCard = e.target.closest("[data-joint]");
-      if (jCard) {
-        state.jointCm = Number(jCard.dataset.joint);
-        SFX.card();
-        renderStep3();
-        return;
-      }
+      if (jCard) { state.jointCm = Number(jCard.dataset.joint); SFX.card(); renderStep3(); refreshLiveResults(); return; }
       const rCard = e.target.closest("[data-ratio]");
-      if (rCard) {
-        state.mixRatio = Number(rCard.dataset.ratio);
-        SFX.card();
-        renderStep3();
-        return;
-      }
+      if (rCard) { state.mixRatio = Number(rCard.dataset.ratio); SFX.card(); renderStep3(); refreshLiveResults(); return; }
       const bCard = e.target.closest("[data-bag]");
-      if (bCard) {
-        state.bagKg = Number(bCard.dataset.bag);
-        SFX.card();
-        renderStep3();
-        return;
-      }
+      if (bCard) { state.bagKg = Number(bCard.dataset.bag); SFX.card(); renderStep3(); renderPricePanel(); refreshLiveResults(); return; }
     });
 
     // Plaster toggle
@@ -3746,23 +4576,151 @@
       state.includePlaster = !state.includePlaster;
       SFX.toggle(state.includePlaster);
       renderPlasterOptions();
+      refreshLiveResults();
     }
     pToggle.addEventListener("click", togglePlaster);
     pToggle.addEventListener("keydown", e => {
       if (e.key === " " || e.key === "Enter") { e.preventDefault(); togglePlaster(); }
     });
 
+    const swP = document.getElementById("swPlasterWork");
+    const swA = document.getElementById("swAcianWork");
+    function togglePW() { state.plasterWorkOn = !state.plasterWorkOn; SFX.toggle(state.plasterWorkOn); renderPlasterOptions(); refreshLiveResults(); }
+    function toggleAW() { state.acianWorkOn = !state.acianWorkOn; SFX.toggle(state.acianWorkOn); renderPlasterOptions(); refreshLiveResults(); }
+    swP.addEventListener("click", togglePW);
+    swP.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); togglePW(); } });
+    swA.addEventListener("click", toggleAW);
+    swA.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggleAW(); } });
+
     document.getElementById("plasterOptions").addEventListener("click", e => {
       const sCard = e.target.closest("[data-pside]");
-      if (sCard) { state.plasterSides = Number(sCard.dataset.pside); SFX.card(); renderPlasterOptions(); return; }
+      if (sCard) { state.plasterSides = Number(sCard.dataset.pside); SFX.card(); renderPlasterOptions(); refreshLiveResults(); return; }
+      const ptCard = e.target.closest("[data-ptype]");
+      if (ptCard) { state.plasterType = ptCard.dataset.ptype; SFX.card(); renderPlasterOptions(); refreshLiveResults(); return; }
+      const pmmBtn = e.target.closest("[data-pmm]");
+      if (pmmBtn) { state.plasterMm = Number(pmmBtn.dataset.pmm); SFX.card(); renderPlasterOptions(); refreshLiveResults(); return; }
       const rCard = e.target.closest("[data-pratio]");
-      if (rCard) { state.plasterRatio = Number(rCard.dataset.pratio); SFX.card(); renderPlasterOptions(); return; }
+      if (rCard) { state.plasterRatio = Number(rCard.dataset.pratio); SFX.card(); renderPlasterOptions(); refreshLiveResults(); return; }
+      const atCard = e.target.closest("[data-atype]");
+      if (atCard) { state.acianType = atCard.dataset.atype; SFX.card(); renderPlasterOptions(); refreshLiveResults(); return; }
+      const ammBtn = e.target.closest("[data-amm]");
+      if (ammBtn) { state.acianMm = Number(ammBtn.dataset.amm); SFX.card(); renderPlasterOptions(); refreshLiveResults(); return; }
       const bCard = e.target.closest("[data-bag]");
-      if (bCard) { state.bagKg = Number(bCard.dataset.bag); SFX.card(); renderPlasterOptions(); if (getSelectedCat() && (getSelectedCat().mode === "mortar" || getSelectedCat().mode === "glass")) renderStep3(); }
+      if (bCard) {
+        state.bagKg = Number(bCard.dataset.bag);
+        SFX.card();
+        renderPlasterOptions();
+        if (getSelectedCat() && (getSelectedCat().mode === "mortar" || getSelectedCat().mode === "glass")) renderStep3();
+        refreshLiveResults();
+      }
+    });
+
+    document.getElementById("plasterMmInput").addEventListener("input", e => {
+      const v = parseNum(e.target.value);
+      if (Number.isFinite(v) && v >= 5 && v <= 50) {
+        state.plasterMm = v;
+        document.getElementById("plasterMmBadge").textContent = `Tebal ${fmtId(v, v % 1 === 0 ? 0 : 1)} mm`;
+        document.querySelectorAll("#plasterMmChips [data-pmm]").forEach(b => b.classList.toggle("on", Math.abs(Number(b.dataset.pmm) - v) < 0.01));
+        refreshLiveResults();
+      }
+    });
+
+    document.getElementById("acianMmInput").addEventListener("input", e => {
+      const v = parseNum(e.target.value);
+      if (Number.isFinite(v) && v >= 0.5 && v <= 10) {
+        state.acianMm = v;
+        document.getElementById("acianMmBadge").textContent = `Tebal ${fmtId(v, v % 1 === 0 ? 0 : 1)} mm`;
+        document.querySelectorAll("#acianMmChips [data-amm]").forEach(b => b.classList.toggle("on", Math.abs(Number(b.dataset.amm) - v) < 0.01));
+        refreshLiveResults();
+      }
+    });
+
+    // Price panel events
+    const priceCard = document.getElementById("priceCard");
+    const swPrice = document.getElementById("swIncludePrice");
+    function togglePrice() {
+      state.includePrice = !state.includePrice;
+      savePricePrefs();
+      SFX.toggle(state.includePrice);
+      renderPricePanel();
+      refreshLiveResults();
+    }
+    swPrice.addEventListener("click", togglePrice);
+    swPrice.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); togglePrice(); } });
+
+    priceCard.addEventListener("click", e => {
+      const tBtn = e.target.closest("[data-ptier]");
+      if (tBtn) {
+        state.priceTier = Number(tBtn.dataset.ptier);
+        savePricePrefs();
+        SFX.card();
+        renderPricePanel();
+        refreshLiveResults();
+        return;
+      }
+      const hBtn = e.target.closest("[data-hmode]");
+      if (hBtn) {
+        state.hebelPriceMode = hBtn.dataset.hmode;
+        savePricePrefs();
+        SFX.card();
+        renderPricePanel();
+        refreshLiveResults();
+        return;
+      }
+      const restBtn = e.target.closest("[data-prestore]");
+      if (restBtn) {
+        delete state.priceCustom[restBtn.dataset.prestore];
+        savePricePrefs();
+        SFX.click();
+        renderPricePanel();
+        refreshLiveResults();
+        return;
+      }
+    });
+
+    document.getElementById("resetPricesBtn").addEventListener("click", () => {
+      state.priceCustom = {};
+      savePricePrefs();
+      SFX.reset();
+      renderPricePanel();
+      refreshLiveResults();
+      showToast(`Seluruh harga dikembalikan ke rekomendasi ${PRICE_TIERS_LABEL[state.priceTier]}.`, "ok");
+    });
+
+    document.getElementById("priceGrid").addEventListener("input", e => {
+      const inp = e.target.closest("[data-pinput]");
+      if (!inp) return;
+      const key = inp.dataset.pinput;
+      const parsed = parseRpInput(inp.value);
+      if (parsed === null) {
+        delete state.priceCustom[key];
+      } else {
+        state.priceCustom[key] = parsed;
+      }
+      savePricePrefs();
+
+      const badge = document.querySelector(`[data-pbadge="${key}"]`);
+      const isCust = Object.prototype.hasOwnProperty.call(state.priceCustom, key);
+      if (badge) {
+        badge.textContent = isCust ? "Custom" : "Rekomendasi";
+        badge.classList.toggle("custom", isCust);
+      }
+      const extraEl = document.querySelector(`[data-hextra="${key}"]`);
+      if (extraEl) {
+        const it = getSelectedItem();
+        if (it) {
+          const isiM3 = 1 / ((it.P/100) * (it.L/100) * (it.T/100));
+          const val = getEffectivePrice(key).value;
+          extraEl.textContent = key === "hebel_m3"
+            ? `±${fmtRp(val / isiM3)}/bh`
+            : `±${fmtRp(val * isiM3)}/m³`;
+        }
+      }
+      refreshLiveResults();
     });
 
     // Primary Calculate button
-    document.getElementById("calcBtn").addEventListener("click", runCalculation);
+    document.getElementById("calcBtn").addEventListener("click", () => runCalculation(false));
 
     // Reset modal
     document.getElementById("cancelResetBtn").addEventListener("click", () => { SFX.click(); closeResetModal(); });
@@ -3780,6 +4738,7 @@
   renderCategories();
   renderStep3();
   renderPlasterOptions();
+  renderPricePanel();
   bindEvents();
   if ("serviceWorker" in navigator && /^https?:$/i.test(location.protocol)) {
     window.addEventListener("load", function() {
