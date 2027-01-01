@@ -1,0 +1,3795 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0F172A">
+<meta name="description" content="AripWall-Kalkulator Dinding by Arip & Interex Studios — Kalkulator kebutuhan material pasangan dinding presisi teknik sipil, 100% offline.">
+<title>AripWall-Kalkulator Dinding | by Arip &amp; Interex Studios</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230F172A'/%3E%3Cpolygon points='64,86 30,69.5 64,53 98,69.5' fill='%23F8FAFC'/%3E%3Cpolygon points='64,86 64,101 30,84.5 30,69.5' fill='%23E2E8F0'/%3E%3Cpolygon points='64,86 98,69.5 98,84.5 64,101' fill='%2394A3B8'/%3E%3Cpolygon points='51,63 27,51.5 51,40 75,51.5' fill='%2360A5FA'/%3E%3Cpolygon points='51,63 51,77.5 27,66 27,51.5' fill='%232563EB'/%3E%3Cpolygon points='51,63 75,51.5 75,66 51,77.5' fill='%231D4ED8'/%3E%3Cpolygon points='80,61.5 59,51.5 80,41.5 101,51.5' fill='%23F8FAFC'/%3E%3Cpolygon points='80,61.5 80,76 59,66 59,51.5' fill='%23E2E8F0'/%3E%3Cpolygon points='80,61.5 101,51.5 101,66 80,76' fill='%2394A3B8'/%3E%3Cpolygon points='64,49 36,35.5 64,22 92,35.5' fill='%23FDBA74'/%3E%3Cpolygon points='64,49 64,63.5 36,50 36,35.5' fill='%23F97316'/%3E%3Cpolygon points='64,49 92,35.5 92,50 64,63.5' fill='%23C2410C'/%3E%3Crect x='34' y='109' width='60' height='4' rx='2' fill='%23F97316'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #F8FAFC;
+    --surface: #FFFFFF;
+    --surface-2: #F1F5F9;
+    --surface-3: #E2E8F0;
+    --ink: #0F172A;
+    --ink-2: #334155;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --border-strong: #CBD5E1;
+    --blue: #2563EB;
+    --blue-dark: #1D4ED8;
+    --blue-soft: #EFF6FF;
+    --blue-border: #93C5FD;
+    --orange: #F97316;
+    --orange-dark: #EA580C;
+    --orange-soft: #FFF7ED;
+    --orange-border: #FDBA74;
+    --green: #059669;
+    --green-soft: #ECFDF5;
+    --green-border: #6EE7B7;
+    --amber: #D97706;
+    --red: #DC2626;
+    --red-soft: #FEF2F2;
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-sm: 0 3px 10px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.07);
+    --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.11);
+    --ease-elastic: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    background-image:
+      radial-gradient(circle at 12% 0%, rgba(37, 99, 235, 0.045), transparent 40%),
+      radial-gradient(circle at 92% 4%, rgba(249, 115, 22, 0.04), transparent 36%);
+    color: var(--ink);
+    line-height: 1.5;
+    padding-bottom: calc(56px + env(safe-area-inset-bottom));
+  }
+
+  button, input {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+  }
+
+  /* ---------- Animations ---------- */
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes pulsePop {
+    0%   { transform: scale(1); }
+    45%  { transform: scale(1.035); }
+    100% { transform: scale(1); }
+  }
+  @keyframes shakeX {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+  }
+  .anim-in { animation: fadeSlideUp 0.38s var(--ease-elastic) both; }
+  .anim-fade { animation: fadeIn 0.28s ease both; }
+  .pulse-pop { animation: pulsePop 0.32s ease; }
+  .shake-err { animation: shakeX 0.38s ease; border-color: var(--red) !important; box-shadow: 0 0 0 4px rgba(220,38,38,0.12) !important; }
+
+  /* ---------- Layout Container ---------- */
+  .container {
+    width: 100%;
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  /* ---------- Header ---------- */
+  .app-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: calc(18px + env(safe-area-inset-top)) 0 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .app-header::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--ink) 0%, var(--blue) 55%, var(--orange) 100%);
+  }
+  .header-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .brand-wrap {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+  }
+  .brand-logo {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s var(--ease-elastic);
+  }
+  .brand-logo:hover { transform: rotate(-4deg) scale(1.05); }
+  .brand-title {
+    margin: 0;
+    font-size: clamp(1.22rem, 3.2vw, 1.72rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    line-height: 1.18;
+  }
+  .brand-subtitle {
+    margin: 2px 0 0;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--blue);
+    letter-spacing: 0.01em;
+  }
+
+  .sound-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 8px 13px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ink-2);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.2s var(--ease-elastic);
+  }
+  .sound-btn:hover { background: var(--blue-soft); border-color: var(--blue-border); color: var(--blue); transform: translateY(-1px); }
+  .sound-btn.muted { opacity: 0.7; color: var(--muted); }
+  .sound-btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+
+  .badges-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .feature-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ink-2);
+    box-shadow: var(--shadow-xs);
+    transition: transform 0.2s var(--ease-elastic), border-color 0.2s;
+  }
+  .feature-badge:hover { transform: translateY(-2px); border-color: var(--blue-border); }
+  .feature-badge svg { width: 14px; height: 14px; color: var(--blue); flex-shrink: 0; }
+  .feature-badge.accent svg { color: var(--orange); }
+  .feature-badge.green svg { color: var(--green); }
+
+  /* ---------- Step Navigation Bar ---------- */
+  .step-nav {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 20px 0 18px;
+  }
+  .step-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow-xs);
+  }
+  .step-pill:hover { border-color: var(--border-strong); color: var(--ink-2); }
+  .step-pill.active { border-color: var(--blue); background: var(--blue-soft); color: var(--blue-dark); }
+  .step-pill.done { border-color: var(--green-border); background: var(--green-soft); color: #047857; }
+  .step-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--surface-2);
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.74rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .step-pill.active .step-num { background: var(--blue); color: #fff; }
+  .step-pill.done .step-num { background: var(--green); color: #fff; }
+  .step-pill-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* ---------- Optional Project Info Collapsible ---------- */
+  .project-toggle-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    background: var(--surface);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 11px 16px;
+    margin-bottom: 16px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink-2);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .project-toggle-bar:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-soft); }
+  .project-meta-panel {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    margin: -8px 0 16px;
+    box-shadow: var(--shadow-xs);
+  }
+  .project-meta-panel.open { display: block; animation: fadeSlideUp 0.28s ease; }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  /* ---------- Section Cards ---------- */
+  .step-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .step-card:focus-within { border-color: #CBD5E1; box-shadow: var(--shadow-md); }
+  .step-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--surface-2);
+  }
+  .step-head-left { display: flex; align-items: flex-start; gap: 12px; }
+  .step-badge-num {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--ink);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .step-badge-num.blue { background: var(--blue); }
+  .step-badge-num.orange { background: var(--orange); }
+  .step-title {
+    margin: 0;
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.015em;
+  }
+  .step-desc {
+    margin: 3px 0 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .status-chip {
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    white-space: nowrap;
+    background: var(--surface-2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .status-chip.ready { background: var(--green-soft); color: #047857; border-color: var(--green-border); }
+  .status-chip.info { background: var(--blue-soft); color: var(--blue-dark); border-color: var(--blue-border); }
+
+  /* ---------- Inputs & Multi-Wall Cards ---------- */
+  .field-group { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .field-label {
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: var(--ink-2);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .field-hint { font-weight: 500; color: var(--muted); font-size: 0.74rem; }
+  .input-wrap { position: relative; display: flex; align-items: center; }
+  .text-input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 13px;
+    background: var(--bg);
+    border: 1.5px solid var(--border-strong);
+    border-radius: 10px;
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.18s, box-shadow 0.18s, background-color 0.18s;
+  }
+  .text-input::placeholder { color: #94A3B8; font-weight: 400; }
+  .text-input:focus {
+    background: var(--surface);
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  }
+  .text-input.has-unit { padding-right: 44px; }
+  .input-unit {
+    position: absolute;
+    right: 12px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .text-input.invalid { border-color: var(--red); background: var(--red-soft); }
+
+  .walls-list { display: flex; flex-direction: column; gap: 14px; }
+  .wall-item {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .wall-item:hover { border-color: var(--border-strong); }
+  .wall-item-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .wall-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .wall-tag-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: var(--blue-soft);
+    border: 1px solid var(--blue-border);
+    color: var(--blue);
+    font-size: 0.76rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .wall-subtotal-pill {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--blue-dark);
+    background: var(--blue-soft);
+    border: 1px solid var(--blue-border);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .wall-actions { display: flex; align-items: center; gap: 6px; }
+  .icon-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--ink-2);
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .icon-action-btn:hover { border-color: var(--blue-border); color: var(--blue); background: var(--blue-soft); }
+  .icon-action-btn.danger:hover { border-color: #FCA5A5; color: var(--red); background: var(--red-soft); }
+  .icon-action-btn svg { width: 14px; height: 14px; }
+
+  .wall-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 0.7fr;
+    gap: 12px;
+  }
+
+  /* Openings */
+  .openings-area {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border-strong);
+  }
+  .opening-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 9px;
+    border: 1px dashed var(--blue-border);
+    background: var(--surface);
+    color: var(--blue);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s var(--ease-elastic);
+  }
+  .opening-toggle-btn:hover { background: var(--blue-soft); transform: translateY(-1px); }
+  .opening-toggle-btn svg { width: 15px; height: 15px; }
+  .openings-list { display: flex; flex-direction: column; gap: 9px; margin-top: 10px; }
+  .opening-row {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 0.65fr auto;
+    gap: 8px;
+    align-items: end;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    animation: fadeSlideUp 0.22s ease;
+  }
+  .opening-row .text-input { min-height: 38px; padding: 8px 10px; font-size: 0.86rem; }
+  .opening-row .text-input.has-unit { padding-right: 32px; }
+  .opening-row .input-unit { right: 9px; font-size: 0.76rem; }
+  .opening-del-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--muted);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.18s ease;
+  }
+  .opening-del-btn:hover { color: var(--red); border-color: #FCA5A5; background: var(--red-soft); }
+
+  .add-wall-btn {
+    margin-top: 14px;
+    width: 100%;
+    padding: 13px 16px;
+    border: 2px dashed var(--border-strong);
+    border-radius: 12px;
+    background: transparent;
+    color: var(--ink-2);
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.22s var(--ease-elastic);
+  }
+  .add-wall-btn:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-soft); transform: translateY(-1px); }
+  .add-wall-btn svg { width: 18px; height: 18px; }
+
+  /* Real-time Area Indicator Card */
+  .live-area-card {
+    margin-top: 18px;
+    background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+    color: #FFFFFF;
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 16px;
+    align-items: center;
+    box-shadow: var(--shadow-md);
+    border: 1px solid #334155;
+    position: relative;
+    overflow: hidden;
+  }
+  .live-area-card::after {
+    content: "";
+    position: absolute;
+    right: -28px;
+    top: -32px;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(37, 99, 235, 0.35), transparent 70%);
+    pointer-events: none;
+  }
+  .live-area-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #93C5FD;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #34D399;
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25);
+  }
+  .live-area-value {
+    margin-top: 4px;
+    font-size: clamp(1.85rem, 4.5vw, 2.55rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+  .live-area-unit {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #CBD5E1;
+    margin-left: 4px;
+  }
+  .live-area-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    position: relative;
+    z-index: 1;
+  }
+  .mini-stat {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    padding: 9px 10px;
+  }
+  .mini-stat-label { font-size: 0.7rem; color: #CBD5E1; font-weight: 600; }
+  .mini-stat-val { font-size: 0.94rem; font-weight: 800; color: #fff; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .mini-stat-val.minus { color: #FDBA74; }
+
+  /* ---------- Visual Selection Cards (Step 2 & Step 3) ---------- */
+  .sub-section-title {
+    margin: 0 0 10px;
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: var(--ink-2);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .sub-section-title svg { width: 16px; height: 16px; color: var(--blue); }
+
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .visual-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 16px 12px 14px;
+    background: var(--bg);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      transform 0.22s var(--ease-elastic),
+      border-color 0.18s ease,
+      box-shadow 0.22s ease,
+      background-color 0.18s ease;
+  }
+  .visual-card:hover {
+    transform: translateY(-4px) scale(1.015);
+    border-color: var(--blue-border);
+    background: var(--surface);
+    box-shadow: var(--shadow-md);
+  }
+  .visual-card:active { transform: translateY(-1px) scale(0.985); }
+  .visual-card.selected {
+    background: var(--blue-soft);
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14), var(--shadow-sm);
+  }
+  .visual-card.selected-orange {
+    background: var(--orange-soft);
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15), var(--shadow-sm);
+  }
+  .card-check {
+    position: absolute;
+    top: 9px;
+    right: 9px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: scale(0.4);
+    transition: all 0.22s var(--ease-elastic);
+  }
+  .visual-card.selected .card-check { opacity: 1; transform: scale(1); }
+  .visual-card.selected-orange .card-check { opacity: 1; transform: scale(1); background: var(--orange); }
+  .card-check svg { width: 13px; height: 13px; }
+
+  .cat-svg-box {
+    width: 96px;
+    height: 66px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+  }
+  .cat-svg-box svg { width: 100%; height: 100%; overflow: visible; }
+  .card-title {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+  .card-sub {
+    margin-top: 3px;
+    font-size: 0.76rem;
+    color: var(--muted);
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .card-pill {
+    margin-top: 7px;
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--ink-2);
+  }
+  .visual-card.selected .card-pill { background: #DBEAFE; border-color: #93C5FD; color: var(--blue-dark); }
+
+  /* Size Cards */
+  .sizes-panel {
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    display: none;
+  }
+  .sizes-panel.open { display: block; animation: fadeSlideUp 0.34s var(--ease-elastic); }
+  .size-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .size-card { padding: 14px 12px; }
+  .size-svg-box {
+    width: 112px;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 6px;
+  }
+  .size-svg-box svg { width: 100%; height: 100%; overflow: visible; }
+  .size-dim-badge {
+    margin-top: 5px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--blue-dark);
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+
+  /* Step 3 Options */
+  .empty-context-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    border-radius: 12px;
+    background: var(--bg);
+    border: 1.5px dashed var(--border-strong);
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+  .empty-context-box svg { width: 28px; height: 28px; color: #94A3B8; flex-shrink: 0; }
+
+  .opt-block { margin-bottom: 18px; }
+  .opt-block:last-child { margin-bottom: 0; }
+  .opt-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .opt-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .opt-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .opt-card { padding: 13px 10px; }
+  .opt-svg-box { width: 88px; height: 48px; display: flex; align-items: center; justify-content: center; margin-bottom: 6px; }
+  .opt-svg-box svg { width: 100%; height: 100%; }
+
+  /* Plaster Toggle Card */
+  .toggle-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 15px 16px;
+    background: var(--bg);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.2s var(--ease-elastic);
+    user-select: none;
+  }
+  .toggle-card:hover { border-color: var(--blue-border); background: var(--surface); }
+  .toggle-card.active { background: var(--orange-soft); border-color: var(--orange); box-shadow: 0 0 0 3px rgba(249,115,22,0.12); }
+  .toggle-left { display: flex; align-items: center; gap: 12px; }
+  .toggle-icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .toggle-card.active .toggle-icon-box { background: #FFEDD5; border-color: var(--orange-border); color: var(--orange-dark); }
+  .switch-track {
+    width: 50px;
+    height: 28px;
+    border-radius: 999px;
+    background: #CBD5E1;
+    padding: 3px;
+    flex-shrink: 0;
+    transition: background 0.2s ease;
+    position: relative;
+  }
+  .toggle-card.active .switch-track { background: var(--orange); }
+  .switch-knob {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(15,23,42,0.25);
+    transition: transform 0.22s var(--ease-elastic);
+  }
+  .toggle-card.active .switch-knob { transform: translateX(22px); }
+
+  .plaster-options {
+    display: none;
+    margin-top: 12px;
+    padding: 15px;
+    background: #FFFBF7;
+    border: 1px solid var(--orange-border);
+    border-radius: 12px;
+  }
+  .plaster-options.open { display: block; animation: fadeSlideUp 0.26s ease; }
+
+  .info-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 11px 14px;
+    background: var(--blue-soft);
+    border: 1px solid var(--blue-border);
+    border-radius: 10px;
+    font-size: 0.8rem;
+    color: #1E40AF;
+    line-height: 1.4;
+  }
+  .info-banner.amber { background: #FFFBEB; border-color: #FCD34D; color: #92400E; }
+  .info-banner svg { width: 17px; height: 17px; flex-shrink: 0; margin-top: 1px; }
+
+  /* ---------- Primary CTA Button ---------- */
+  .cta-wrap {
+    margin: 22px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .cta-btn {
+    width: 100%;
+    max-width: 520px;
+    min-height: 60px;
+    padding: 16px 28px;
+    border: none;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--orange) 0%, var(--orange-dark) 100%);
+    color: #FFFFFF;
+    font-size: 1.08rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 10px 26px rgba(249, 115, 22, 0.34), inset 0 1px 0 rgba(255,255,255,0.28);
+    transition: transform 0.22s var(--ease-elastic), box-shadow 0.22s ease, filter 0.2s ease;
+  }
+  .cta-btn:hover { transform: translateY(-3px) scale(1.015); box-shadow: 0 14px 32px rgba(249, 115, 22, 0.42); filter: brightness(1.03); }
+  .cta-btn:active { transform: translateY(0) scale(0.985); }
+  .cta-btn svg { width: 22px; height: 22px; }
+  .cta-subhint { font-size: 0.79rem; color: var(--muted); text-align: center; }
+
+  /* ---------- Results Section ---------- */
+  #resultsSection { display: none; scroll-margin-top: 18px; }
+  #resultsSection.show { display: block; animation: fadeSlideUp 0.42s var(--ease-elastic); }
+
+  .result-header-banner {
+    background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow-md);
+  }
+  .rh-title { margin: 0; font-size: 1.24rem; font-weight: 800; letter-spacing: -0.02em; }
+  .rh-meta { margin: 4px 0 0; font-size: 0.85rem; color: #BFDBFE; }
+  .rh-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .rh-chip {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 0.77rem;
+    font-weight: 700;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.22s var(--ease-elastic), box-shadow 0.22s ease;
+  }
+  .kpi-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .kpi-card::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--blue);
+  }
+  .kpi-card.orange::before { background: var(--orange); }
+  .kpi-card.slate::before { background: var(--ink); }
+  .kpi-card.green::before { background: var(--green); }
+  .kpi-card.hero-span { grid-column: 1 / -1; background: linear-gradient(135deg, #FFFFFF 0%, #EFF6FF 100%); border-color: var(--blue-border); }
+
+  .kpi-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 13px;
+    background: var(--blue-soft);
+    color: var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .kpi-card.orange .kpi-icon { background: var(--orange-soft); color: var(--orange-dark); }
+  .kpi-card.slate .kpi-icon { background: var(--surface-2); color: var(--ink); }
+  .kpi-card.green .kpi-icon { background: var(--green-soft); color: var(--green); }
+  .kpi-icon svg { width: 28px; height: 28px; }
+  .kpi-body { min-width: 0; flex: 1; }
+  .kpi-label { font-size: 0.78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi-main {
+    margin-top: 3px;
+    font-size: clamp(1.5rem, 3.6vw, 2.05rem);
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-main span.unit { font-size: 0.96rem; font-weight: 700; color: var(--ink-2); margin-left: 4px; }
+  .kpi-compare {
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .compare-pill {
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+  .compare-pill.buy { background: var(--orange-soft); color: #C2410C; border: 1px solid var(--orange-border); }
+  .compare-pill.exact { background: var(--blue-soft); color: var(--blue-dark); border: 1px solid var(--blue-border); }
+  .kpi-note { margin-top: 6px; font-size: 0.78rem; color: var(--muted); line-height: 1.38; }
+
+  /* Visual Proportion Bar */
+  .panel-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow-sm);
+  }
+  .panel-title {
+    margin: 0 0 12px;
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .panel-title svg { width: 18px; height: 18px; color: var(--blue); }
+
+  .stacked-bar {
+    height: 22px;
+    border-radius: 999px;
+    overflow: hidden;
+    display: flex;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  .bar-seg {
+    height: 100%;
+    transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .legend-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin-top: 12px;
+  }
+  .legend-item { display: flex; align-items: center; gap: 7px; font-size: 0.81rem; color: var(--ink-2); font-weight: 600; }
+  .legend-dot { width: 11px; height: 11px; border-radius: 3px; flex-shrink: 0; }
+
+  /* Tables */
+  .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    min-width: 540px;
+  }
+  table.data-table th {
+    background: var(--surface-2);
+    color: var(--ink-2);
+    font-weight: 800;
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 2px solid var(--border-strong);
+    font-size: 0.77rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  table.data-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    color: var(--ink);
+  }
+  table.data-table tr:last-child td { border-bottom: none; }
+  table.data-table tr.total-row td {
+    background: var(--blue-soft);
+    font-weight: 800;
+    border-top: 2px solid var(--blue-border);
+    color: var(--ink);
+  }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.79rem; color: var(--ink-2); }
+  .num-col { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* Result Action Bar */
+  .result-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .btn-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: all 0.2s var(--ease-elastic);
+    flex: 1 1 180px;
+  }
+  .btn-action svg { width: 18px; height: 18px; }
+  .btn-action:hover { transform: translateY(-2px); }
+  .btn-action:active { transform: translateY(0) scale(0.98); }
+  .btn-print { background: var(--ink); color: #fff; box-shadow: var(--shadow-sm); }
+  .btn-print:hover { background: var(--blue-dark); }
+  .btn-copy { background: var(--blue-soft); color: var(--blue-dark); border-color: var(--blue-border); }
+  .btn-copy:hover { background: #DBEAFE; }
+  .btn-reset { background: var(--surface); color: var(--red); border-color: #FECACA; }
+  .btn-reset:hover { background: var(--red-soft); border-color: #FCA5A5; }
+
+  /* ---------- Toast & Custom Modal ---------- */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(22px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 16px);
+    background: var(--ink);
+    color: #fff;
+    padding: 11px 18px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 9999;
+    max-width: calc(100vw - 32px);
+    text-align: center;
+    transition: opacity 0.24s ease, transform 0.28s var(--ease-elastic);
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .toast.warn { background: #B45309; }
+  .toast.ok { background: #065F46; }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.48);
+    backdrop-filter: blur(3px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 10000;
+  }
+  .modal-backdrop.open { display: flex; animation: fadeIn 0.2s ease; }
+  .modal-card {
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 22px;
+    max-width: 390px;
+    width: 100%;
+    box-shadow: var(--shadow-lg);
+    animation: fadeSlideUp 0.26s var(--ease-elastic);
+  }
+  .modal-title { margin: 0 0 6px; font-size: 1.06rem; font-weight: 800; color: var(--ink); }
+  .modal-desc { margin: 0 0 18px; font-size: 0.88rem; color: var(--muted); }
+  .modal-btns { display: flex; gap: 10px; justify-content: flex-end; }
+  .modal-btn {
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.86rem;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+  .modal-btn.danger { background: var(--red); border-color: var(--red); color: #fff; }
+
+  /* ---------- Footer ---------- */
+  .app-footer {
+    margin-top: 28px;
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--muted);
+    padding: 14px 12px 0;
+  }
+  .app-footer strong { color: var(--ink-2); }
+
+  /* ---------- Dedicated Print Report (Hidden on Screen) ---------- */
+  .print-only { display: none; }
+
+  /* ---------- Responsive Breakpoints ---------- */
+  @media (max-width: 820px) {
+    .cat-grid, .size-grid { grid-template-columns: repeat(2, 1fr); }
+    .opt-grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .live-area-card { grid-template-columns: 1fr; }
+    .meta-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .step-nav { grid-template-columns: repeat(2, 1fr); }
+    .wall-grid { grid-template-columns: 1fr 1fr; }
+    .wall-grid .full-sm { grid-column: 1 / -1; }
+    .opening-row { grid-template-columns: 1fr 1fr; }
+    .opening-row .op-name-col { grid-column: 1 / -1; }
+    .opening-row .op-del-col { display: flex; justify-content: flex-end; align-items: flex-end; }
+    .kpi-grid { grid-template-columns: 1fr; }
+    .step-card { padding: 16px; }
+    .opt-grid-3 { grid-template-columns: repeat(2, 1fr); }
+    .header-top { align-items: center; }
+    .sound-text { display: none; }
+    .sound-btn { padding: 9px; border-radius: 11px; }
+    .brand-logo { width: 48px; height: 48px; }
+    .live-area-stats { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  }
+  @media (max-width: 420px) {
+    .size-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .visual-card { padding: 12px 8px; }
+    .opt-grid-2 { grid-template-columns: 1fr; }
+    .mini-stat { padding: 7px 6px; }
+    .mini-stat-val { font-size: 0.84rem; }
+  }
+
+  /* ---------- A4 PRINT / PDF STYLESHEET ---------- */
+  @page {
+    size: A4 portrait;
+    margin: 12mm 13mm;
+  }
+  @media print {
+    html, body {
+      background: #FFFFFF !important;
+      background-image: none !important;
+      color: #0F172A !important;
+      padding: 0 !important;
+      font-size: 9.5pt;
+      line-height: 1.38;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    .no-print,
+    .app-header,
+    .step-nav,
+    .project-toggle-bar,
+    .project-meta-panel,
+    .step-card,
+    .cta-wrap,
+    .result-actions,
+    .toast,
+    .modal-backdrop,
+    .app-footer,
+    #resultsSection { display: none !important; }
+
+    .print-only { display: block !important; width: 100%; }
+
+    .pr-kop {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2.5px solid #0F172A;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .pr-kop-left { display: flex; align-items: center; gap: 11px; }
+    .pr-kop-logo { width: 44px; height: 44px; flex-shrink: 0; }
+    .pr-kop h1 { margin: 0; font-size: 15pt; font-weight: 800; color: #0F172A; letter-spacing: -0.02em; }
+    .pr-kop .sub { font-size: 9pt; color: #2563EB; font-weight: 700; margin-top: 1px; }
+    .pr-kop-right { text-align: right; font-size: 8pt; color: #475569; line-height: 1.45; }
+    .pr-doc-tag {
+      display: inline-block;
+      background: #0F172A;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 7.5pt;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 3px;
+      letter-spacing: 0.04em;
+    }
+    .pr-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 8px 10px;
+      background: #F8FAFC;
+    }
+    .pr-meta-item .k { font-size: 7pt; text-transform: uppercase; font-weight: 700; color: #64748B; letter-spacing: 0.04em; }
+    .pr-meta-item .v { font-size: 8.8pt; font-weight: 700; color: #0F172A; margin-top: 1px; }
+
+    .pr-section { margin-bottom: 12px; break-inside: avoid; }
+    .pr-sec-title {
+      font-size: 9pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #0F172A;
+      background: #E2E8F0;
+      padding: 4px 9px;
+      border-left: 3.5px solid #2563EB;
+      margin: 0 0 6px;
+    }
+    .pr-sec-title.orange { border-left-color: #F97316; }
+
+    table.pr-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.2pt;
+    }
+    table.pr-table th {
+      background: #0F172A;
+      color: #FFFFFF;
+      font-weight: 700;
+      text-align: left;
+      padding: 5px 7px;
+      border: 1px solid #0F172A;
+      font-size: 7.5pt;
+      text-transform: uppercase;
+    }
+    table.pr-table td {
+      padding: 4.5px 7px;
+      border: 1px solid #CBD5E1;
+      vertical-align: top;
+    }
+    table.pr-table tr:nth-child(even) td { background: #F8FAFC; }
+    table.pr-table tr.pr-total td {
+      background: #EFF6FF !important;
+      font-weight: 800;
+      border-top: 1.5px solid #2563EB;
+    }
+    table.pr-table tr.pr-buy td {
+      background: #FFF7ED !important;
+      font-weight: 800;
+    }
+    .pr-r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .pr-c { text-align: center; }
+
+    .pr-spec-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .pr-spec-box {
+      border: 1px solid #CBD5E1;
+      border-radius: 5px;
+      padding: 6px 8px;
+      background: #FFFFFF;
+    }
+    .pr-spec-box .k { font-size: 6.9pt; font-weight: 700; color: #64748B; text-transform: uppercase; }
+    .pr-spec-box .v { font-size: 8.4pt; font-weight: 800; color: #0F172A; margin-top: 1px; }
+
+    .pr-notes {
+      border: 1px solid #CBD5E1;
+      border-left: 3.5px solid #F97316;
+      background: #FFFBF7;
+      padding: 7px 10px;
+      font-size: 7.8pt;
+      color: #334155;
+      border-radius: 4px;
+    }
+    .pr-notes ul { margin: 4px 0 0; padding-left: 16px; }
+    .pr-notes li { margin-bottom: 2px; }
+
+    .pr-signs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 18px;
+      break-inside: avoid;
+    }
+    .pr-sign-box {
+      text-align: center;
+      font-size: 8pt;
+      color: #334155;
+    }
+    .pr-sign-role { font-weight: 700; color: #0F172A; margin-bottom: 44px; }
+    .pr-sign-line { border-top: 1px solid #0F172A; padding-top: 3px; font-weight: 600; color: #475569; }
+    .pr-footer {
+      margin-top: 14px;
+      padding-top: 6px;
+      border-top: 1px dashed #CBD5E1;
+      display: flex;
+      justify-content: space-between;
+      font-size: 7.2pt;
+      color: #64748B;
+    }
+    .pr-mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 7.3pt; }
+  }
+</style>
+</head>
+<body>
+<!-- ARIPWALL_LOCK_START -->
+<div id="arip-lock" style="position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:#141210;padding:20px;">
+  <div style="width:100%;max-width:360px;background:#fff;border-radius:16px;padding:22px 20px;font-family:system-ui,sans-serif;">
+    <h3 style="margin:0 0 6px;font-size:18px;color:#0f172a;">Aktivasi AripWall</h3>
+    <p style="margin:0 0 14px;font-size:13px;color:#555;">Masukkan kode aktivasi permanen dari admin.</p>
+    <input id="arip-code" type="password" placeholder="Kode aktivasi" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;margin-bottom:12px;font-size:14px;">
+    <button id="arip-unlock" type="button" style="width:100%;padding:11px;border:0;border-radius:10px;background:#b45309;color:#fff;font-weight:700;font-size:14px;">Aktifkan</button>
+    <div id="arip-msg" style="margin-top:10px;font-size:12px;color:#b91c1c;min-height:16px;"></div>
+  </div>
+</div>
+<script>
+(() => {
+  const SALT = "ARIPWALL-2027:";
+  const ALLOWED = new Set([
+    "9a11b5458112f6660c58575b54a8f0c063f09be886666fb71908f0fc2f3c0de2",
+    "e89b42e6d94b3d03cb081ce517a165cb4ae269f8039b4fc3fc88a1298f804bd3",
+    "b8baae3406d6acd8bceb36177ddb1dec634ebabd6690816041c1a0cbc3a4ed81"
+  ]);
+  const KEY = "aripWallAuthPermV1";
+  const el = document.getElementById("arip-lock");
+  const inp = document.getElementById("arip-code");
+  const btn = document.getElementById("arip-unlock");
+  const msg = document.getElementById("arip-msg");
+  const ok = () => { try { const h = localStorage.getItem(KEY); return Boolean(h && ALLOWED.has(h)); } catch { return false; } };
+  const sync = () => { if (el) el.style.display = ok() ? "none" : "flex"; };
+  async function cek() {
+    const code = (inp?.value || "").trim();
+    if (!code) { msg.textContent = "Kode wajib diisi."; return; }
+    try {
+      const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(SALT + code));
+      const h = [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+      if (!ALLOWED.has(h)) { msg.textContent = "Kode tidak valid."; return; }
+      try { localStorage.setItem(KEY, h); } catch {}
+      inp.value = ""; msg.textContent = ""; sync();
+    } catch (e) { msg.textContent = "ERR: " + (e?.message || e); }
+  }
+  btn?.addEventListener("click", cek);
+  inp?.addEventListener("keydown", e => { if (e.key === "Enter") cek(); });
+  sync();
+  document.addEventListener("DOMContentLoaded", sync);
+})();
+</script>
+<!-- ARIPWALL_LOCK_END -->
+
+
+<!-- ==================== HEADER ==================== -->
+<header class="app-header">
+  <div class="container">
+    <div class="header-top">
+      <div class="brand-wrap">
+        <svg class="brand-logo" viewBox="0 0 128 128" aria-hidden="true">
+          <rect width="128" height="128" rx="28" fill="#0F172A"/>
+          <rect x="8" y="8" width="112" height="112" rx="22" fill="none" stroke="#334155" stroke-width="1.5"/>
+          <g opacity="0.32" stroke="#334155" stroke-width="1">
+            <line x1="32" y1="12" x2="32" y2="116"/><line x1="64" y1="12" x2="64" y2="116"/><line x1="96" y1="12" x2="96" y2="116"/>
+            <line x1="12" y1="32" x2="116" y2="32"/><line x1="12" y1="64" x2="116" y2="64"/><line x1="12" y1="96" x2="116" y2="96"/>
+          </g>
+          <polygon points="64,86 30,69.5 64,53 98,69.5" fill="#F8FAFC"/>
+          <polygon points="64,86 64,101 30,84.5 30,69.5" fill="#E2E8F0"/>
+          <polygon points="64,86 98,69.5 98,84.5 64,101" fill="#94A3B8"/>
+          <polygon points="51,63 27,51.5 51,40 75,51.5" fill="#60A5FA"/>
+          <polygon points="51,63 51,77.5 27,66 27,51.5" fill="#2563EB"/>
+          <polygon points="51,63 75,51.5 75,66 51,77.5" fill="#1D4ED8"/>
+          <polygon points="80,61.5 59,51.5 80,41.5 101,51.5" fill="#F8FAFC"/>
+          <polygon points="80,61.5 80,76 59,66 59,51.5" fill="#E2E8F0"/>
+          <polygon points="80,61.5 101,51.5 101,66 80,76" fill="#94A3B8"/>
+          <polygon points="64,49 36,35.5 64,22 92,35.5" fill="#FDBA74"/>
+          <polygon points="64,49 64,63.5 36,50 36,35.5" fill="#F97316"/>
+          <polygon points="64,49 92,35.5 92,50 64,63.5" fill="#C2410C"/>
+          <rect x="34" y="109" width="60" height="4" rx="2" fill="#F97316"/>
+        </svg>
+        <div>
+          <h1 class="brand-title">AripWall-Kalkulator Dinding</h1>
+          <p class="brand-subtitle">by Arip &amp; Interex Studios</p>
+        </div>
+      </div>
+
+      <button type="button" id="soundToggleBtn" class="sound-btn" aria-label="Matikan atau aktifkan efek suara" title="Efek Suara">
+        <span id="soundIcon"></span>
+        <span class="sound-text" id="soundText">Suara Aktif</span>
+      </button>
+    </div>
+
+    <div class="badges-row">
+      <span class="feature-badge green">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.86a10 10 0 0 1 14 0"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/><line x1="12" y1="20" x2="12.01" y2="20"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
+        100% Offline
+      </span>
+      <span class="feature-badge green">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v5c0 5.25 3.83 10.15 9 11 5.17-.85 9-5.75 9-11V7l-9-5Z"/><path d="m9 12 2 2 4-4"/></svg>
+        100% Gratis
+      </span>
+      <span class="feature-badge accent">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        Hitung Cepat &amp; Otomatis
+      </span>
+      <span class="feature-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="M5 20V8l7-4 7 4v12"/><path d="M9 12h6"/><path d="M9 16h6"/></svg>
+        Akurasi Teknik Sipil
+      </span>
+      <span class="feature-badge accent">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        Cetak PDF Lengkap
+      </span>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== MAIN APP ==================== -->
+<main class="container">
+
+  <!-- Step Progress Pills -->
+  <nav class="step-nav" aria-label="Tahapan Kalkulasi">
+    <button type="button" class="step-pill active" id="navStep1" data-target="step1Card">
+      <span class="step-num">1</span>
+      <span class="step-pill-label">Dimensi</span>
+    </button>
+    <button type="button" class="step-pill" id="navStep2" data-target="step2Card">
+      <span class="step-num">2</span>
+      <span class="step-pill-label">Material</span>
+    </button>
+    <button type="button" class="step-pill" id="navStep3" data-target="step3Card">
+      <span class="step-num">3</span>
+      <span class="step-pill-label">Adukan</span>
+    </button>
+    <button type="button" class="step-pill" id="navStep4" data-target="ctaWrap">
+      <span class="step-num">4</span>
+      <span class="step-pill-label">Hasil</span>
+    </button>
+  </nav>
+
+  <!-- Optional Project Info for PDF Header -->
+  <button type="button" class="project-toggle-bar" id="projectToggleBtn" aria-expanded="false">
+    <span style="display:flex;align-items:center;gap:8px;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
+      Data Proyek untuk Kop Laporan PDF (Opsional)
+    </span>
+    <span id="projectToggleArrow" style="font-size:0.78rem;color:var(--blue);font-weight:700;">Tampilkan</span>
+  </button>
+  <div class="project-meta-panel" id="projectMetaPanel">
+    <div class="meta-grid">
+      <div class="field-group">
+        <label class="field-label" for="projName">Nama Proyek</label>
+        <input type="text" id="projName" class="text-input" placeholder="Contoh: Renovasi Rumah Pak Budi" autocomplete="off">
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="projLoc">Lokasi Proyek</label>
+        <input type="text" id="projLoc" class="text-input" placeholder="Contoh: Bandung / Jakarta Selatan" autocomplete="off">
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="projOwner">Klien / Penanggung Jawab</label>
+        <input type="text" id="projOwner" class="text-input" placeholder="Contoh: Nama Pemilik / QS" autocomplete="off">
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== STEP 1: DIMENSI DINDING & MULTI-BIDANG ========== -->
+  <section class="step-card anim-in" id="step1Card">
+    <div class="step-head">
+      <div class="step-head-left">
+        <span class="step-badge-num">1</span>
+        <div>
+          <h2 class="step-title">Input Dimensi Dinding &amp; Multi-Ruang/Bidang</h2>
+          <p class="step-desc">Masukkan ukuran dinding dalam satuan meter (gunakan koma atau titik desimal). Tambahkan bidang lain dan pengurangan bukaan bila perlu.</p>
+        </div>
+      </div>
+      <span class="status-chip" id="step1Status">Belum Terisi</span>
+    </div>
+
+    <div class="walls-list" id="wallsList"></div>
+
+    <button type="button" class="add-wall-btn" id="addWallBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Tambah Bidang Dinding / Ruangan Lain
+    </button>
+
+    <!-- Live Real-Time Area Card -->
+    <div class="live-area-card" id="liveAreaCard">
+      <div>
+        <div class="live-area-label">
+          <span class="live-dot"></span>
+          Luas Bersih Pasangan Dinding (Real-Time)
+        </div>
+        <div class="live-area-value" id="liveNetAreaWrap">
+          <span id="liveNetArea">0,00</span><span class="live-area-unit">m²</span>
+        </div>
+      </div>
+      <div class="live-area-stats">
+        <div class="mini-stat">
+          <div class="mini-stat-label">Luas Kotor</div>
+          <div class="mini-stat-val"><span id="liveGrossArea">0,00</span> m²</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-label">Bukaan (-)</div>
+          <div class="mini-stat-val minus"><span id="liveOpenArea">0,00</span> m²</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-label">Bidang</div>
+          <div class="mini-stat-val" id="liveWallCount">1</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== STEP 2: JENIS DINDING & UKURAN (KARTU VISUAL SVG) ========== -->
+  <section class="step-card anim-in" id="step2Card" style="animation-delay:0.06s;">
+    <div class="step-head">
+      <div class="step-head-left">
+        <span class="step-badge-num blue">2</span>
+        <div>
+          <h2 class="step-title">Pilih Jenis Dinding &amp; Ukuran Material</h2>
+          <p class="step-desc">Klik salah satu kategori di bawah untuk menampilkan kartu visual ukuran dan spesifikasi material yang presisi.</p>
+        </div>
+      </div>
+      <span class="status-chip" id="step2Status">Pilih Material</span>
+    </div>
+
+    <div class="sub-section-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+      Kategori Material Dinding (6 Pilihan)
+    </div>
+    <div class="cat-grid" id="categoryGrid"></div>
+
+    <div class="sizes-panel" id="sizesPanel">
+      <div class="sub-section-title" id="sizesPanelTitle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        <span id="sizesTitleText">Pilih Ukuran &amp; Spesifikasi</span>
+      </div>
+      <div class="size-grid" id="sizeGrid"></div>
+    </div>
+  </section>
+
+  <!-- ========== STEP 3: OPSI TEBAL ADUKAN / SIAR & CAMPURAN SPESI ========== -->
+  <section class="step-card anim-in" id="step3Card" style="animation-delay:0.12s;">
+    <div class="step-head">
+      <div class="step-head-left">
+        <span class="step-badge-num blue">3</span>
+        <div>
+          <h2 class="step-title">Opsi Tebal Adukan / Siar &amp; Campuran Spesi</h2>
+          <p class="step-desc">Opsi otomatis menyesuaikan jenis material yang Anda pilih pada Langkah 2.</p>
+        </div>
+      </div>
+      <span class="status-chip" id="step3Status">Kontekstual</span>
+    </div>
+
+    <div id="step3Dynamic">
+      <div class="empty-context-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span>Pilih kategori dan ukuran dinding pada <strong>Langkah 2</strong> terlebih dahulu untuk menampilkan opsi ketebalan adukan / perekat yang sesuai.</span>
+      </div>
+    </div>
+
+    <!-- Optional Plaster & Acian -->
+    <div style="margin-top:20px; padding-top:18px; border-top:1px solid var(--border);" id="plasterSection">
+      <div class="toggle-card" id="plasterToggle" role="checkbox" aria-checked="false" tabindex="0">
+        <div class="toggle-left">
+          <div class="toggle-icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h6l2-3 4 6 2-3h6"/><rect x="3" y="4" width="18" height="16" rx="2"/></svg>
+          </div>
+          <div>
+            <div style="font-size:0.92rem;font-weight:800;color:var(--ink);">Hitung sekalian kebutuhan Plesteran &amp; Acian</div>
+            <div style="font-size:0.78rem;color:var(--muted);">Tebal standar plesteran 15 mm (semen &amp; pasir) + acian 2 mm (semen PC)</div>
+          </div>
+        </div>
+        <div class="switch-track"><div class="switch-knob"></div></div>
+      </div>
+
+      <div class="plaster-options" id="plasterOptions">
+        <div class="opt-block">
+          <div class="sub-section-title" style="color:#C2410C;">Jumlah Sisi Dinding yang Diplester &amp; Diaci</div>
+          <div class="opt-grid-2" id="plasterSideGrid"></div>
+        </div>
+        <div class="opt-block">
+          <div class="sub-section-title" style="color:#C2410C;">Rasio Campuran Adukan Plesteran (Semen : Pasir)</div>
+          <div class="opt-grid-3" id="plasterRatioGrid"></div>
+        </div>
+        <div class="opt-block" id="plasterBagWrap" style="margin-bottom:0;">
+          <div class="sub-section-title" style="color:#C2410C;">Kemasan Sak Semen (Plester &amp; Acian)</div>
+          <div class="opt-grid-2" id="plasterBagGrid"></div>
+        </div>
+        <div class="info-banner amber" id="plasterContextNote" style="display:none;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== STEP 4: CTA HASILKAN OTOMATIS ========== -->
+  <div class="cta-wrap" id="ctaWrap">
+    <button type="button" class="cta-btn" id="calcBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8.01" y2="10"/><line x1="12" y1="10" x2="12.01" y2="10"/><line x1="16" y1="10" x2="16.01" y2="10"/><line x1="8" y1="14" x2="8.01" y2="14"/><line x1="12" y1="14" x2="12.01" y2="14"/><line x1="16" y1="14" x2="16.01" y2="14"/><line x1="8" y1="18" x2="12" y2="18"/><line x1="16" y1="18" x2="16.01" y2="18"/></svg>
+      Hasilkan Otomatis
+    </button>
+    <div class="cta-subhint">Perhitungan teknik sipil tanpa pembulatan di tengah rumus &bull; Rekomendasi beli dibulatkan ke atas (+5% waste).</div>
+  </div>
+
+  <!-- ========== RESULTS SECTION ========== -->
+  <section id="resultsSection" aria-live="polite"></section>
+
+  <footer class="app-footer">
+    <strong>AripWall-Kalkulator Dinding</strong> &mdash; by <strong>Arip &amp; Interex Studios</strong><br>
+    Aplikasi kalkulasi teknik sipil mandiri 100% offline. Hasil estimasi digunakan sebagai acuan Quantity Surveyor &amp; lapangan.
+  </footer>
+</main>
+
+<!-- ==================== DEDICATED A4 PRINT REPORT ==================== -->
+<div class="print-only" id="printReport"></div>
+
+<!-- ==================== TOAST & RESET MODAL ==================== -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+  <div class="modal-card">
+    <h3 class="modal-title" id="resetModalTitle">Reset Semua Data Input?</h3>
+    <p class="modal-desc">Semua dimensi dinding, bukaan, pilihan material, dan hasil perhitungan akan dikosongkan kembali seperti awal.</p>
+    <div class="modal-btns">
+      <button type="button" class="modal-btn" id="cancelResetBtn">Batal</button>
+      <button type="button" class="modal-btn danger" id="confirmResetBtn">Ya, Reset Bersih</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  "use strict";
+
+  /* =========================================================
+     1. WEB AUDIO API — SYNTHESIZED INTERACTION SOUNDS (OFFLINE)
+     ========================================================= */
+  let audioCtx = null;
+  let soundMuted = false;
+  try { soundMuted = localStorage.getItem("aripwall_muted") === "1"; } catch (_) {}
+
+  function ensureAudio() {
+    if (soundMuted) return null;
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
+
+  function playTone(freq, endFreq, dur, vol, type, delay) {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const t0 = ctx.currentTime + (delay || 0);
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type || "sine";
+    osc.frequency.setValueAtTime(freq, t0);
+    if (endFreq && endFreq !== freq) {
+      osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), t0 + dur);
+    }
+    gain.gain.setValueAtTime(0.0001, t0);
+    gain.gain.linearRampToValueAtTime(vol || 0.08, t0 + 0.009);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(t0);
+    osc.stop(t0 + dur + 0.02);
+  }
+
+  const SFX = {
+    click() { playTone(560, 290, 0.05, 0.055, "sine", 0); },
+    card()  { playTone(420, 520, 0.055, 0.06, "triangle", 0); playTone(840, 740, 0.05, 0.028, "sine", 0.015); },
+    toggle(on) { on ? playTone(480, 680, 0.09, 0.06, "sine", 0) : playTone(520, 340, 0.09, 0.055, "sine", 0); },
+    chime() {
+      playTone(523.25, 523.25, 0.28, 0.075, "sine", 0.00);
+      playTone(659.25, 659.25, 0.28, 0.068, "sine", 0.08);
+      playTone(783.99, 783.99, 0.34, 0.068, "sine", 0.16);
+      playTone(1046.5, 1046.5, 0.45, 0.072, "triangle", 0.24);
+    },
+    warn()  { playTone(250, 210, 0.12, 0.07, "triangle", 0); playTone(220, 180, 0.14, 0.07, "triangle", 0.14); },
+    reset() { playTone(500, 230, 0.14, 0.06, "sine", 0); }
+  };
+
+  function updateSoundUI() {
+    const btn = document.getElementById("soundToggleBtn");
+    const icon = document.getElementById("soundIcon");
+    const txt = document.getElementById("soundText");
+    btn.classList.toggle("muted", soundMuted);
+    txt.textContent = soundMuted ? "Suara Mati" : "Suara Aktif";
+    icon.innerHTML = soundMuted
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+  }
+
+  /* =========================================================
+     2. DATA KATALOG MATERIAL LENGKAP (6 KATEGORI, 28 UKURAN)
+        Satuan dimensi input: cm (P = panjang arah horizontal,
+        L = tebal dinding, T = tinggi arah vertikal)
+     ========================================================= */
+  const CATEGORIES = [
+    {
+      id: "hebel",
+      name: "Hebel / Bata Ringan (AAC)",
+      short: "Hebel (AAC)",
+      desc: "Ringan, presisi, cepat pasang",
+      countLabel: "5 Ukuran",
+      unitLabel: "bh",
+      unitName: "Buah",
+      mode: "thinbed",
+      items: [
+        { id: "h_75",  label: "60 x 7,5 x 20 cm",  dimText: "60 × 7,5 × 20 cm",  P: 60, L: 7.5,  T: 20, isiM3Label: "Isi ±111 bh/m³",  variant: "hebel" },
+        { id: "h_100", label: "60 x 10 x 20 cm",   dimText: "60 × 10 × 20 cm",   P: 60, L: 10,   T: 20, isiM3Label: "Isi ±83,3 bh/m³", variant: "hebel" },
+        { id: "h_125", label: "60 x 12,5 x 20 cm", dimText: "60 × 12,5 × 20 cm", P: 60, L: 12.5, T: 20, isiM3Label: "Isi ±66,6 bh/m³", variant: "hebel" },
+        { id: "h_150", label: "60 x 15 x 20 cm",   dimText: "60 × 15 × 20 cm",   P: 60, L: 15,   T: 20, isiM3Label: "Isi ±55,5 bh/m³", variant: "hebel" },
+        { id: "h_200", label: "60 x 20 x 20 cm",   dimText: "60 × 20 × 20 cm",   P: 60, L: 20,   T: 20, isiM3Label: "Isi ±41,6 bh/m³", variant: "hebel" }
+      ]
+    },
+    {
+      id: "bata",
+      name: "Bata Merah",
+      short: "Bata Merah",
+      desc: "Kuat, kedap suara & tahan api",
+      countLabel: "7 Ukuran",
+      unitLabel: "bh",
+      unitName: "Buah",
+      mode: "mortar",
+      items: [
+        { id: "bm_sni",    label: "Bata Merah Standar SNI",           dimText: "23 × 11 × 5 cm",     P: 23, L: 11,   T: 5,   variant: "sni" },
+        { id: "bm_jumbo",  label: "Bata Merah Press Jumbo / Garut",   dimText: "22 × 10,5 × 5,5 cm", P: 22, L: 10.5, T: 5.5, variant: "jumbo" },
+        { id: "bm_kecil",  label: "Bata Merah Lokal Kecil",           dimText: "17 × 8 × 4 cm",      P: 17, L: 8,    T: 4,   variant: "lokal" },
+        { id: "bm_sedang", label: "Bata Merah Lokal Sedang",          dimText: "19 × 9 × 4,5 cm",    P: 19, L: 9,    T: 4.5, variant: "lokal" },
+        { id: "bm_press",  label: "Bata Merah Press AT / Cikarang",   dimText: "21 × 10 × 5 cm",     P: 21, L: 10,   T: 5,   variant: "press" },
+        { id: "bm_expose", label: "Bata Merah Expose / Terakota",     dimText: "24 × 11,5 × 5,5 cm", P: 24, L: 11.5, T: 5.5, variant: "expose" },
+        { id: "bm_bolong", label: "Bata Merah Bolong / Ringan",       dimText: "20 × 10 × 5 cm",     P: 20, L: 10,   T: 5,   variant: "bolong" }
+      ]
+    },
+    {
+      id: "batako",
+      name: "Batako (Bata Beton / Press)",
+      short: "Batako",
+      desc: "Hemat spesi & dimensi besar",
+      countLabel: "6 Ukuran",
+      unitLabel: "bh",
+      unitName: "Buah",
+      mode: "mortar",
+      items: [
+        { id: "bk_l3",    label: "Batako Press Lubang 3",    dimText: "39 × 10 × 19 cm", P: 39, L: 10, T: 19, variant: "hole3" },
+        { id: "bk_l2",    label: "Batako Press Lubang 2",    dimText: "40 × 10 × 20 cm", P: 40, L: 10, T: 20, variant: "hole2" },
+        { id: "bk_padat", label: "Batako Press Padat",       dimText: "39 × 9 × 19 cm",  P: 39, L: 9,  T: 19, variant: "solid" },
+        { id: "bk_jumbo", label: "Batako Jumbo",             dimText: "40 × 12 × 20 cm", P: 40, L: 12, T: 20, variant: "jumbo" },
+        { id: "bk_trass", label: "Batako Trass / Putih",     dimText: "30 × 15 × 15 cm", P: 30, L: 15, T: 15, variant: "trass" },
+        { id: "bk_hb",    label: "Batako HB / Hollow Block", dimText: "39 × 14 × 19 cm", P: 39, L: 14, T: 19, variant: "hb" }
+      ]
+    },
+    {
+      id: "roster",
+      name: "Roster / Ventilation Block",
+      short: "Roster / Kerawang",
+      desc: "Ventilasi udara & aksen fasad",
+      countLabel: "4 Ukuran",
+      unitLabel: "bh",
+      unitName: "Buah",
+      mode: "mortar",
+      items: [
+        { id: "rs_20_10", label: "20 x 20 x 10 cm (Standar)", dimText: "20 × 20 × 10 cm", P: 20, L: 10, T: 20, variant: "clover" },
+        { id: "rs_20_12", label: "20 x 20 x 12 cm",           dimText: "20 × 20 × 12 cm", P: 20, L: 12, T: 20, variant: "diamond" },
+        { id: "rs_25_10", label: "25 x 25 x 10 cm",           dimText: "25 × 25 × 10 cm", P: 25, L: 10, T: 25, variant: "grid" },
+        { id: "rs_30_10", label: "30 x 30 x 10 cm",           dimText: "30 × 30 × 10 cm", P: 30, L: 10, T: 30, variant: "louver" }
+      ]
+    },
+    {
+      id: "glass",
+      name: "Glass Block (Kaca)",
+      short: "Glass Block",
+      desc: "Pencahayaan alami & privasi",
+      countLabel: "3 Ukuran",
+      unitLabel: "bh",
+      unitName: "Buah",
+      mode: "glass",
+      items: [
+        { id: "gb_std",   label: "19 x 19 x 9,5 cm (Standar)", dimText: "19 × 19 × 9,5 cm", P: 19, L: 9.5, T: 19, variant: "wave" },
+        { id: "gb_slim",  label: "19 x 19 x 8 cm (Slim)",      dimText: "19 × 19 × 8 cm",   P: 19, L: 8,   T: 19, variant: "slim" },
+        { id: "gb_jumbo", label: "24 x 24 x 8 cm (Jumbo)",     dimText: "24 × 24 × 8 cm",   P: 24, L: 8,   T: 24, variant: "jumbo" }
+      ]
+    },
+    {
+      id: "panel",
+      name: "Panel Precast / Dinding Ringan",
+      short: "Panel Precast",
+      desc: "Cepat pasang, modul besar",
+      countLabel: "3 Ukuran",
+      unitLabel: "lbr",
+      unitName: "Lembar",
+      mode: "panel",
+      items: [
+        { id: "pn_eps75",  label: "Panel EPS / Sandwich Panel (240 x 60 x 7,5 cm)", dimText: "240 × 60 × 7,5 cm", P: 60,  L: 7.5, T: 240, variant: "eps",   note: "Luas 1,44 m²/lbr" },
+        { id: "pn_eps100", label: "Panel EPS / Sandwich Panel (240 x 60 x 10 cm)",  dimText: "240 × 60 × 10 cm",  P: 60,  L: 10,  T: 240, variant: "eps",   note: "Luas 1,44 m²/lbr" },
+        { id: "pn_beton",  label: "Panel Beton Precast (240 x 40 x 5 cm)",          dimText: "240 × 40 × 5 cm",   P: 240, L: 5,   T: 40,  variant: "beton", note: "Luas 0,96 m²/lbr" }
+      ]
+    }
+  ];
+
+  const JOINT_OPTIONS = {
+    mortar: [
+      { value: 1.0, label: "1,0 cm", desc: "Sangat Rapi / Bata Press Presisi", px: 4 },
+      { value: 1.5, label: "1,5 cm", desc: "Standar Rekomendasi SNI", px: 7 },
+      { value: 2.0, label: "2,0 cm", desc: "Tebal / Bata Lokal Tidak Rata", px: 10 },
+      { value: 2.5, label: "2,5 cm", desc: "Ekstra Tebal / Permukaan Kasar", px: 13 }
+    ],
+    thinbed: [
+      { value: 0.2, label: "2 mm", desc: "Sangat Presisi / Bata Halus", px: 2.5 },
+      { value: 0.3, label: "3 mm", desc: "Standar Rekomendasi MU / Perekat", px: 4.5 }
+    ],
+    glass: [
+      { value: 0.5, label: "0,5 cm", desc: "Presisi / Tile Spacer 5 mm", px: 3 },
+      { value: 1.0, label: "1,0 cm", desc: "Standar Rekomendasi Glass Block", px: 6 },
+      { value: 1.5, label: "1,5 cm", desc: "Nat Lebar / Aksen Klasik", px: 9 }
+    ],
+    panel: [
+      { value: 0.3, label: "3 mm", desc: "Perekat Tipis / Mortar Panel", px: 3 },
+      { value: 0.5, label: "5 mm", desc: "Standar Celah Nat + Sealant", px: 6 }
+    ]
+  };
+
+  const RATIO_OPTIONS = [
+    { value: 3, label: "1 : 3", desc: "Kuat / Area Basah" },
+    { value: 4, label: "1 : 4", desc: "Standar Dinding" },
+    { value: 5, label: "1 : 5", desc: "Ekonomis / Normal" },
+    { value: 6, label: "1 : 6", desc: "Sekat Non-Struktural" }
+  ];
+
+  const PLASTER_RATIOS = [
+    { value: 3, label: "1 : 3", desc: "Kedap / Eksterior" },
+    { value: 4, label: "1 : 4", desc: "Standar SNI" },
+    { value: 5, label: "1 : 5", desc: "Ekonomis / Interior" }
+  ];
+
+  /* =========================================================
+     3. PROPORTIONAL ISOMETRIC SVG GENERATOR
+     ========================================================= */
+  function isoBrickSVG(opts) {
+    const { fw, fh, depth, top, left, right, stroke, extra } = opts;
+    // Isometric projection angles (simple crisp architectural iso)
+    const dx = depth * 0.85;
+    const dy = depth * 0.45;
+    const tx = fw * 0.0;
+    const ty = 0;
+
+    // Total bbox calculation to auto-center inside 112x76 viewBox
+    const minX = 0;
+    const maxX = fw + dx;
+    const minY = -dy;
+    const maxY = fh;
+    const totalW = maxX - minX;
+    const totalH = maxY - minY;
+    const ox = (112 - totalW) / 2;
+    const oy = (76 - totalH) / 2 + dy;
+
+    const p = (x, y) => `${(ox + x).toFixed(1)},${(oy + y).toFixed(1)}`;
+    const frontFace = `${p(0, 0)} ${p(fw, 0)} ${p(fw, fh)} ${p(0, fh)}`;
+    const topFace   = `${p(0, 0)} ${p(dx, -dy)} ${p(fw + dx, -dy)} ${p(fw, 0)}`;
+    const sideFace  = `${p(fw, 0)} ${p(fw + dx, -dy)} ${p(fw + dx, fh - dy)} ${p(fw, fh)}`;
+
+    const extraMarkup = extra ? extra(ox, oy, fw, fh, dx, dy) : "";
+    return `<svg viewBox="0 0 112 76" aria-hidden="true">
+      <polygon points="${topFace}" fill="${top}" stroke="${stroke}" stroke-width="1" stroke-linejoin="round"/>
+      <polygon points="${sideFace}" fill="${right}" stroke="${stroke}" stroke-width="1" stroke-linejoin="round"/>
+      <polygon points="${frontFace}" fill="${left}" stroke="${stroke}" stroke-width="1.1" stroke-linejoin="round"/>
+      ${extraMarkup}
+    </svg>`;
+  }
+
+  function getCategoryIconSVG(catId) {
+    if (catId === "hebel") {
+      return isoBrickSVG({
+        fw: 64, fh: 26, depth: 18,
+        top: "#F8FAFC", left: "#E2E8F0", right: "#CBD5E1", stroke: "#64748B",
+        extra: (ox, oy, fw, fh) => {
+          let dots = "";
+          [[10,7],[24,14],[39,6],[52,18],[15,19],[32,10],[47,9]].forEach(([x,y]) => {
+            dots += `<circle cx="${(ox+x).toFixed(1)}" cy="${(oy+y).toFixed(1)}" r="1.2" fill="#94A3B8"/>`;
+          });
+          return dots;
+        }
+      });
+    }
+    if (catId === "bata") {
+      return `<svg viewBox="0 0 112 76" aria-hidden="true">
+        <polygon points="18,34 32,25 84,25 70,34" fill="#FB923C" stroke="#7C2D12" stroke-width="1"/>
+        <polygon points="70,34 84,25 84,41 70,50" fill="#9A3412" stroke="#7C2D12" stroke-width="1"/>
+        <polygon points="18,34 70,34 70,50 18,50" fill="#DC2626" opacity="0.88" stroke="#7C2D12" stroke-width="1"/>
+        <polygon points="28,20 42,11 94,11 80,20" fill="#FDBA74" stroke="#7C2D12" stroke-width="1"/>
+        <polygon points="80,20 94,11 94,27 80,36" fill="#9A3412" stroke="#7C2D12" stroke-width="1"/>
+        <polygon points="28,20 80,20 80,36 28,36" fill="#EA580C" stroke="#7C2D12" stroke-width="1"/>
+        <line x1="20" y1="53" x2="72" y2="53" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+      </svg>`;
+    }
+    if (catId === "batako") {
+      return isoBrickSVG({
+        fw: 62, fh: 32, depth: 18,
+        top: "#CBD5E1", left: "#94A3B8", right: "#64748B", stroke: "#334155",
+        extra: (ox, oy, fw, fh, dx, dy) => {
+          const holes = [0.22, 0.50, 0.78].map(f => {
+            const x = ox + fw * f + dx * 0.45 - 6;
+            const y = oy - dy * 0.45;
+            return `<polygon points="${(x).toFixed(1)},${(y+2).toFixed(1)} ${(x+4).toFixed(1)},${(y-2.2).toFixed(1)} ${(x+12).toFixed(1)},${(y-2.2).toFixed(1)} ${(x+8).toFixed(1)},${(y+2).toFixed(1)}" fill="#334155"/>`;
+          }).join("");
+          return holes;
+        }
+      });
+    }
+    if (catId === "roster") {
+      return isoBrickSVG({
+        fw: 42, fh: 42, depth: 16,
+        top: "#E2E8F0", left: "#CBD5E1", right: "#94A3B8", stroke: "#475569",
+        extra: (ox, oy, fw, fh) => {
+          const cx = ox + fw/2, cy = oy + fh/2;
+          return `<rect x="${(ox+6).toFixed(1)}" y="${(oy+6).toFixed(1)}" width="${(fw-12).toFixed(1)}" height="${(fh-12).toFixed(1)}" rx="2" fill="#F8FAFC" stroke="#64748B" stroke-width="1"/>
+          <polygon points="${cx},${oy+8} ${ox+fw-8},${cy} ${cx},${oy+fh-8} ${ox+8},${cy}" fill="#38BDF8" fill-opacity="0.28" stroke="#64748B" stroke-width="1"/>
+          <circle cx="${cx}" cy="${cy}" r="5" fill="#475569"/>`;
+        }
+      });
+    }
+    if (catId === "glass") {
+      return isoBrickSVG({
+        fw: 42, fh: 42, depth: 15,
+        top: "#E0F2FE", left: "#BAE6FD", right: "#38BDF8", stroke: "#0284C7",
+        extra: (ox, oy, fw, fh) =>
+          `<rect x="${(ox+5).toFixed(1)}" y="${(oy+5).toFixed(1)}" width="${(fw-10).toFixed(1)}" height="${(fh-10).toFixed(1)}" rx="4" fill="#7DD3FC" fill-opacity="0.55" stroke="#0369A1" stroke-width="0.9"/>
+           <path d="M${(ox+8).toFixed(1)},${(oy+16).toFixed(1)} Q${(ox+18).toFixed(1)},${(oy+10).toFixed(1)} ${(ox+26).toFixed(1)},${(oy+18).toFixed(1)} T${(ox+36).toFixed(1)},${(oy+16).toFixed(1)}" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.9"/>
+           <path d="M${(ox+9).toFixed(1)},${(oy+28).toFixed(1)} Q${(ox+20).toFixed(1)},${(oy+23).toFixed(1)} ${(ox+34).toFixed(1)},${(oy+29).toFixed(1)}" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.7"/>`
+      });
+    }
+    // panel precast
+    return `<svg viewBox="0 0 112 76" aria-hidden="true">
+      <polygon points="36,10 52,5 52,65 36,70" fill="#CBD5E1" stroke="#475569" stroke-width="1"/>
+      <polygon points="36,10 68,10 84,5 52,5" fill="#F1F5F9" stroke="#475569" stroke-width="1"/>
+      <polygon points="68,10 84,5 84,65 68,70" fill="#64748B" stroke="#334155" stroke-width="1"/>
+      <polygon points="36,10 68,10 68,70 36,70" fill="#E2E8F0" stroke="#475569" stroke-width="1.1"/>
+      <line x1="47" y1="10" x2="47" y2="70" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,2"/>
+      <line x1="57" y1="10" x2="57" y2="70" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,2"/>
+      <polygon points="73,9 79,7 79,66 73,68" fill="#FDE68A" opacity="0.9"/>
+    </svg>`;
+  }
+
+  function getItemIconSVG(catId, item) {
+    if (catId === "hebel") {
+      // Scale depth noticeably by thickness (7.5 to 20 cm)
+      const depth = 11 + ((item.L - 7.5) / 12.5) * 19;
+      return isoBrickSVG({
+        fw: 62, fh: 24, depth,
+        top: "#FFFFFF", left: "#E2E8F0", right: "#CBD5E1", stroke: "#475569",
+        extra: (ox, oy, fw, fh) => {
+          let s = "";
+          [[9,6],[21,15],[34,7],[48,16],[15,18],[42,10],[54,6]].forEach(([x,y]) => {
+            s += `<circle cx="${(ox+x).toFixed(1)}" cy="${(oy+y).toFixed(1)}" r="1.15" fill="#94A3B8"/>`;
+          });
+          // Orange thickness indicator line on right top edge
+          s += `<text x="${(ox+fw/2).toFixed(1)}" y="${(oy+fh+12).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="700" fill="#2563EB">Tebal ${fmtId(item.L,1)} cm</text>`;
+          return s;
+        }
+      });
+    }
+    if (catId === "bata") {
+      const fw = 46 + ((item.P - 17) / 7) * 20;
+      const fh = 15 + ((item.T - 4) / 1.5) * 8;
+      const depth = 14 + ((item.L - 8) / 3.5) * 10;
+      const palette = {
+        sni:    ["#FB923C", "#C2410C", "#7C2D12"],
+        jumbo:  ["#FDBA74", "#B91C1C", "#7F1D1D"],
+        lokal:  ["#FCA5A5", "#DC2626", "#991B1B"],
+        press:  ["#FB923C", "#EA580C", "#9A3412"],
+        expose: ["#FDBA74", "#B45309", "#78350F"],
+        bolong: ["#FDBA74", "#D94624", "#8C2D19"]
+      }[item.variant] || ["#FB923C", "#C2410C", "#7C2D12"];
+
+      return isoBrickSVG({
+        fw, fh, depth,
+        top: palette[0], left: palette[1], right: palette[2], stroke: "#451A03",
+        extra: (ox, oy, fw2, fh2, dx, dy) => {
+          if (item.variant === "bolong") {
+            return [0.28, 0.52, 0.76].map(f =>
+              `<ellipse cx="${(ox+fw2*f+dx*0.48).toFixed(1)}" cy="${(oy-dy*0.48).toFixed(1)}" rx="3.4" ry="1.8" fill="#451A03"/>`
+            ).join("");
+          }
+          if (item.variant === "expose") {
+            return `<rect x="${(ox+3).toFixed(1)}" y="${(oy+3).toFixed(1)}" width="${(fw2-6).toFixed(1)}" height="${(fh2-6).toFixed(1)}" rx="1" fill="none" stroke="#FED7AA" stroke-width="0.8" opacity="0.65"/>`;
+          }
+          return "";
+        }
+      });
+    }
+    if (catId === "batako") {
+      const isTrass = item.variant === "trass";
+      const fw = isTrass ? 46 : 60 + ((item.P - 39) * 3);
+      const fh = isTrass ? 28 : 30;
+      const depth = 13 + ((item.L - 9) / 6) * 14;
+      const colors = isTrass
+        ? ["#F8FAFC", "#E5E7EB", "#CBD5E1", "#475569"]
+        : ["#CBD5E1", "#94A3B8", "#64748B", "#334155"];
+
+      return isoBrickSVG({
+        fw, fh, depth,
+        top: colors[0], left: colors[1], right: colors[2], stroke: colors[3],
+        extra: (ox, oy, fw2, fh2, dx, dy) => {
+          if (item.variant === "hole3") {
+            return [0.20, 0.50, 0.80].map(f => {
+              const hx = ox + fw2 * f + dx * 0.46 - 5;
+              const hy = oy - dy * 0.46;
+              return `<polygon points="${hx},${hy+2} ${hx+3.5},${hy-2} ${hx+10.5},${hy-2} ${hx+7},${hy+2}" fill="#334155"/>`;
+            }).join("");
+          }
+          if (item.variant === "hole2" || item.variant === "jumbo" || item.variant === "hb") {
+            return [0.30, 0.70].map(f => {
+              const hx = ox + fw2 * f + dx * 0.46 - 7;
+              const hy = oy - dy * 0.46;
+              return `<polygon points="${hx},${hy+2.6} ${hx+4.5},${hy-2.4} ${hx+15.5},${hy-2.4} ${hx+11},${hy+2.6}" fill="#334155"/>`;
+            }).join("");
+          }
+          return `<line x1="${ox+6}" y1="${oy+fh2/2}" x2="${ox+fw2-6}" y2="${oy+fh2/2}" stroke="${colors[3]}" stroke-width="0.6" opacity="0.35"/>`;
+        }
+      });
+    }
+    if (catId === "roster") {
+      const sz = 36 + ((item.P - 20) / 10) * 12;
+      const depth = item.L >= 12 ? 19 : 13;
+      return isoBrickSVG({
+        fw: sz, fh: sz, depth,
+        top: "#E2E8F0", left: "#CBD5E1", right: "#94A3B8", stroke: "#475569",
+        extra: (ox, oy, fw, fh) => {
+          const cx = ox + fw/2, cy = oy + fh/2, pad = 6;
+          if (item.variant === "clover") {
+            const r = (fw - pad*2) / 4.2;
+            return [[cx-r-1,cy-r-1],[cx+r+1,cy-r-1],[cx-r-1,cy+r+1],[cx+r+1,cy+r+1]]
+              .map(([x,y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="#F8FAFC" stroke="#64748B" stroke-width="0.9"/>`).join("");
+          }
+          if (item.variant === "diamond") {
+            return `<polygon points="${cx},${oy+pad} ${ox+fw-pad},${cy} ${cx},${oy+fh-pad} ${ox+pad},${cy}" fill="#F8FAFC" stroke="#64748B" stroke-width="1"/>
+                    <polygon points="${cx},${oy+pad+6} ${ox+fw-pad-6},${cy} ${cx},${oy+fh-pad-6} ${ox+pad+6},${cy}" fill="#94A3B8" opacity="0.35"/>`;
+          }
+          if (item.variant === "grid") {
+            const c = (fw - 14) / 2;
+            return [[ox+5,oy+5],[ox+9+c,oy+5],[ox+5,oy+9+c],[ox+9+c,oy+9+c]]
+              .map(([x,y]) => `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${c.toFixed(1)}" height="${c.toFixed(1)}" rx="1.5" fill="#F8FAFC" stroke="#64748B" stroke-width="0.9"/>`).join("");
+          }
+          // louver
+          return [0.24, 0.50, 0.76].map(f =>
+            `<rect x="${(ox+6).toFixed(1)}" y="${(oy+fh*f-3).toFixed(1)}" width="${(fw-12).toFixed(1)}" height="5.5" rx="1" fill="#F8FAFC" stroke="#64748B" stroke-width="0.9"/>`
+          ).join("");
+        }
+      });
+    }
+    if (catId === "glass") {
+      const sz = item.P >= 24 ? 46 : 38;
+      const depth = item.L >= 9 ? 17 : 12;
+      return isoBrickSVG({
+        fw: sz, fh: sz, depth,
+        top: "#E0F2FE", left: "#BAE6FD", right: "#38BDF8", stroke: "#0284C7",
+        extra: (ox, oy, fw, fh) =>
+          `<rect x="${(ox+4.5).toFixed(1)}" y="${(oy+4.5).toFixed(1)}" width="${(fw-9).toFixed(1)}" height="${(fh-9).toFixed(1)}" rx="3.5" fill="#7DD3FC" fill-opacity="0.52" stroke="#0369A1" stroke-width="0.8"/>
+           <line x1="${(ox+9).toFixed(1)}" y1="${(oy+fh-9).toFixed(1)}" x2="${(ox+fw-9).toFixed(1)}" y2="${(oy+9).toFixed(1)}" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+           <line x1="${(ox+15).toFixed(1)}" y1="${(oy+fh-9).toFixed(1)}" x2="${(ox+fw-9).toFixed(1)}" y2="${(oy+15).toFixed(1)}" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" opacity="0.65"/>`
+      });
+    }
+    // panel
+    if (item.variant === "eps") {
+      const depth = item.L >= 10 ? 18 : 13;
+      return isoBrickSVG({
+        fw: 28, fh: 60, depth,
+        top: "#F1F5F9", left: "#E2E8F0", right: "#64748B", stroke: "#334155",
+        extra: (ox, oy, fw, fh, dx, dy) =>
+          `<polygon points="${ox+fw+dx*0.32},${oy-dy*0.32} ${ox+fw+dx*0.68},${oy-dy*0.68} ${ox+fw+dx*0.68},${oy+fh-dy*0.68} ${ox+fw+dx*0.32},${oy+fh-dy*0.32}" fill="#FDE68A" opacity="0.95"/>
+           <line x1="${ox+fw/2}" y1="${oy+4}" x2="${ox+fw/2}" y2="${oy+fh-4}" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,3"/>`
+      });
+    }
+    return isoBrickSVG({
+      fw: 76, fh: 22, depth: 11,
+      top: "#E2E8F0", left: "#CBD5E1", right: "#64748B", stroke: "#334155",
+      extra: (ox, oy, fw, fh) =>
+        `<line x1="${ox+4}" y1="${oy+fh*0.35}" x2="${ox+fw-4}" y2="${oy+fh*0.35}" stroke="#64748B" stroke-width="0.9"/>
+         <line x1="${ox+4}" y1="${oy+fh*0.7}" x2="${ox+fw-4}" y2="${oy+fh*0.7}" stroke="#64748B" stroke-width="0.9"/>`
+    });
+  }
+
+  function getJointSVG(px, isBlue) {
+    const gap = Math.max(2, px);
+    const w = 34;
+    const x1 = 44 - gap/2 - w;
+    const x2 = 44 + gap/2;
+    const col = isBlue ? "#2563EB" : "#94A3B8";
+    return `<svg viewBox="0 0 88 48" aria-hidden="true">
+      <rect x="${x1}" y="12" width="${w}" height="24" rx="2" fill="#E2E8F0" stroke="#475569" stroke-width="1.2"/>
+      <rect x="${x2}" y="12" width="${w}" height="24" rx="2" fill="#E2E8F0" stroke="#475569" stroke-width="1.2"/>
+      <rect x="${x1+w}" y="12" width="${gap}" height="24" fill="${col}"/>
+      <line x1="${x1+w}" y1="6" x2="${x1+w}" y2="10" stroke="#0F172A" stroke-width="1.2"/>
+      <line x1="${x2}" y1="6" x2="${x2}" y2="10" stroke="#0F172A" stroke-width="1.2"/>
+      <line x1="${x1+w-4}" y1="8" x2="${x2+4}" y2="8" stroke="#0F172A" stroke-width="1.1"/>
+      <text x="44" y="45" text-anchor="middle" font-size="8" font-weight="700" fill="${isBlue ? '#1D4ED8' : '#334155'}">Celah / Siar</text>
+    </svg>`;
+  }
+
+  function getRatioSVG(sandParts) {
+    const total = 1 + sandParts;
+    const barW = 76;
+    const cemW = (barW / total);
+    const sndW = barW - cemW;
+    return `<svg viewBox="0 0 88 44" aria-hidden="true">
+      <rect x="6" y="10" width="${cemW.toFixed(1)}" height="18" rx="2" fill="#2563EB"/>
+      <rect x="${(6+cemW+1.5).toFixed(1)}" y="10" width="${(sndW-1.5).toFixed(1)}" height="18" rx="2" fill="#F59E0B"/>
+      <text x="${(6+cemW/2).toFixed(1)}" y="39" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1D4ED8">1</text>
+      <text x="${(6+cemW+sndW/2).toFixed(1)}" y="39" text-anchor="middle" font-size="8.5" font-weight="800" fill="#B45309">${sandParts} pasir</text>
+    </svg>`;
+  }
+
+  function getBagSVG(kg) {
+    const color = kg === 50 ? "#0F172A" : "#2563EB";
+    return `<svg viewBox="0 0 64 46" aria-hidden="true">
+      <path d="M18,7 L46,7 L50,39 Q50,42 46,42 L18,42 Q14,42 14,39 Z" fill="#F1F5F9" stroke="${color}" stroke-width="1.8" stroke-linejoin="round"/>
+      <rect x="16" y="18" width="32" height="14" rx="2" fill="${color}"/>
+      <text x="32" y="28.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">${kg}kg</text>
+    </svg>`;
+  }
+
+  function getPlasterSideSVG(sides) {
+    const leftPlaster = sides === 2 ? `<rect x="20" y="6" width="8" height="36" fill="#F97316" rx="1"/><rect x="17" y="6" width="3" height="36" fill="#FDE68A"/>` : "";
+    return `<svg viewBox="0 0 88 48" aria-hidden="true">
+      <rect x="29" y="6" width="30" height="36" rx="2" fill="#CBD5E1" stroke="#475569" stroke-width="1.2"/>
+      ${leftPlaster}
+      <rect x="60" y="6" width="8" height="36" fill="#F97316" rx="1"/>
+      <rect x="68" y="6" width="3" height="36" fill="#FDE68A"/>
+      <text x="44" y="28" text-anchor="middle" font-size="7.5" font-weight="800" fill="#0F172A">BATA</text>
+    </svg>`;
+  }
+
+  /* =========================================================
+     4. APPLICATION STATE (ZERO PRE-FILLED SAMPLE DATA)
+     ========================================================= */
+  let nextWallUid = 1;
+  let nextOpenUid = 1;
+
+  const state = {
+    walls: [createBlankWall()],
+    catId: null,
+    itemId: null,
+    jointCm: null,     // in cm (e.g. 1.5 cm or 0.3 cm for 3 mm)
+    mixRatio: 4,       // 1 : mixRatio
+    bagKg: 50,         // 40 or 50 kg
+    includePlaster: false,
+    plasterSides: 2,
+    plasterRatio: 4,
+    lastResult: null
+  };
+
+  function createBlankWall() {
+    return {
+      uid: nextWallUid++,
+      name: "",
+      length: "",
+      height: "",
+      qty: "",
+      openingsOpen: false,
+      openings: []
+    };
+  }
+  function createBlankOpening() {
+    return { uid: nextOpenUid++, name: "", width: "", height: "", qty: "" };
+  }
+
+  /* =========================================================
+     5. FORMATTING & PARSING HELPERS
+     ========================================================= */
+  function parseNum(raw) {
+    if (raw === null || raw === undefined) return NaN;
+    const cleaned = String(raw).trim().replace(/\s+/g, "").replace(",", ".");
+    if (cleaned === "") return NaN;
+    const n = Number(cleaned);
+    return Number.isFinite(n) ? n : NaN;
+  }
+
+  function fmtId(num, decimals) {
+    if (!Number.isFinite(num)) return "0";
+    return new Intl.NumberFormat("id-ID", {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals
+    }).format(num);
+  }
+
+  function fmtInt(num) {
+    if (!Number.isFinite(num)) return "0";
+    return new Intl.NumberFormat("id-ID", { maximumFractionDigits: 0 }).format(num);
+  }
+
+  function escapeHtml(str) {
+    return String(str || "").replace(/[&<>"']/g, s => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[s]));
+  }
+
+  function animateValue(el, to, decimals, duration) {
+    if (!el) return;
+    const from = Number(el.dataset.val || 0);
+    el.dataset.val = String(to);
+    const start = performance.now();
+    const dur = duration || 480;
+    function step(now) {
+      const t = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const cur = from + (to - from) * eased;
+      el.textContent = decimals === 0 ? fmtInt(Math.round(cur)) : fmtId(cur, decimals);
+      if (t < 1) requestAnimationFrame(step);
+      else el.textContent = decimals === 0 ? fmtInt(to) : fmtId(to, decimals);
+    }
+    requestAnimationFrame(step);
+  }
+
+  let toastTimer = null;
+  function showToast(msg, kind) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.className = "toast show" + (kind ? " " + kind : "");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.className = "toast"; }, 2900);
+  }
+
+  function getSelectedCat() {
+    return CATEGORIES.find(c => c.id === state.catId) || null;
+  }
+  function getSelectedItem() {
+    const cat = getSelectedCat();
+    if (!cat) return null;
+    return cat.items.find(i => i.id === state.itemId) || null;
+  }
+
+  /* =========================================================
+     6. RENDER STEP 1 — MULTI-BIDANG & REAL-TIME AREA
+     ========================================================= */
+  function calcWallMetrics() {
+    let grossTotal = 0;
+    let openTotal = 0;
+    let netTotal = 0;
+    let validCount = 0;
+    const details = state.walls.map((w, idx) => {
+      const p = parseNum(w.length);
+      const t = parseNum(w.height);
+      const qRaw = parseNum(w.qty);
+      const q = (Number.isFinite(qRaw) && qRaw > 0) ? qRaw : 1;
+      const valid = Number.isFinite(p) && p > 0 && Number.isFinite(t) && t > 0;
+      const gross = valid ? p * t * q : 0;
+      if (valid) validCount++;
+
+      let opSum = 0;
+      const opDetails = w.openings.map(op => {
+        const ow = parseNum(op.width);
+        const oh = parseNum(op.height);
+        const oqRaw = parseNum(op.qty);
+        const oq = (Number.isFinite(oqRaw) && oqRaw > 0) ? oqRaw : 1;
+        const ok = Number.isFinite(ow) && ow > 0 && Number.isFinite(oh) && oh > 0;
+        const area = ok ? ow * oh * oq : 0;
+        opSum += area;
+        return { ...op, ow, oh, oq, ok, area };
+      });
+      // Multiplied by identical wall qty if user enters qty > 1 on wall
+      const opDeduct = valid ? Math.min(gross, opSum * q) : 0;
+      const opRawTotal = opSum * q;
+      const net = valid ? Math.max(0, gross - opSum * q) : 0;
+
+      grossTotal += gross;
+      openTotal += opDeduct;
+      netTotal += net;
+
+      return {
+        uid: w.uid,
+        idx: idx + 1,
+        name: w.name.trim() || `Bidang Dinding ${idx + 1}`,
+        hasCustomName: w.name.trim().length > 0,
+        p, t, q, valid, gross,
+        openings: opDetails,
+        opSingleSum: opSum,
+        opDeduct,
+        opOverflow: valid && opRawTotal > gross,
+        net
+      };
+    });
+    return { grossTotal, openTotal, netTotal, validCount, details };
+  }
+
+  function renderWalls() {
+    const list = document.getElementById("wallsList");
+    list.innerHTML = state.walls.map((w, idx) => {
+      const openingsHTML = w.openings.map((op, oIdx) => `
+        <div class="opening-row" data-wid="${w.uid}" data-oid="${op.uid}">
+          <div class="field-group op-name-col">
+            <label class="field-label">Nama Bukaan ${oIdx + 1}</label>
+            <input type="text" class="text-input op-input" data-field="name" value="${escapeHtml(op.name)}" placeholder="Contoh: Pintu / Jendela">
+          </div>
+          <div class="field-group">
+            <label class="field-label">Lebar</label>
+            <div class="input-wrap">
+              <input type="text" inputmode="decimal" class="text-input has-unit op-input" data-field="width" value="${escapeHtml(op.width)}" placeholder="0,00">
+              <span class="input-unit">m</span>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Tinggi</label>
+            <div class="input-wrap">
+              <input type="text" inputmode="decimal" class="text-input has-unit op-input" data-field="height" value="${escapeHtml(op.height)}" placeholder="0,00">
+              <span class="input-unit">m</span>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Jumlah</label>
+            <input type="text" inputmode="numeric" class="text-input op-input" data-field="qty" value="${escapeHtml(op.qty)}" placeholder="1">
+          </div>
+          <div class="op-del-col">
+            <button type="button" class="opening-del-btn" data-action="del-op" data-wid="${w.uid}" data-oid="${op.uid}" title="Hapus bukaan" aria-label="Hapus bukaan">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+            </button>
+          </div>
+        </div>
+      `).join("");
+
+      return `
+      <div class="wall-item anim-in" data-wid="${w.uid}">
+        <div class="wall-item-header">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span class="wall-tag"><span class="wall-tag-dot">${idx + 1}</span> Bidang #${idx + 1}</span>
+            <span class="wall-subtotal-pill" id="wallSub-${w.uid}">0,00 m²</span>
+          </div>
+          <div class="wall-actions">
+            <button type="button" class="icon-action-btn" data-action="dup-wall" data-wid="${w.uid}" title="Duplikat bidang">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Duplikat
+            </button>
+            ${state.walls.length > 1 ? `
+            <button type="button" class="icon-action-btn danger" data-action="del-wall" data-wid="${w.uid}" title="Hapus bidang">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              Hapus
+            </button>` : ""}
+          </div>
+        </div>
+
+        <div class="wall-grid">
+          <div class="field-group full-sm">
+            <label class="field-label" for="wn-${w.uid}">Nama Bidang / Ruang <span class="field-hint">(opsional)</span></label>
+            <input type="text" id="wn-${w.uid}" class="text-input wall-input" data-field="name" value="${escapeHtml(w.name)}" placeholder="Contoh: Dinding Depan / Kamar Tidur">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="wl-${w.uid}">Panjang Dinding</label>
+            <div class="input-wrap">
+              <input type="text" id="wl-${w.uid}" inputmode="decimal" class="text-input has-unit wall-input" data-field="length" value="${escapeHtml(w.length)}" placeholder="0,00">
+              <span class="input-unit">m</span>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="wh-${w.uid}">Tinggi Dinding</label>
+            <div class="input-wrap">
+              <input type="text" id="wh-${w.uid}" inputmode="decimal" class="text-input has-unit wall-input" data-field="height" value="${escapeHtml(w.height)}" placeholder="0,00">
+              <span class="input-unit">m</span>
+            </div>
+          </div>
+          <div class="field-group full-sm">
+            <label class="field-label" for="wq-${w.uid}">Jml Bidang Identik</label>
+            <input type="text" id="wq-${w.uid}" inputmode="numeric" class="text-input wall-input" data-field="qty" value="${escapeHtml(w.qty)}" placeholder="1">
+          </div>
+        </div>
+
+        <div class="openings-area">
+          <button type="button" class="opening-toggle-btn" data-action="add-op" data-wid="${w.uid}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            Tambah Bukaan Pintu / Jendela (Pengurangan)
+          </button>
+          ${w.openings.length ? `<div class="openings-list">${openingsHTML}</div>` : ""}
+        </div>
+      </div>`;
+    }).join("");
+
+    updateLiveArea(false);
+  }
+
+  let prevLiveNet = 0;
+  function updateLiveArea(pulse = true) {
+    const m = calcWallMetrics();
+    m.details.forEach(d => {
+      const sub = document.getElementById(`wallSub-${d.uid}`);
+      if (sub) {
+        sub.textContent = d.opDeduct > 0
+          ? `Bersih: ${fmtId(d.net, 2)} m² (-${fmtId(d.opDeduct, 2)})`
+          : `${fmtId(d.net, 2)} m²`;
+        sub.style.color = d.opOverflow ? "#B91C1C" : "";
+      }
+    });
+
+    animateValue(document.getElementById("liveNetArea"), m.netTotal, 2, 300);
+    document.getElementById("liveGrossArea").textContent = fmtId(m.grossTotal, 2);
+    document.getElementById("liveOpenArea").textContent = fmtId(m.openTotal, 2);
+    document.getElementById("liveWallCount").textContent = String(state.walls.length);
+
+    if (pulse && Math.abs(m.netTotal - prevLiveNet) > 0.0001) {
+      const wrap = document.getElementById("liveAreaCard");
+      wrap.classList.remove("pulse-pop");
+      void wrap.offsetWidth;
+      wrap.classList.add("pulse-pop");
+    }
+    prevLiveNet = m.netTotal;
+
+    const s1 = document.getElementById("step1Status");
+    const n1 = document.getElementById("navStep1");
+    if (m.netTotal > 0) {
+      s1.textContent = `${fmtId(m.netTotal, 2)} m² Siap`;
+      s1.className = "status-chip ready";
+      n1.classList.add("done"); n1.classList.remove("active");
+    } else {
+      s1.textContent = "Belum Terisi";
+      s1.className = "status-chip";
+      n1.classList.remove("done"); n1.classList.add("active");
+    }
+    updateStepPills();
+  }
+
+  /* =========================================================
+     7. RENDER STEP 2 — CATEGORIES & PROPORTIONAL SIZE CARDS
+     ========================================================= */
+  const CHECK_SVG = `<span class="card-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>`;
+
+  function renderCategories() {
+    const grid = document.getElementById("categoryGrid");
+    grid.innerHTML = CATEGORIES.map(cat => `
+      <button type="button" class="visual-card ${state.catId === cat.id ? "selected" : ""}" data-cat="${cat.id}">
+        ${CHECK_SVG}
+        <div class="cat-svg-box">${getCategoryIconSVG(cat.id)}</div>
+        <div class="card-title">${escapeHtml(cat.name)}</div>
+        <div class="card-sub">${escapeHtml(cat.desc)}</div>
+        <span class="card-pill">${escapeHtml(cat.countLabel)}</span>
+      </button>
+    `).join("");
+  }
+
+  function renderSizes() {
+    const panel = document.getElementById("sizesPanel");
+    const cat = getSelectedCat();
+    if (!cat) { panel.classList.remove("open"); return; }
+
+    document.getElementById("sizesTitleText").textContent = `Ukuran & Spesifikasi — ${cat.name}`;
+    const grid = document.getElementById("sizeGrid");
+    grid.innerHTML = cat.items.map(it => {
+      const subBadge = it.isiM3Label ? it.isiM3Label : (it.note ? it.note : `Tebal ${fmtId(it.L, it.L % 1 === 0 ? 0 : 1)} cm`);
+      return `
+        <button type="button" class="visual-card size-card ${state.itemId === it.id ? "selected" : ""}" data-item="${it.id}">
+          ${CHECK_SVG}
+          <div class="size-svg-box">${getItemIconSVG(cat.id, it)}</div>
+          <div class="card-title">${escapeHtml(it.label)}</div>
+          <div class="size-dim-badge">${escapeHtml(it.dimText)}</div>
+          <div class="card-sub" style="margin-top:5px;font-weight:700;color:var(--ink-2);">${escapeHtml(subBadge)}</div>
+        </button>`;
+    }).join("");
+    panel.classList.remove("open");
+    void panel.offsetWidth;
+    panel.classList.add("open");
+  }
+
+  /* =========================================================
+     8. RENDER STEP 3 — CONTEXTUAL MORTAR / ADHESIVE OPTIONS
+     ========================================================= */
+  function estimateHebelCoverage(item, jointCm) {
+    // Exact wet joint volume per m2 wall: L - (n_m2 * vol_unit)
+    const P = item.P / 100, L = item.L / 100, T = item.T / 100, t = jointCm / 100;
+    const nM2 = 1 / ((P + t) * (T + t));
+    const volUnit = P * L * T;
+    const vWet = Math.max(0.0001, (1 * 1 * L) - (nM2 * volUnit));
+    const vWithWaste = vWet * 1.15; // faktor aplikasi trowel & kehilangan kerja 15%
+    const yield40kg = 0.0255;       // ±25,5 liter spesi basah per sak 40 kg perekat instan
+    const m2PerSak = yield40kg / vWithWaste;
+    const m3PerSak = (m2PerSak * nM2 * volUnit);
+    return { m2PerSak, m3PerSak };
+  }
+
+  function renderStep3() {
+    const box = document.getElementById("step3Dynamic");
+    const s3 = document.getElementById("step3Status");
+    const cat = getSelectedCat();
+    const item = getSelectedItem();
+
+    if (!cat || !item) {
+      box.innerHTML = `<div class="empty-context-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span>Pilih kategori dan ukuran dinding pada <strong>Langkah 2</strong> terlebih dahulu untuk menampilkan opsi ketebalan adukan / perekat yang sesuai.</span>
+      </div>`;
+      s3.textContent = "Kontekstual";
+      s3.className = "status-chip";
+      return;
+    }
+
+    const mode = cat.mode;
+    const joints = JOINT_OPTIONS[mode];
+    if (!joints.some(j => j.value === state.jointCm)) {
+      state.jointCm = (mode === "mortar") ? 1.5 : (mode === "thinbed" ? 0.3 : (mode === "glass" ? 1.0 : 0.3));
+    }
+
+    let html = "";
+    if (mode === "thinbed") {
+      html += `<div class="opt-block">
+        <div class="sub-section-title">Tebal Semen Mortar / Perekat Instan (Sak 40 kg)</div>
+        <div class="opt-grid-2">
+          ${joints.map(j => {
+            const cov = estimateHebelCoverage(item, j.value);
+            return `<button type="button" class="visual-card opt-card ${state.jointCm === j.value ? "selected" : ""}" data-joint="${j.value}">
+              ${CHECK_SVG}
+              <div class="opt-svg-box">${getJointSVG(j.px, true)}</div>
+              <div class="card-title">${j.label}</div>
+              <div class="card-sub">${j.desc}</div>
+              <span class="card-pill">±${fmtId(cov.m2PerSak, 1)} m²/sak &bull; ±${fmtId(cov.m3PerSak, 2)} m³/sak</span>
+            </button>`;
+          }).join("")}
+        </div>
+        <div class="info-banner">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span>Untuk Hebel tebal <strong>${fmtId(item.L, item.L%1===0?0:1)} cm</strong>, perekat dihitung memakai <strong>Semen Mortar Instan (40 kg/sak)</strong> dengan daya sebar aktual berdasarkan volume siar + 15% faktor aplikasi trowel bergigi.</span>
+        </div>
+      </div>`;
+    } else if (mode === "panel") {
+      html += `<div class="opt-block">
+        <div class="sub-section-title">Tebal Celah Nat / Sambungan Perekat Panel</div>
+        <div class="opt-grid-2">
+          ${joints.map(j => `
+            <button type="button" class="visual-card opt-card ${state.jointCm === j.value ? "selected" : ""}" data-joint="${j.value}">
+              ${CHECK_SVG}
+              <div class="opt-svg-box">${getJointSVG(j.px, true)}</div>
+              <div class="card-title">${j.label}</div>
+              <div class="card-sub">${j.desc}</div>
+            </button>`).join("")}
+        </div>
+        <div class="info-banner">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span>Panel modul besar memiliki celah sambungan minimal. Estimasi mortar perekat sambungan (sak 40 kg) mencakup volume celah antar-panel dan cadangan aplikasi nat. Disarankan tambah sealant/mesh tape sambungan sesuai spesifikasi pabrikan.</span>
+        </div>
+      </div>`;
+    } else {
+      const isGlass = mode === "glass";
+      html += `<div class="opt-block">
+        <div class="sub-section-title">${isGlass ? "Tebal Nat / Spacer Glass Block" : "Ketebalan Adukan (Siar / Nat)"}</div>
+        <div class="${isGlass ? "opt-grid-3" : "opt-grid-4"}">
+          ${joints.map(j => `
+            <button type="button" class="visual-card opt-card ${state.jointCm === j.value ? "selected" : ""}" data-joint="${j.value}">
+              ${CHECK_SVG}
+              <div class="opt-svg-box">${getJointSVG(j.px, isGlass)}</div>
+              <div class="card-title">${j.label}</div>
+              <div class="card-sub">${j.desc}</div>
+            </button>`).join("")}
+        </div>
+      </div>
+      <div class="opt-block">
+        <div class="sub-section-title">Rasio Campuran Adukan (Semen : Pasir)</div>
+        <div class="opt-grid-4">
+          ${RATIO_OPTIONS.map(r => `
+            <button type="button" class="visual-card opt-card ${state.mixRatio === r.value ? "selected" : ""}" data-ratio="${r.value}">
+              ${CHECK_SVG}
+              <div class="opt-svg-box">${getRatioSVG(r.value)}</div>
+              <div class="card-title">${r.label}</div>
+              <div class="card-sub">${r.desc}</div>
+            </button>`).join("")}
+        </div>
+      </div>
+      <div class="opt-block">
+        <div class="sub-section-title">Kemasan Sak Semen</div>
+        <div class="opt-grid-2">
+          ${[50, 40].map(kg => `
+            <button type="button" class="visual-card opt-card ${state.bagKg === kg ? "selected" : ""}" data-bag="${kg}">
+              ${CHECK_SVG}
+              <div class="opt-svg-box" style="height:44px;">${getBagSVG(kg)}</div>
+              <div class="card-title">Sak ${kg} kg</div>
+              <div class="card-sub">${kg === 50 ? "Standar Proyek / Besar" : "Kemasan Ritel / Umum"}</div>
+            </button>`).join("")}
+        </div>
+      </div>`;
+
+      if (cat.id === "roster") {
+        html += `<div class="info-banner amber">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>Untuk <strong>Roster / Kerawang</strong>, rumus volume spesi menghitung nat keliling (bed &amp; head joint) tanpa mengisi rongga ventilasi udara. Biasanya dinding roster tidak perlu diplester/diaci.</span>
+        </div>`;
+      }
+      if (isGlass) {
+        html += `<div class="info-banner">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span>Gunakan semen putih/nat waterproof &amp; pembesian pengaku Ø6–8 mm tiap 2–3 baris untuk dinding glass block bidang luas agar stabil dan kedap air.</span>
+        </div>`;
+      }
+    }
+
+    box.innerHTML = html;
+    s3.textContent = mode === "thinbed" || mode === "panel"
+      ? `Perekat ${Math.round(state.jointCm * 10)} mm`
+      : `Siar ${fmtId(state.jointCm,1)} cm • 1:${state.mixRatio}`;
+    s3.className = "status-chip ready";
+
+    renderPlasterOptions();
+    updateStepPills();
+  }
+
+  function renderPlasterOptions() {
+    const toggle = document.getElementById("plasterToggle");
+    const opts = document.getElementById("plasterOptions");
+    toggle.classList.toggle("active", state.includePlaster);
+    toggle.setAttribute("aria-checked", String(state.includePlaster));
+    opts.classList.toggle("open", state.includePlaster);
+
+    const cat = getSelectedCat();
+    const showSeparateBag = !cat || cat.mode === "thinbed" || cat.mode === "panel";
+
+    document.getElementById("plasterSideGrid").innerHTML = [
+      { v: 1, title: "1 Sisi Dinding", desc: "Dinding batas / satu muka" },
+      { v: 2, title: "2 Sisi Dinding", desc: "Interior / kedua muka" }
+    ].map(s => `
+      <button type="button" class="visual-card opt-card ${state.plasterSides === s.v ? "selected-orange" : ""}" data-pside="${s.v}">
+        ${CHECK_SVG}
+        <div class="opt-svg-box">${getPlasterSideSVG(s.v)}</div>
+        <div class="card-title">${s.title}</div>
+        <div class="card-sub">${s.desc}</div>
+      </button>`).join("");
+
+    document.getElementById("plasterRatioGrid").innerHTML = PLASTER_RATIOS.map(r => `
+      <button type="button" class="visual-card opt-card ${state.plasterRatio === r.value ? "selected-orange" : ""}" data-pratio="${r.value}">
+        ${CHECK_SVG}
+        <div class="opt-svg-box">${getRatioSVG(r.value)}</div>
+        <div class="card-title">${r.label}</div>
+        <div class="card-sub">${r.desc}</div>
+      </button>`).join("");
+
+    const bagWrap = document.getElementById("plasterBagWrap");
+    bagWrap.style.display = showSeparateBag ? "block" : "none";
+    if (showSeparateBag) {
+      document.getElementById("plasterBagGrid").innerHTML = [50, 40].map(kg => `
+        <button type="button" class="visual-card opt-card ${state.bagKg === kg ? "selected-orange" : ""}" data-bag="${kg}">
+          ${CHECK_SVG}
+          <div class="opt-svg-box" style="height:44px;">${getBagSVG(kg)}</div>
+          <div class="card-title">Sak ${kg} kg</div>
+          <div class="card-sub">${kg === 50 ? "Standar Proyek" : "Kemasan Ritel"}</div>
+        </button>`).join("");
+    }
+
+    const note = document.getElementById("plasterContextNote");
+    if (cat && (cat.id === "roster" || cat.id === "glass")) {
+      note.style.display = "flex";
+      note.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span>Catatan: Material <strong>${escapeHtml(cat.short)}</strong> umumnya dibiarkan ekspos tanpa plesteran/acian. Perhitungan ini tetap dihitung penuh jika Anda memerlukannya untuk permukaan pelengkap/dinding masif.</span>`;
+    } else if (cat && cat.id === "hebel") {
+      note.style.display = "flex";
+      note.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <span>Untuk dinding Hebel (AAC), angka dihitung memakai plester konvensional 15 mm (semen &amp; pasir) + acian 2 mm. Di lapangan, disarankan pelapis primer/bonding agent atau mortar plester instan khusus AAC.</span>`;
+    } else {
+      note.style.display = "none";
+    }
+  }
+
+  function updateStepPills() {
+    const m = calcWallMetrics();
+    const s2 = document.getElementById("step2Status");
+    const n2 = document.getElementById("navStep2");
+    const n3 = document.getElementById("navStep3");
+    const n4 = document.getElementById("navStep4");
+    const item = getSelectedItem();
+
+    if (item) {
+      s2.textContent = item.dimText;
+      s2.className = "status-chip ready";
+      n2.classList.add("done"); n2.classList.remove("active");
+      n3.classList.add("done");
+    } else {
+      s2.textContent = state.catId ? "Pilih Ukuran" : "Pilih Material";
+      s2.className = state.catId ? "status-chip info" : "status-chip";
+      n2.classList.remove("done");
+      n3.classList.remove("done");
+      if (m.netTotal > 0) n2.classList.add("active"); else n2.classList.remove("active");
+    }
+
+    if (state.lastResult) n4.classList.add("done");
+    else n4.classList.remove("done");
+  }
+
+  /* =========================================================
+     9. EXACT CIVIL ENGINEERING CALCULATION ENGINE
+        (Zero mid-step rounding; Math.ceil ONLY on final purchase units)
+     ========================================================= */
+  function runCalculation() {
+    const wallM = calcWallMetrics();
+    const cat = getSelectedCat();
+    const item = getSelectedItem();
+
+    if (wallM.netTotal <= 0) {
+      SFX.warn();
+      const card = document.getElementById("step1Card");
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+      card.classList.remove("shake-err"); void card.offsetWidth; card.classList.add("shake-err");
+      setTimeout(() => card.classList.remove("shake-err"), 500);
+      showToast("Isi Panjang dan Tinggi dinding yang valid pada Langkah 1 terlebih dahulu.", "warn");
+      return;
+    }
+    if (!cat || !item) {
+      SFX.warn();
+      const card = document.getElementById("step2Card");
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+      card.classList.remove("shake-err"); void card.offsetWidth; card.classList.add("shake-err");
+      setTimeout(() => card.classList.remove("shake-err"), 500);
+      showToast("Pilih Kategori dan Ukuran Material dinding pada Langkah 2.", "warn");
+      return;
+    }
+
+    const WASTE = 1.05;             // +5% cadangan potongan/pecah
+    const SHRINKAGE = 1.2;          // Faktor susut adukan basah ke kering lepas
+    const CEMENT_DENSITY = 1250;    // Berat isi gembur Semen Portland (kg/m3) standar QS/SNI
+    const ACIAN_KG_PER_M2 = 3.25;   // Koefisien SNI AHSP acian ±2 mm (kg/m2/sisi)
+
+    // Convert cm -> meter (exact IEEE-754)
+    const P_m = item.P / 100;
+    const L_m = item.L / 100;       // ketebalan dinding
+    const T_m = item.T / 100;
+    const t_siar_m = state.jointCm / 100;
+
+    // 1. Units per m2
+    const areaPerModule = (P_m + t_siar_m) * (T_m + t_siar_m);
+    const nPerM2 = 1 / areaPerModule;
+    const volUnit = P_m * L_m * T_m;
+    const isiPerM3 = 1 / volUnit;
+
+    // 2. Total Units (Pure vs +5% Waste)
+    const A = wallM.netTotal;
+    const unitMurni = A * nPerM2;
+    const unitWasteRaw = unitMurni * WASTE;
+    const unitBeli = Math.ceil(unitWasteRaw);
+
+    // 3. Masonry Volume (m3)
+    const volWallGrossM3 = A * L_m;
+    const volUnitsPerM2 = nPerM2 * volUnit;
+    const volUnitsMurniM3 = unitMurni * volUnit;          // == unitMurni / isiPerM3
+    const volUnitsBeliM3 = unitBeli * volUnit;
+
+    // 4. Joint Mortar Volume per m2: (1 * 1 * L) - (n * vol_unit)
+    const vSpesiWetPerM2 = Math.max(0, (1 * 1 * L_m) - volUnitsPerM2);
+    const vSpesiWetTotal = A * vSpesiWetPerM2;
+
+    const res = {
+      timestamp: new Date(),
+      wallM, cat, item,
+      P_m, L_m, T_m, t_siar_m,
+      jointCm: state.jointCm,
+      mixRatio: state.mixRatio,
+      bagKg: state.bagKg,
+      nPerM2, volUnit, isiPerM3,
+      unitMurni, unitWasteRaw, unitBeli,
+      volWallGrossM3, volUnitsMurniM3, volUnitsBeliM3,
+      vSpesiWetPerM2, vSpesiWetTotal,
+      // mortar outputs
+      isThinbed: cat.mode === "thinbed",
+      isPanel: cat.mode === "panel",
+      mortar: null,
+      plaster: null,
+      totals: {
+        cementKgMurni: 0,
+        cementKgWaste: 0,
+        cementBagsBeli: 0,
+        sandM3Murni: 0,
+        sandM3Waste: 0
+      }
+    };
+
+    if (cat.mode === "thinbed" || cat.mode === "panel") {
+      // Perekat Instan Mortar (40 kg/sak, yield ±25,5 L basah/sak, faktor aplikasi 1,15)
+      const yieldSakM3 = 0.0255;
+      const appFactor = 1.15;
+      const vMortarAppPerM2 = vSpesiWetPerM2 * appFactor;
+      const m2PerSak = yieldSakM3 / Math.max(1e-7, vMortarAppPerM2);
+      const m3PerSak = m2PerSak * nPerM2 * volUnit;
+      const sakMurni = A / m2PerSak;
+      const sakWasteRaw = sakMurni * WASTE;
+      const sakBeli = Math.ceil(sakWasteRaw);
+      const kgMurni = sakMurni * 40;
+      res.mortar = {
+        type: "instant",
+        bagSizeKg: 40,
+        appFactor,
+        yieldSakM3,
+        m2PerSak,
+        m3PerSak,
+        sakMurni,
+        sakWasteRaw,
+        sakBeli,
+        kgMurni
+      };
+    } else {
+      // Konvensional (Semen + Pasir) — Faktor susut 1,2
+      const r = state.mixRatio;
+      const vKeringPerM2 = vSpesiWetPerM2 * SHRINKAGE;
+      const vKeringTotal = vKeringPerM2 * A;
+      const vSemenLooseTotal = vKeringTotal * (1 / (1 + r));
+      const vPasirMurni = vKeringTotal * (r / (1 + r));
+      const kgSemenMurni = vSemenLooseTotal * CEMENT_DENSITY;
+
+      const kgSemenWaste = kgSemenMurni * WASTE;
+      const sakMurni = kgSemenMurni / state.bagKg;
+      const sakWasteRaw = kgSemenWaste / state.bagKg;
+      const sakBeli = Math.ceil(sakWasteRaw);
+      const vPasirWaste = vPasirMurni * WASTE;
+
+      res.mortar = {
+        type: "conventional",
+        ratio: r,
+        bagSizeKg: state.bagKg,
+        vKeringPerM2,
+        vKeringTotal,
+        vSemenLooseTotal,
+        kgSemenMurni,
+        kgSemenWaste,
+        sakMurni,
+        sakWasteRaw,
+        sakBeli,
+        vPasirMurni,
+        vPasirWaste
+      };
+
+      res.totals.cementKgMurni += kgSemenMurni;
+      res.totals.cementKgWaste += kgSemenWaste;
+      res.totals.sandM3Murni += vPasirMurni;
+      res.totals.sandM3Waste += vPasirWaste;
+    }
+
+    // 5. Optional Plaster (15 mm) & Acian (2 mm)
+    if (state.includePlaster) {
+      const sides = state.plasterSides;
+      const pArea = A * sides;
+      const rp = state.plasterRatio;
+      const tPlester = 0.015; // 15 mm
+      const vWetPlester = pArea * tPlester;
+      const vKeringPlester = vWetPlester * SHRINKAGE;
+      const vSemLoosePlester = vKeringPlester * (1 / (1 + rp));
+      const pasirPlesterMurni = vKeringPlester * (rp / (1 + rp));
+      const kgSemPlesterMurni = vSemLoosePlester * CEMENT_DENSITY;
+
+      const kgSemPlesterWaste = kgSemPlesterMurni * WASTE;
+      const sakPlesterMurni = kgSemPlesterMurni / state.bagKg;
+      const sakPlesterBeli = Math.ceil(kgSemPlesterWaste / state.bagKg);
+      const pasirPlesterWaste = pasirPlesterMurni * WASTE;
+
+      // Acian 2 mm -> SNI AHSP 3,25 kg/m2/sisi
+      const kgAcianMurni = pArea * ACIAN_KG_PER_M2;
+      const kgAcianWaste = kgAcianMurni * WASTE;
+      const sakAcianMurni = kgAcianMurni / state.bagKg;
+      const sakAcianBeli = Math.ceil(kgAcianWaste / state.bagKg);
+
+      res.plaster = {
+        sides, pArea, ratio: rp, tPlester,
+        vWetPlester, vKeringPlester,
+        kgSemPlesterMurni, kgSemPlesterWaste, sakPlesterMurni, sakPlesterBeli,
+        pasirPlesterMurni, pasirPlesterWaste,
+        kgAcianMurni, kgAcianWaste, sakAcianMurni, sakAcianBeli,
+        bagSizeKg: state.bagKg
+      };
+
+      res.totals.cementKgMurni += kgSemPlesterMurni + kgAcianMurni;
+      res.totals.cementKgWaste += kgSemPlesterWaste + kgAcianWaste;
+      res.totals.sandM3Murni += pasirPlesterMurni;
+      res.totals.sandM3Waste += pasirPlesterWaste;
+    }
+
+    res.totals.cementBagsBeli = Math.ceil(res.totals.cementKgWaste / state.bagKg);
+
+    state.lastResult = res;
+    SFX.chime();
+    renderResults(res);
+    renderPrintReport(res);
+    updateStepPills();
+
+    const sec = document.getElementById("resultsSection");
+    sec.classList.remove("show");
+    void sec.offsetWidth;
+    sec.classList.add("show");
+    setTimeout(() => { sec.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+  }
+
+  /* =========================================================
+     10. RENDER RESULTS UI & PROPORTION BAR
+     ========================================================= */
+  function renderResults(r) {
+    const unitCap = r.cat.unitName;
+    const unitS = r.cat.unitLabel;
+    const jointLabel = (r.cat.mode === "thinbed" || r.cat.mode === "panel")
+      ? `${fmtId(r.jointCm * 10, 0)} mm`
+      : `${fmtId(r.jointCm, 1)} cm`;
+
+    // Proportion bar volumes
+    const vUnit = r.volUnitsMurniM3;
+    const vJoint = r.vSpesiWetTotal;
+    const vPlast = r.plaster ? (r.plaster.vWetPlester + r.plaster.pArea * 0.002) : 0;
+    const vSum = Math.max(0.0001, vUnit + vJoint + vPlast);
+    const pctUnit = (vUnit / vSum) * 100;
+    const pctJoint = (vJoint / vSum) * 100;
+    const pctPlast = (vPlast / vSum) * 100;
+
+    // Build KPI cards
+    let cardsHTML = `
+      <div class="kpi-card hero-span">
+        <div class="kpi-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        </div>
+        <div class="kpi-body">
+          <div class="kpi-label">Rekomendasi Beli ${escapeHtml(r.cat.short)} (+5% Waste)</div>
+          <div class="kpi-main"><span class="counter" data-to="${r.unitBeli}" data-dec="0">0</span><span class="unit">${unitCap} (${unitS})</span></div>
+          <div class="kpi-compare">
+            <span class="compare-pill exact">Murni Matematis: ${fmtId(r.unitMurni, 2)} ${unitS}</span>
+            <span class="compare-pill buy">+5% Waste: ${fmtId(r.unitWasteRaw, 2)} → ${fmtInt(r.unitBeli)} ${unitS}</span>
+            <span class="compare-pill">Kebutuhan: ${fmtId(r.nPerM2, 2)} ${unitS}/m²</span>
+          </div>
+          ${r.cat.id === "hebel"
+            ? `<div class="kpi-note">Setara volume Hebel murni <strong>${fmtId(r.volUnitsMurniM3, 3)} m³</strong> (pembelian +5%: <strong>${fmtId(r.volUnitsBeliM3, 3)} m³</strong>) berdasarkan isi <strong>${fmtId(r.isiPerM3, 2)} bh/m³</strong>.</div>`
+            : `<div class="kpi-note">Volume fisik unit terpasang murni: <strong>${fmtId(r.volUnitsMurniM3, 3)} m³</strong> dari total volume bidang dinding ${fmtId(r.volWallGrossM3, 3)} m³.</div>`}
+        </div>
+      </div>`;
+
+    if (r.cat.id === "hebel") {
+      cardsHTML += `
+      <div class="kpi-card slate">
+        <div class="kpi-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+        </div>
+        <div class="kpi-body">
+          <div class="kpi-label">Kubikasi Hebel (m³)</div>
+          <div class="kpi-main"><span class="counter" data-to="${r.volUnitsBeliM3}" data-dec="2">0</span><span class="unit">m³</span></div>
+          <div class="kpi-compare">
+            <span class="compare-pill exact">Murni: ${fmtId(r.volUnitsMurniM3, 3)} m³</span>
+            <span class="compare-pill buy">Dgn +5%: ${fmtId(r.volUnitsBeliM3, 3)} m³</span>
+          </div>
+          <div class="kpi-note">Total buah ÷ ${fmtId(r.isiPerM3, 2)} bh/m³ (${escapeHtml(r.item.dimText)}).</div>
+        </div>
+      </div>`;
+    }
+
+    if (r.mortar.type === "instant") {
+      cardsHTML += `
+      <div class="kpi-card orange">
+        <div class="kpi-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12l2 18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2L6 2Z"/><rect x="7" y="9" width="10" height="7" rx="1"/></svg>
+        </div>
+        <div class="kpi-body">
+          <div class="kpi-label">Semen Mortar Perekat (40 kg/sak)</div>
+          <div class="kpi-main"><span class="counter" data-to="${r.mortar.sakBeli}" data-dec="0">0</span><span class="unit">sak</span></div>
+          <div class="kpi-compare">
+            <span class="compare-pill exact">Murni: ${fmtId(r.mortar.sakMurni, 2)} sak</span>
+            <span class="compare-pill buy">+5% Waste: ${fmtId(r.mortar.sakWasteRaw, 2)} → ${fmtInt(r.mortar.sakBeli)} sak</span>
+          </div>
+          <div class="kpi-note">Daya sebar aktual: <strong>±${fmtId(r.mortar.m2PerSak, 1)} m²/sak</strong> (${r.cat.id==="hebel" ? `±${fmtId(r.mortar.m3PerSak, 2)} m³/sak` : `siar ${jointLabel}`}).</div>
+        </div>
+      </div>`;
+    } else {
+      cardsHTML += `
+      <div class="kpi-card orange">
+        <div class="kpi-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12l2 18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2L6 2Z"/><rect x="7" y="9" width="10" height="7" rx="1"/></svg>
+        </div>
+        <div class="kpi-body">
+          <div class="kpi-label">Semen Pasangan (1:${r.mortar.ratio} • Sak ${r.mortar.bagSizeKg} kg)</div>
+          <div class="kpi-main"><span class="counter" data-to="${r.mortar.sakBeli}" data-dec="0">0</span><span class="unit">sak</span></div>
+          <div class="kpi-compare">
+            <span class="compare-pill exact">Murni: ${fmtId(r.mortar.kgSemenMurni, 1)} kg (${fmtId(r.mortar.sakMurni, 2)} sak)</span>
+            <span class="compare-pill buy">+5%: ${fmtInt(r.mortar.sakBeli)} sak</span>
+          </div>
+          <div class="kpi-note">Volume adukan basah ${fmtId(r.vSpesiWetTotal, 3)} m³ × susut 1,2 = ${fmtId(r.mortar.vKeringTotal, 3)} m³ kering lepas.</div>
+        </div>
+      </div>
+      <div class="kpi-card slate">
+        <div class="kpi-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="M5 20 12 6l7 14"/><circle cx="10" cy="16" r="0.8"/><circle cx="14" cy="15" r="0.8"/></svg>
+        </div>
+        <div class="kpi-body">
+          <div class="kpi-label">Pasir Pasang (1:${r.mortar.ratio})</div>
+          <div class="kpi-main"><span class="counter" data-to="${r.mortar.vPasirWaste}" data-dec="3">0</span><span class="unit">m³</span></div>
+          <div class="kpi-compare">
+            <span class="compare-pill exact">Murni: ${fmtId(r.mortar.vPasirMurni, 3)} m³</span>
+            <span class="compare-pill buy">+5% Waste: ${fmtId(r.mortar.vPasirWaste, 3)} m³</span>
+          </div>
+          <div class="kpi-note">Gunakan pasir pasang bersih bebas lumpur &amp; telah diayak.</div>
+        </div>
+      </div>`;
+    }
+
+    if (r.plaster) {
+      cardsHTML += `
+      <div class="kpi-card green">
+        <div class="kpi-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M3 16h18"/></svg>
+        </div>
+        <div class="kpi-body">
+          <div class="kpi-label">Plesteran 15 mm (${r.plaster.sides} Sisi • 1:${r.plaster.ratio})</div>
+          <div class="kpi-main"><span class="counter" data-to="${r.plaster.sakPlesterBeli}" data-dec="0">0</span><span class="unit">sak (${r.plaster.bagSizeKg} kg)</span></div>
+          <div class="kpi-compare">
+            <span class="compare-pill exact">Semen Murni: ${fmtId(r.plaster.kgSemPlesterMurni, 1)} kg</span>
+            <span class="compare-pill buy">Pasir (+5%): ${fmtId(r.plaster.pasirPlesterWaste, 3)} m³</span>
+          </div>
+          <div class="kpi-note">Luas plesteran: ${fmtId(r.plaster.pArea, 2)} m² (Pasir murni ${fmtId(r.plaster.pasirPlesterMurni, 3)} m³).</div>
+        </div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69 5.66 9.03a7 7 0 1 0 9.9 0Z"/></svg>
+        </div>
+        <div class="kpi-body">
+          <div class="kpi-label">Acian 2 mm (${r.plaster.sides} Sisi • PC)</div>
+          <div class="kpi-main"><span class="counter" data-to="${r.plaster.sakAcianBeli}" data-dec="0">0</span><span class="unit">sak (${r.plaster.bagSizeKg} kg)</span></div>
+          <div class="kpi-compare">
+            <span class="compare-pill exact">Murni: ${fmtId(r.plaster.kgAcianMurni, 1)} kg (${fmtId(r.plaster.sakAcianMurni, 2)} sak)</span>
+            <span class="compare-pill buy">+5%: ${fmtId(r.plaster.kgAcianWaste, 1)} kg</span>
+          </div>
+          <div class="kpi-note">Koefisien standar SNI AHSP: 3,25 kg semen/m²/sisi.</div>
+        </div>
+      </div>`;
+
+      // Combined total Portland cement & sand for one-trip procurement
+      const comboTitle = (r.mortar.type === "conventional")
+        ? "Total Gabungan Belanja (Pasangan + Plester + Acian)"
+        : "Total Gabungan Semen PC & Pasir (Plester + Acian)";
+      cardsHTML += `
+      <div class="kpi-card hero-span" style="background:linear-gradient(135deg,#FFF7ED 0%,#FFFFFF 100%);border-color:var(--orange-border);">
+        <div class="kpi-icon" style="background:#FFEDD5;color:#C2410C;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        </div>
+        <div class="kpi-body">
+          <div class="kpi-label" style="color:#C2410C;">${comboTitle}</div>
+          <div class="kpi-compare" style="margin-top:8px;">
+            <span class="compare-pill buy" style="font-size:0.9rem;padding:6px 12px;">Total Semen PC (${r.bagKg} kg): <strong>${fmtInt(r.totals.cementBagsBeli)} sak</strong> (${fmtId(r.totals.cementKgWaste, 1)} kg dgn +5%)</span>
+            <span class="compare-pill buy" style="font-size:0.9rem;padding:6px 12px;">Total Pasir (+5%): <strong>${fmtId(r.totals.sandM3Waste, 3)} m³</strong></span>
+            ${r.mortar.type === "instant" ? `<span class="compare-pill exact" style="font-size:0.9rem;padding:6px 12px;">+ Mortar Perekat 40 kg: <strong>${fmtInt(r.mortar.sakBeli)} sak</strong></span>` : ""}
+          </div>
+          <div class="kpi-note">Total gabungan dihitung dari angka murni sebelum pembulatan per pos agar tidak terjadi pembulatan ganda (over-budget).</div>
+        </div>
+      </div>`;
+    }
+
+    // Transparency Formula Table rows
+    const formulaRows = [
+      [
+        "Jumlah Unit per m²",
+        `<span class="mono">1 / ((${fmtId(r.P_m,3)} + ${fmtId(r.t_siar_m,3)}) × (${fmtId(r.T_m,3)} + ${fmtId(r.t_siar_m,3)}))</span>`,
+        `${fmtId(r.nPerM2, 3)} ${unitS}/m²`
+      ],
+      [
+        "Volume 1 Unit Material",
+        `<span class="mono">${fmtId(r.P_m,3)} × ${fmtId(r.L_m,3)} × ${fmtId(r.T_m,3)} m</span>`,
+        `${fmtId(r.volUnit, 6)} m³ (${fmtId(r.isiPerM3, 2)} ${unitS}/m³)`
+      ],
+      [
+        `Total Kebutuhan ${r.cat.short}`,
+        `<span class="mono">${fmtId(r.wallM.netTotal,2)} m² × ${fmtId(r.nPerM2,3)} ${unitS}/m² (× 1,05 waste)</span>`,
+        `Murni ${fmtId(r.unitMurni, 2)} | Beli ${fmtInt(r.unitBeli)} ${unitS}`
+      ],
+      [
+        "Volume Spesi / Perekat Basah per m²",
+        `<span class="mono">(1 × 1 × ${fmtId(r.L_m,3)}) − (${fmtId(r.nPerM2,3)} × ${fmtId(r.volUnit,6)})</span>`,
+        `${fmtId(r.vSpesiWetPerM2, 5)} m³/m²`
+      ]
+    ];
+
+    if (r.mortar.type === "instant") {
+      formulaRows.push([
+        "Kebutuhan Mortar Perekat (40 kg/sak)",
+        `<span class="mono">(${fmtId(r.vSpesiWetTotal,4)} × 1,15) ÷ 0,0255 m³/sak</span>`,
+        `Murni ${fmtId(r.mortar.sakMurni, 2)} sak | Beli ${fmtInt(r.mortar.sakBeli)} sak`
+      ]);
+    } else {
+      formulaRows.push([
+        "Volume Adukan Kering Lepas (× 1,2)",
+        `<span class="mono">${fmtId(r.vSpesiWetTotal,4)} m³ × 1,2</span>`,
+        `${fmtId(r.mortar.vKeringTotal, 4)} m³`
+      ]);
+      formulaRows.push([
+        `Semen Pasangan (1:${r.mortar.ratio} • ρ=1.250 kg/m³)`,
+        `<span class="mono">(${fmtId(r.mortar.vKeringTotal,4)} ÷ ${1+r.mortar.ratio}) × 1.250 kg/m³</span>`,
+        `${fmtId(r.mortar.kgSemenMurni, 1)} kg (Beli ${fmtInt(r.mortar.sakBeli)} sak)`
+      ]);
+      formulaRows.push([
+        `Pasir Pasang (1:${r.mortar.ratio})`,
+        `<span class="mono">${fmtId(r.mortar.vKeringTotal,4)} × (${r.mortar.ratio}/${1+r.mortar.ratio})</span>`,
+        `Murni ${fmtId(r.mortar.vPasirMurni, 3)} | +5% ${fmtId(r.mortar.vPasirWaste, 3)} m³`
+      ]);
+    }
+
+    if (r.plaster) {
+      formulaRows.push([
+        `Plesteran 15 mm (${r.plaster.sides} sisi • 1:${r.plaster.ratio})`,
+        `<span class="mono">${fmtId(r.plaster.pArea,2)} × 0,015 × 1,2 = ${fmtId(r.plaster.vKeringPlester,4)} m³ kering</span>`,
+        `Semen ${fmtId(r.plaster.kgSemPlesterMurni,1)} kg | Pasir ${fmtId(r.plaster.pasirPlesterMurni,3)} m³`
+      ]);
+      formulaRows.push([
+        `Acian 2 mm (${r.plaster.sides} sisi)`,
+        `<span class="mono">${fmtId(r.plaster.pArea,2)} m² × 3,25 kg/m²</span>`,
+        `Murni ${fmtId(r.plaster.kgAcianMurni,1)} kg | Beli ${fmtInt(r.plaster.sakAcianBeli)} sak`
+      ]);
+    }
+
+    document.getElementById("resultsSection").innerHTML = `
+      <div class="result-header-banner">
+        <div>
+          <h2 class="rh-title">Hasil Kalkulasi Kebutuhan Material</h2>
+          <p class="rh-meta">${escapeHtml(r.cat.name)} &mdash; <strong>${escapeHtml(r.item.label)}</strong> (${escapeHtml(r.item.dimText)})</p>
+        </div>
+        <div class="rh-chips">
+          <span class="rh-chip">Luas Bersih: ${fmtId(r.wallM.netTotal, 2)} m²</span>
+          <span class="rh-chip">Tebal Siar: ${jointLabel}</span>
+          ${r.mortar.type === "conventional" ? `<span class="rh-chip">Campuran 1:${r.mortar.ratio}</span>` : `<span class="rh-chip">Mortar Instan 40 kg</span>`}
+          ${r.plaster ? `<span class="rh-chip">Plester &amp; Acian ${r.plaster.sides} Sisi</span>` : ""}
+        </div>
+      </div>
+
+      <div class="kpi-grid">${cardsHTML}</div>
+
+      <div class="panel-box">
+        <h3 class="panel-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Visualisasi Proporsi Volume Material Terpasang
+        </h3>
+        <div class="stacked-bar">
+          <div class="bar-seg" style="width:0%;background:#2563EB;" data-w="${pctUnit.toFixed(2)}%"></div>
+          <div class="bar-seg" style="width:0%;background:#0F172A;" data-w="${pctJoint.toFixed(2)}%"></div>
+          ${vPlast > 0 ? `<div class="bar-seg" style="width:0%;background:#F97316;" data-w="${pctPlast.toFixed(2)}%"></div>` : ""}
+        </div>
+        <div class="legend-grid">
+          <div class="legend-item"><span class="legend-dot" style="background:#2563EB;"></span>Unit ${escapeHtml(r.cat.short)}: ${fmtId(vUnit, 3)} m³ (${fmtId(pctUnit, 1)}%)</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#0F172A;"></span>Spesi / Perekat Siar: ${fmtId(vJoint, 3)} m³ (${fmtId(pctJoint, 1)}%)</div>
+          ${vPlast > 0 ? `<div class="legend-item"><span class="legend-dot" style="background:#F97316;"></span>Plester + Acian: ${fmtId(vPlast, 3)} m³ (${fmtId(pctPlast, 1)}%)</div>` : ""}
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <h3 class="panel-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          Transparansi Rumus Perhitungan Teknik Sipil
+        </h3>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead><tr><th>Komponen Hitung</th><th>Rumus &amp; Substitusi (Satuan Meter)</th><th class="num-col">Hasil</th></tr></thead>
+            <tbody>
+              ${formulaRows.map(fr => `<tr><td><strong>${escapeHtml(fr[0])}</strong></td><td>${fr[1]}</td><td class="num-col"><strong>${fr[2]}</strong></td></tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" class="btn-action btn-print" id="printBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Cetak / Simpan PDF
+          </button>
+          <button type="button" class="btn-action btn-copy" id="copyBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Salin Ringkasan Teks
+          </button>
+          <button type="button" class="btn-action btn-reset" id="resetBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+            Reset / Hitung Ulang
+          </button>
+        </div>
+      </div>
+    `;
+
+    // Animate counters & stacked bars
+    document.querySelectorAll("#resultsSection .counter").forEach(el => {
+      animateValue(el, Number(el.dataset.to), Number(el.dataset.dec), 620);
+    });
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        document.querySelectorAll("#resultsSection .bar-seg").forEach(seg => {
+          seg.style.width = seg.dataset.w;
+        });
+      }, 60);
+    });
+
+    document.getElementById("printBtn").addEventListener("click", () => {
+      SFX.click();
+      renderPrintReport(state.lastResult);
+      window.print();
+    });
+    document.getElementById("copyBtn").addEventListener("click", () => {
+      SFX.click();
+      copySummaryText(state.lastResult);
+    });
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      SFX.click();
+      openResetModal();
+    });
+  }
+
+  /* =========================================================
+     11. RENDER DEDICATED A4 PRINT / PDF REPORT
+     ========================================================= */
+  function renderPrintReport(r) {
+    const pName = document.getElementById("projName").value.trim() || "—";
+    const pLoc  = document.getElementById("projLoc").value.trim()  || "—";
+    const pOwn  = document.getElementById("projOwner").value.trim() || "—";
+    const dateStr = new Intl.DateTimeFormat("id-ID", {
+      weekday: "long", day: "numeric", month: "long", year: "numeric"
+    }).format(new Date());
+    const timeStr = new Intl.DateTimeFormat("id-ID", {
+      hour: "2-digit", minute: "2-digit"
+    }).format(new Date());
+
+    const unitS = r.cat.unitLabel;
+    const jointLabel = (r.cat.mode === "thinbed" || r.cat.mode === "panel")
+      ? `${fmtId(r.jointCm * 10, 0)} mm`
+      : `${fmtId(r.jointCm, 1)} cm`;
+
+    const wallRows = r.wallM.details.filter(d => d.valid).map((d, i) => {
+      const opsDesc = d.openings.filter(o => o.ok).map(o =>
+        `${escapeHtml(o.name.trim() || "Bukaan")} (${fmtId(o.ow,2)}×${fmtId(o.oh,2)}×${fmtId(o.oq,0)} = -${fmtId(o.area,2)} m²)`
+      ).join("; ");
+      return `<tr>
+        <td class="pr-c">${i + 1}</td>
+        <td><strong>${escapeHtml(d.name)}</strong>${opsDesc ? `<br><span style="font-size:7pt;color:#64748B;">Bukaan: ${opsDesc}${d.q > 1 ? ` (×${fmtId(d.q,0)} bidang)` : ""}</span>` : ""}</td>
+        <td class="pr-r">${fmtId(d.p, 2)} m</td>
+        <td class="pr-r">${fmtId(d.t, 2)} m</td>
+        <td class="pr-c">${fmtId(d.q, 0)}</td>
+        <td class="pr-r">${fmtId(d.gross, 2)} m²</td>
+        <td class="pr-r" style="color:#B45309;">${d.opDeduct > 0 ? "-" + fmtId(d.opDeduct, 2) + " m²" : "—"}</td>
+        <td class="pr-r"><strong>${fmtId(d.net, 2)} m²</strong></td>
+      </tr>`;
+    }).join("");
+
+    let recapRows = `
+      <tr>
+        <td class="pr-c">1</td>
+        <td><strong>${escapeHtml(r.cat.short)} — ${escapeHtml(r.item.label)}</strong><br><span style="font-size:7pt;color:#64748B;">Dimensi ${escapeHtml(r.item.dimText)} • ${fmtId(r.nPerM2,2)} ${unitS}/m²</span></td>
+        <td class="pr-r">${fmtId(r.unitMurni, 2)} ${unitS}</td>
+        <td class="pr-r">${fmtId(r.unitWasteRaw - r.unitMurni, 2)} ${unitS}</td>
+        <td class="pr-r"><strong>${fmtInt(r.unitBeli)} ${r.cat.unitName}</strong></td>
+      </tr>`;
+
+    let rn = 2;
+    if (r.cat.id === "hebel") {
+      recapRows += `<tr>
+        <td class="pr-c">${rn++}</td>
+        <td><strong>Kubikasi Hebel (m³)</strong><br><span style="font-size:7pt;color:#64748B;">Isi ±${fmtId(r.isiPerM3, 2)} bh/m³</span></td>
+        <td class="pr-r">${fmtId(r.volUnitsMurniM3, 3)} m³</td>
+        <td class="pr-r">${fmtId(r.volUnitsBeliM3 - r.volUnitsMurniM3, 3)} m³</td>
+        <td class="pr-r"><strong>${fmtId(r.volUnitsBeliM3, 3)} m³</strong></td>
+      </tr>`;
+    }
+
+    if (r.mortar.type === "instant") {
+      recapRows += `<tr>
+        <td class="pr-c">${rn++}</td>
+        <td><strong>Semen Mortar Perekat Instan (40 kg/sak)</strong><br><span style="font-size:7pt;color:#64748B;">Tebal perekat ${jointLabel} • Daya sebar ±${fmtId(r.mortar.m2PerSak, 1)} m²/sak</span></td>
+        <td class="pr-r">${fmtId(r.mortar.sakMurni, 2)} sak</td>
+        <td class="pr-r">${fmtId(r.mortar.sakWasteRaw - r.mortar.sakMurni, 2)} sak</td>
+        <td class="pr-r"><strong>${fmtInt(r.mortar.sakBeli)} sak (40 kg)</strong></td>
+      </tr>`;
+    } else {
+      recapRows += `<tr>
+        <td class="pr-c">${rn++}</td>
+        <td><strong>Semen Pasangan (1:${r.mortar.ratio})</strong><br><span style="font-size:7pt;color:#64748B;">Kemasan ${r.mortar.bagSizeKg} kg/sak (${fmtId(r.mortar.kgSemenMurni, 1)} kg murni)</span></td>
+        <td class="pr-r">${fmtId(r.mortar.sakMurni, 2)} sak</td>
+        <td class="pr-r">${fmtId(r.mortar.sakWasteRaw - r.mortar.sakMurni, 2)} sak</td>
+        <td class="pr-r"><strong>${fmtInt(r.mortar.sakBeli)} sak (${r.mortar.bagSizeKg} kg)</strong></td>
+      </tr>
+      <tr>
+        <td class="pr-c">${rn++}</td>
+        <td><strong>Pasir Pasang (1:${r.mortar.ratio})</strong><br><span style="font-size:7pt;color:#64748B;">Pasir bersih ayak bebas lumpur</span></td>
+        <td class="pr-r">${fmtId(r.mortar.vPasirMurni, 3)} m³</td>
+        <td class="pr-r">${fmtId(r.mortar.vPasirWaste - r.mortar.vPasirMurni, 3)} m³</td>
+        <td class="pr-r"><strong>${fmtId(r.mortar.vPasirWaste, 3)} m³</strong></td>
+      </tr>`;
+    }
+
+    if (r.plaster) {
+      recapRows += `
+      <tr>
+        <td class="pr-c">${rn++}</td>
+        <td><strong>Semen Plesteran 15 mm (${r.plaster.sides} sisi • 1:${r.plaster.ratio})</strong><br><span style="font-size:7pt;color:#64748B;">Luas ${fmtId(r.plaster.pArea,2)} m² (${fmtId(r.plaster.kgSemPlesterMurni,1)} kg murni)</span></td>
+        <td class="pr-r">${fmtId(r.plaster.sakPlesterMurni, 2)} sak</td>
+        <td class="pr-r">${fmtId(r.plaster.sakPlesterMurni * 0.05, 2)} sak</td>
+        <td class="pr-r"><strong>${fmtInt(r.plaster.sakPlesterBeli)} sak (${r.plaster.bagSizeKg} kg)</strong></td>
+      </tr>
+      <tr>
+        <td class="pr-c">${rn++}</td>
+        <td><strong>Pasir Plesteran 15 mm (${r.plaster.sides} sisi • 1:${r.plaster.ratio})</strong></td>
+        <td class="pr-r">${fmtId(r.plaster.pasirPlesterMurni, 3)} m³</td>
+        <td class="pr-r">${fmtId(r.plaster.pasirPlesterWaste - r.plaster.pasirPlesterMurni, 3)} m³</td>
+        <td class="pr-r"><strong>${fmtId(r.plaster.pasirPlesterWaste, 3)} m³</strong></td>
+      </tr>
+      <tr>
+        <td class="pr-c">${rn++}</td>
+        <td><strong>Semen Acian 2 mm (${r.plaster.sides} sisi • PC)</strong><br><span style="font-size:7pt;color:#64748B;">Koefisien 3,25 kg/m²/sisi (${fmtId(r.plaster.kgAcianMurni,1)} kg murni)</span></td>
+        <td class="pr-r">${fmtId(r.plaster.sakAcianMurni, 2)} sak</td>
+        <td class="pr-r">${fmtId(r.plaster.sakAcianMurni * 0.05, 2)} sak</td>
+        <td class="pr-r"><strong>${fmtInt(r.plaster.sakAcianBeli)} sak (${r.plaster.bagSizeKg} kg)</strong></td>
+      </tr>
+      <tr class="pr-buy">
+        <td colspan="2"><strong>${r.mortar.type === "conventional" ? `TOTAL GABUNGAN SEMEN PC (${r.bagKg} kg) &amp; PASIR (+5% Waste)` : `TOTAL SEMEN PC PLESTER + ACIAN (${r.bagKg} kg) &amp; PASIR (+5% Waste)`}</strong></td>
+        <td class="pr-r">${fmtId(r.totals.cementKgMurni / r.bagKg, 2)} sak</td>
+        <td class="pr-r">${fmtId(r.totals.sandM3Waste, 3)} m³ pasir</td>
+        <td class="pr-r"><strong>${fmtInt(r.totals.cementBagsBeli)} sak PC</strong></td>
+      </tr>`;
+    }
+
+    const formulaPrintRows = `
+      <tr><td>Jumlah Unit per m²</td><td class="pr-mono">1 / ((${fmtId(r.P_m,3)}+${fmtId(r.t_siar_m,3)}) × (${fmtId(r.T_m,3)}+${fmtId(r.t_siar_m,3)}))</td><td class="pr-r"><strong>${fmtId(r.nPerM2, 3)} ${unitS}/m²</strong></td></tr>
+      <tr><td>Volume 1 Unit</td><td class="pr-mono">${fmtId(r.P_m,3)} × ${fmtId(r.L_m,3)} × ${fmtId(r.T_m,3)} m</td><td class="pr-r">${fmtId(r.volUnit, 6)} m³ (${fmtId(r.isiPerM3,2)}/m³)</td></tr>
+      <tr><td>Volume Spesi Basah / m²</td><td class="pr-mono">(1×1×${fmtId(r.L_m,3)}) − (${fmtId(r.nPerM2,3)}×${fmtId(r.volUnit,6)})</td><td class="pr-r">${fmtId(r.vSpesiWetPerM2, 5)} m³/m²</td></tr>
+      ${r.mortar.type === "conventional"
+        ? `<tr><td>Volume Kering Lepas (×1,2)</td><td class="pr-mono">${fmtId(r.vSpesiWetTotal,4)} × 1,2 (ρ semen 1.250 kg/m³)</td><td class="pr-r">${fmtId(r.mortar.vKeringTotal, 4)} m³</td></tr>`
+        : `<tr><td>Mortar Instan (40 kg/sak)</td><td class="pr-mono">(${fmtId(r.vSpesiWetTotal,4)} × 1,15) ÷ 0,0255 m³/sak</td><td class="pr-r">${fmtId(r.mortar.sakMurni, 2)} sak murni</td></tr>`}
+    `;
+
+    document.getElementById("printReport").innerHTML = `
+      <div class="pr-kop">
+        <div class="pr-kop-left">
+          <svg class="pr-kop-logo" viewBox="0 0 128 128">
+            <rect width="128" height="128" rx="28" fill="#0F172A"/>
+            <polygon points="64,86 30,69.5 64,53 98,69.5" fill="#F8FAFC"/>
+            <polygon points="64,86 64,101 30,84.5 30,69.5" fill="#E2E8F0"/>
+            <polygon points="64,86 98,69.5 98,84.5 64,101" fill="#94A3B8"/>
+            <polygon points="51,63 27,51.5 51,40 75,51.5" fill="#60A5FA"/>
+            <polygon points="51,63 51,77.5 27,66 27,51.5" fill="#2563EB"/>
+            <polygon points="51,63 75,51.5 75,66 51,77.5" fill="#1D4ED8"/>
+            <polygon points="80,61.5 59,51.5 80,41.5 101,51.5" fill="#F8FAFC"/>
+            <polygon points="80,61.5 80,76 59,66 59,51.5" fill="#E2E8F0"/>
+            <polygon points="80,61.5 101,51.5 101,66 80,76" fill="#94A3B8"/>
+            <polygon points="64,49 36,35.5 64,22 92,35.5" fill="#FDBA74"/>
+            <polygon points="64,49 64,63.5 36,50 36,35.5" fill="#F97316"/>
+            <polygon points="64,49 92,35.5 92,50 64,63.5" fill="#C2410C"/>
+          </svg>
+          <div>
+            <h1>AripWall-Kalkulator Dinding</h1>
+            <div class="sub">by Arip &amp; Interex Studios &bull; Laporan Estimasi Kebutuhan Material</div>
+          </div>
+        </div>
+        <div class="pr-kop-right">
+          <span class="pr-doc-tag">LAPORAN BOQ / MATERIAL</span><br>
+          Tanggal Cetak: <strong>${dateStr}</strong><br>
+          Pukul: ${timeStr}
+        </div>
+      </div>
+
+      <div class="pr-meta-grid">
+        <div class="pr-meta-item"><div class="k">Nama Proyek</div><div class="v">${escapeHtml(pName)}</div></div>
+        <div class="pr-meta-item"><div class="k">Lokasi Proyek</div><div class="v">${escapeHtml(pLoc)}</div></div>
+        <div class="pr-meta-item"><div class="k">Klien / Penanggung Jawab</div><div class="v">${escapeHtml(pOwn)}</div></div>
+      </div>
+
+      <div class="pr-section">
+        <h2 class="pr-sec-title">1. Data Dimensi Dinding &amp; Pengurangan Bukaan</h2>
+        <table class="pr-table">
+          <thead>
+            <tr><th class="pr-c" style="width:26px;">No</th><th>Bidang / Keterangan</th><th class="pr-r">Panjang</th><th class="pr-r">Tinggi</th><th class="pr-c">Jml</th><th class="pr-r">Luas Kotor</th><th class="pr-r">Bukaan (-)</th><th class="pr-r">Luas Bersih</th></tr>
+          </thead>
+          <tbody>
+            ${wallRows}
+            <tr class="pr-total">
+              <td colspan="5"><strong>TOTAL KESELURUHAN PASANGAN DINDING</strong></td>
+              <td class="pr-r"><strong>${fmtId(r.wallM.grossTotal, 2)} m²</strong></td>
+              <td class="pr-r"><strong>${r.wallM.openTotal > 0 ? "-" + fmtId(r.wallM.openTotal, 2) + " m²" : "—"}</strong></td>
+              <td class="pr-r"><strong>${fmtId(r.wallM.netTotal, 2)} m²</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pr-section">
+        <h2 class="pr-sec-title">2. Spesifikasi Material &amp; Parameter Adukan</h2>
+        <div class="pr-spec-grid">
+          <div class="pr-spec-box"><div class="k">Jenis Material</div><div class="v">${escapeHtml(r.cat.short)}</div></div>
+          <div class="pr-spec-box"><div class="k">Tipe &amp; Dimensi</div><div class="v">${escapeHtml(r.item.dimText)}</div></div>
+          <div class="pr-spec-box"><div class="k">Tebal Siar / Perekat</div><div class="v">${jointLabel}</div></div>
+          <div class="pr-spec-box"><div class="k">Campuran / Plester</div><div class="v">${r.mortar.type==="conventional" ? `1:${r.mortar.ratio}` : "Mortar Instan 40kg"}${r.plaster ? ` + Plt ${r.plaster.sides}s` : ""}</div></div>
+        </div>
+      </div>
+
+      <div class="pr-section">
+        <h2 class="pr-sec-title orange">3. Rekapitulasi Lengkap Kebutuhan Material</h2>
+        <table class="pr-table">
+          <thead>
+            <tr><th class="pr-c" style="width:26px;">No</th><th>Uraian Material</th><th class="pr-r">Angka Murni</th><th class="pr-r">Waste (+5%)</th><th class="pr-r">Rekomendasi Beli</th></tr>
+          </thead>
+          <tbody>${recapRows}</tbody>
+        </table>
+      </div>
+
+      <div class="pr-section">
+        <h2 class="pr-sec-title">4. Transparansi Rumus Perhitungan Sipil</h2>
+        <table class="pr-table">
+          <thead><tr><th>Parameter</th><th>Formula (Satuan Meter)</th><th class="pr-r">Nilai</th></tr></thead>
+          <tbody>${formulaPrintRows}</tbody>
+        </table>
+      </div>
+
+      <div class="pr-section">
+        <div class="pr-notes">
+          <strong>CATATAN TEKNIS SIPIL &amp; LAPANGAN:</strong>
+          <ul>
+            <li>Seluruh perhitungan memakai satuan meter penuh tanpa pembulatan di tengah rumus; pembulatan ke atas diterapkan pada rekomendasi pembelian akhir termasuk cadangan waste <strong>5%</strong> (potongan/pecah).</li>
+            <li>Konversi adukan basah ke volume kering lepas menggunakan faktor susut <strong>1,2</strong> dengan berat isi gembur Semen Portland <strong>1.250 kg/m³</strong> (acuan Quantity Surveyor / standar SNI).</li>
+            <li>${r.cat.id === "hebel"
+              ? "Untuk bata ringan (AAC), pastikan permukaan bebas debu dan gunakan trowel bergigi sesuai tebal 2–3 mm serta tambahkan angkur/kolom praktis per ±9–12 m²."
+              : (r.cat.id === "batako" || r.cat.id === "roster"
+                ? "Volume spesi pada unit berlubang/hollow dihitung untuk nat keliling tanpa pengecoran penuh ke rongga udara. Pasang kolom &amp; balok praktis sesuai standar SNI."
+                : "Basahi bata secukupnya sebelum pemasangan (bila bata merah), gunakan benang/waterpass, dan pasang kolom serta balok praktis tiap bentang maksimal ±3–4 meter.")}</li>
+            <li>Angka di lapangan dapat berbeda ±2–5% bergantung kerapian tukang, kualitas dimensi material lokal, dan kadar air pasir. Tidak termasuk kebutuhan besi/bekisting kolom praktis.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pr-signs">
+        <div class="pr-sign-box">
+          <div class="pr-sign-role">Disiapkan Oleh / Quantity Surveyor</div>
+          <div class="pr-sign-line">( ___________________________ )</div>
+        </div>
+        <div class="pr-sign-box">
+          <div class="pr-sign-role">Diperiksa Oleh / Pelaksana</div>
+          <div class="pr-sign-line">( ___________________________ )</div>
+        </div>
+        <div class="pr-sign-box">
+          <div class="pr-sign-role">Disetujui Oleh / Pemilik Proyek</div>
+          <div class="pr-sign-line">( ${escapeHtml(pOwn === "—" ? "___________________________" : pOwn)} )</div>
+        </div>
+      </div>
+
+      <div class="pr-footer">
+        <span>Dokumen dihasilkan otomatis oleh <strong>AripWall-Kalkulator Dinding</strong> (by Arip &amp; Interex Studios)</span>
+        <span>100% Offline &bull; Presisi Teknik Sipil</span>
+      </div>
+    `;
+  }
+
+  /* =========================================================
+     12. COPY SUMMARY (WHATSAPP FRIENDLY)
+     ========================================================= */
+  function copySummaryText(r) {
+    const pName = document.getElementById("projName").value.trim();
+    const lines = [
+      `*ESTIMASI MATERIAL DINDING — AripWall*`,
+      `by Arip & Interex Studios`,
+      pName ? `Proyek: ${pName}` : null,
+      `────────────────────`,
+      `Luas Bersih: ${fmtId(r.wallM.netTotal, 2)} m² (${r.wallM.validCount} bidang)`,
+      `Material: ${r.cat.short} — ${r.item.label}`,
+      `Dimensi: ${r.item.dimText}`,
+      `Tebal Siar/Perekat: ${(r.cat.mode==="thinbed"||r.cat.mode==="panel") ? Math.round(r.jointCm*10)+" mm" : fmtId(r.jointCm,1)+" cm"}`,
+      `────────────────────`,
+      `• Kebutuhan Murni: ${fmtId(r.unitMurni, 2)} ${r.cat.unitLabel}`,
+      `• Rekomendasi Beli (+5%): *${fmtInt(r.unitBeli)} ${r.cat.unitName}*`
+    ];
+    if (r.cat.id === "hebel") {
+      lines.push(`• Kubikasi Hebel: *${fmtId(r.volUnitsBeliM3, 3)} m³* (murni ${fmtId(r.volUnitsMurniM3, 3)} m³)`);
+    }
+    if (r.mortar.type === "instant") {
+      lines.push(`• Mortar Perekat (40 kg): *${fmtInt(r.mortar.sakBeli)} sak* (murni ${fmtId(r.mortar.sakMurni, 2)} sak)`);
+    } else {
+      lines.push(`• Semen Pasangan 1:${r.mortar.ratio} (${r.mortar.bagSizeKg} kg): *${fmtInt(r.mortar.sakBeli)} sak*`);
+      lines.push(`• Pasir Pasang (+5%): *${fmtId(r.mortar.vPasirWaste, 3)} m³*`);
+    }
+    if (r.plaster) {
+      lines.push(`────────────────────`);
+      lines.push(`*Plesteran 15 mm & Acian 2 mm (${r.plaster.sides} sisi):*`);
+      lines.push(`• Semen Plester 1:${r.plaster.ratio}: ${fmtInt(r.plaster.sakPlesterBeli)} sak (${r.plaster.bagSizeKg} kg)`);
+      lines.push(`• Pasir Plester (+5%): ${fmtId(r.plaster.pasirPlesterWaste, 3)} m³`);
+      lines.push(`• Semen Acian: ${fmtInt(r.plaster.sakAcianBeli)} sak (${r.plaster.bagSizeKg} kg)`);
+      lines.push(`• *Total Semen PC (${r.bagKg} kg): ${fmtInt(r.totals.cementBagsBeli)} sak*`);
+      lines.push(`• *Total Pasir (+5%): ${fmtId(r.totals.sandM3Waste, 3)} m³*`);
+    }
+    const text = lines.filter(Boolean).join("\n");
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text)
+        .then(() => showToast("Ringkasan berhasil disalin! Siap ditempel ke WhatsApp.", "ok"))
+        .catch(() => fallbackCopy(text));
+    } else {
+      fallbackCopy(text);
+    }
+  }
+  function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      showToast("Ringkasan berhasil disalin!", "ok");
+    } catch (_) {
+      showToast("Browser menolak salin otomatis.", "warn");
+    }
+    document.body.removeChild(ta);
+  }
+
+  /* =========================================================
+     13. RESET WORKFLOW
+     ========================================================= */
+  function openResetModal() { document.getElementById("resetModal").classList.add("open"); }
+  function closeResetModal() { document.getElementById("resetModal").classList.remove("open"); }
+
+  function performFullReset() {
+    closeResetModal();
+    SFX.reset();
+    state.walls = [createBlankWall()];
+    state.catId = null;
+    state.itemId = null;
+    state.jointCm = null;
+    state.mixRatio = 4;
+    state.bagKg = 50;
+    state.includePlaster = false;
+    state.plasterSides = 2;
+    state.plasterRatio = 4;
+    state.lastResult = null;
+    prevLiveNet = 0;
+
+    ["projName", "projLoc", "projOwner"].forEach(id => { document.getElementById(id).value = ""; });
+
+    renderWalls();
+    renderCategories();
+    renderSizes();
+    renderStep3();
+    renderPlasterOptions();
+    document.getElementById("resultsSection").classList.remove("show");
+    document.getElementById("resultsSection").innerHTML = "";
+    document.getElementById("printReport").innerHTML = "";
+    updateStepPills();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    showToast("Semua data berhasil direset bersih.", "ok");
+  }
+
+  /* =========================================================
+     14. EVENT LISTENERS
+     ========================================================= */
+  function bindEvents() {
+    // Sound toggle
+    document.getElementById("soundToggleBtn").addEventListener("click", () => {
+      soundMuted = !soundMuted;
+      try { localStorage.setItem("aripwall_muted", soundMuted ? "1" : "0"); } catch (_) {}
+      updateSoundUI();
+      if (!soundMuted) SFX.click();
+    });
+
+    // Step Nav scrolling
+    document.querySelectorAll(".step-pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        SFX.click();
+        const el = document.getElementById(pill.dataset.target);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    // Optional project metadata collapsible
+    document.getElementById("projectToggleBtn").addEventListener("click", () => {
+      SFX.click();
+      const panel = document.getElementById("projectMetaPanel");
+      const open = panel.classList.toggle("open");
+      document.getElementById("projectToggleBtn").setAttribute("aria-expanded", String(open));
+      document.getElementById("projectToggleArrow").textContent = open ? "Sembunyikan" : "Tampilkan";
+    });
+
+    // Wall inputs (delegated live updates without destroying focus!)
+    const wallsList = document.getElementById("wallsList");
+    wallsList.addEventListener("input", e => {
+      const target = e.target;
+      if (target.classList.contains("wall-input")) {
+        const card = target.closest(".wall-item");
+        const w = state.walls.find(x => x.uid === Number(card.dataset.wid));
+        if (!w) return;
+        w[target.dataset.field] = target.value;
+        if (["length", "height", "qty"].includes(target.dataset.field)) {
+          const v = parseNum(target.value);
+          target.classList.toggle("invalid", target.value.trim() !== "" && (!Number.isFinite(v) || v <= 0));
+        }
+        updateLiveArea(true);
+      } else if (target.classList.contains("op-input")) {
+        const row = target.closest(".opening-row");
+        const w = state.walls.find(x => x.uid === Number(row.dataset.wid));
+        if (!w) return;
+        const op = w.openings.find(o => o.uid === Number(row.dataset.oid));
+        if (!op) return;
+        op[target.dataset.field] = target.value;
+        if (["width", "height", "qty"].includes(target.dataset.field)) {
+          const v = parseNum(target.value);
+          target.classList.toggle("invalid", target.value.trim() !== "" && (!Number.isFinite(v) || v <= 0));
+        }
+        updateLiveArea(true);
+      }
+    });
+
+    wallsList.addEventListener("click", e => {
+      const btn = e.target.closest("[data-action]");
+      if (!btn) return;
+      const act = btn.dataset.action;
+      const wid = Number(btn.dataset.wid);
+      const wIdx = state.walls.findIndex(x => x.uid === wid);
+      if (wIdx < 0) return;
+
+      SFX.click();
+      if (act === "dup-wall") {
+        const src = state.walls[wIdx];
+        const copy = {
+          uid: nextWallUid++,
+          name: src.name ? src.name + " (Salinan)" : "",
+          length: src.length,
+          height: src.height,
+          qty: src.qty,
+          openingsOpen: src.openingsOpen,
+          openings: src.openings.map(o => ({ ...o, uid: nextOpenUid++ }))
+        };
+        state.walls.splice(wIdx + 1, 0, copy);
+        renderWalls();
+        showToast("Bidang dinding berhasil diduplikat.");
+      } else if (act === "del-wall") {
+        if (state.walls.length <= 1) return;
+        state.walls.splice(wIdx, 1);
+        renderWalls();
+      } else if (act === "add-op") {
+        state.walls[wIdx].openings.push(createBlankOpening());
+        renderWalls();
+      } else if (act === "del-op") {
+        const oid = Number(btn.dataset.oid);
+        state.walls[wIdx].openings = state.walls[wIdx].openings.filter(o => o.uid !== oid);
+        renderWalls();
+      }
+    });
+
+    document.getElementById("addWallBtn").addEventListener("click", () => {
+      SFX.click();
+      const nw = createBlankWall();
+      state.walls.push(nw);
+      renderWalls();
+      setTimeout(() => {
+        const el = document.getElementById(`wn-${nw.uid}`);
+        if (el) el.focus();
+      }, 60);
+    });
+
+    // Category selection
+    document.getElementById("categoryGrid").addEventListener("click", e => {
+      const card = e.target.closest("[data-cat]");
+      if (!card) return;
+      const cid = card.dataset.cat;
+      if (state.catId !== cid) {
+        state.catId = cid;
+        state.itemId = null;
+        state.jointCm = null;
+      }
+      SFX.card();
+      renderCategories();
+      renderSizes();
+      renderStep3();
+      updateStepPills();
+    });
+
+    // Size selection
+    document.getElementById("sizeGrid").addEventListener("click", e => {
+      const card = e.target.closest("[data-item]");
+      if (!card) return;
+      state.itemId = card.dataset.item;
+      SFX.card();
+      renderSizes();
+      renderStep3();
+      updateStepPills();
+    });
+
+    // Step 3 contextual option clicks
+    document.getElementById("step3Dynamic").addEventListener("click", e => {
+      const jCard = e.target.closest("[data-joint]");
+      if (jCard) {
+        state.jointCm = Number(jCard.dataset.joint);
+        SFX.card();
+        renderStep3();
+        return;
+      }
+      const rCard = e.target.closest("[data-ratio]");
+      if (rCard) {
+        state.mixRatio = Number(rCard.dataset.ratio);
+        SFX.card();
+        renderStep3();
+        return;
+      }
+      const bCard = e.target.closest("[data-bag]");
+      if (bCard) {
+        state.bagKg = Number(bCard.dataset.bag);
+        SFX.card();
+        renderStep3();
+        return;
+      }
+    });
+
+    // Plaster toggle
+    const pToggle = document.getElementById("plasterToggle");
+    function togglePlaster() {
+      state.includePlaster = !state.includePlaster;
+      SFX.toggle(state.includePlaster);
+      renderPlasterOptions();
+    }
+    pToggle.addEventListener("click", togglePlaster);
+    pToggle.addEventListener("keydown", e => {
+      if (e.key === " " || e.key === "Enter") { e.preventDefault(); togglePlaster(); }
+    });
+
+    document.getElementById("plasterOptions").addEventListener("click", e => {
+      const sCard = e.target.closest("[data-pside]");
+      if (sCard) { state.plasterSides = Number(sCard.dataset.pside); SFX.card(); renderPlasterOptions(); return; }
+      const rCard = e.target.closest("[data-pratio]");
+      if (rCard) { state.plasterRatio = Number(rCard.dataset.pratio); SFX.card(); renderPlasterOptions(); return; }
+      const bCard = e.target.closest("[data-bag]");
+      if (bCard) { state.bagKg = Number(bCard.dataset.bag); SFX.card(); renderPlasterOptions(); if (getSelectedCat() && (getSelectedCat().mode === "mortar" || getSelectedCat().mode === "glass")) renderStep3(); }
+    });
+
+    // Primary Calculate button
+    document.getElementById("calcBtn").addEventListener("click", runCalculation);
+
+    // Reset modal
+    document.getElementById("cancelResetBtn").addEventListener("click", () => { SFX.click(); closeResetModal(); });
+    document.getElementById("confirmResetBtn").addEventListener("click", performFullReset);
+    document.getElementById("resetModal").addEventListener("click", e => {
+      if (e.target.id === "resetModal") closeResetModal();
+    });
+  }
+
+  /* =========================================================
+     15. INIT
+     ========================================================= */
+  updateSoundUI();
+  renderWalls();
+  renderCategories();
+  renderStep3();
+  renderPlasterOptions();
+  bindEvents();
+  if ("serviceWorker" in navigator && /^https?:$/i.test(location.protocol)) {
+    window.addEventListener("load", function() {
+      navigator.serviceWorker.register("./sw.js").catch(function() {});
+    });
+  }
+  window.addEventListener("beforeprint", () => {
+    if (state.lastResult) renderPrintReport(state.lastResult);
+  });
+})();
+</script>
+</body>
+</html>
